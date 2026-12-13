@@ -1,0 +1,1 @@
+{"$schema":"node_modules/wrangler/config-schema.json","assets":{"directory":"."},"compatibility_date":"2026-12-01","name":"chikascene","routes":[{"custom_domain":true,"pattern":"chikascene.com"},{"custom_domain":true,"pattern":"www.chikascene.com"}]}

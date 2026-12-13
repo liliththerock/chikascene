@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHIKA SCENE — 香港地下偶像演出資訊</title>
+<meta name="description" content="香港地下偶像演出資訊：時間、陣容、票價、場地，一眼看清。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="CHIKA SCENE — 香港地下偶像演出資訊">
+<meta property="og:description" content="地下の星、香港で光る。演出時間、陣容、票價、場地，一眼看清。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chikascene.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6fafc; --paper:#ffffff; --ink:#21303e; --ink-soft:#5a6d7c; --ink-faint:#93a7b5;
+  --line:#e2edf2; --sky:#7fc8db; --sky-deep:#2e8aa5; --sakura:#f2a3c0; --sakura-deep:#e26d9c;
+  --mint:#8fd3bd; --cream:#fdf6ec; --gold:#d9a94e;
+  --shadow:0 18px 45px -18px rgba(46,110,140,.28);
+  --shadow-sm:0 8px 24px -12px rgba(46,110,140,.25);
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg);
+  background-image:
+    radial-gradient(900px 480px at 85% -80px, rgba(127,200,219,.28), transparent 60%),
+    radial-gradient(760px 460px at -120px 320px, rgba(242,163,192,.20), transparent 60%),
+    radial-gradient(680px 420px at 105% 62%, rgba(143,211,189,.16), transparent 60%);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+::selection{background:var(--sakura);color:#fff}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.serif{font-family:"Shippori Mincho","Noto Serif TC",serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px) saturate(1.4);
+  background:rgba(246,250,252,.78);border-bottom:1px solid rgba(226,237,242,.9)}
+.nav{display:flex;align-items:center;gap:28px;height:66px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.14em;font-size:17px}
+.logo-mark{width:34px;height:34px;border-radius:50%;flex:none;position:relative;
+  background:conic-gradient(from 210deg,var(--sky),var(--sakura),var(--mint),var(--sky));
+  box-shadow:var(--shadow-sm)}
+.logo-mark::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}
+.logo small{display:block;font-size:9.5px;letter-spacing:.32em;color:var(--ink-faint);font-weight:700}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:700;color:var(--ink-soft)}
+.nav nav a{position:relative;padding:6px 0;transition:color .2s}
+.nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;border-radius:2px;
+  background:linear-gradient(90deg,var(--sky-deep),var(--sakura-deep));transition:width .25s}
+.nav nav a:hover{color:var(--ink)} .nav nav a:hover::after{width:100%}
+.oshicount{display:flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);
+  padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .2s}
+.oshicount:hover{transform:translateY(-1px)}
+.oshicount b{color:var(--sakura-deep)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:64px 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;font-weight:900;
+  letter-spacing:.34em;color:var(--sky-deep);text-transform:uppercase}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--sky-deep)}
+h1{font-family:"Shippori Mincho","Noto Serif TC",serif;font-weight:800;
+  font-size:clamp(44px,6.4vw,76px);line-height:1.14;letter-spacing:.02em;margin:20px 0 8px}
+h1 .hl{position:relative;white-space:nowrap}
+h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:14px;z-index:-1;
+  background:linear-gradient(90deg,rgba(242,163,192,.55),rgba(127,200,219,.55));border-radius:4px}
+.hero-sub{font-size:17px;color:var(--ink-soft);line-height:1.85;max-width:520px;margin-top:14px}
+.hero-sub b{color:var(--ink)}
+.searchbar{margin-top:30px;display:flex;align-items:center;gap:10px;background:var(--paper);
+  border:1px solid var(--line);border-radius:999px;padding:7px 7px 7px 22px;box-shadow:var(--shadow);max-width:560px;
+  transition:border-color .2s, box-shadow .2s}
+.searchbar:focus-within{border-color:var(--sky);box-shadow:0 20px 50px -18px rgba(46,138,165,.45)}
+.searchbar svg{flex:none;color:var(--ink-faint)}
+.searchbar input{flex:1;border:none;outline:none;font-size:15.5px;font-family:inherit;background:none;color:var(--ink);min-width:0}
+.searchbar input::placeholder{color:var(--ink-faint)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:14.5px;
+  padding:12px 24px;border-radius:999px;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(120deg,var(--sky-deep),#3aa7c4);color:#fff;box-shadow:0 12px 26px -10px rgba(46,138,165,.65)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-sakura{background:linear-gradient(120deg,var(--sakura-deep),#ef8fb6);color:#fff;box-shadow:0 12px 26px -10px rgba(226,109,156,.6)}
+.btn-sakura:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--sky);transform:translateY(-1px)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.chip{font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.75);
+  border:1px solid var(--line);color:var(--ink-soft);transition:all .18s}
+.chip:hover{border-color:var(--sky);color:var(--ink);transform:translateY(-1px)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stats{display:flex;gap:38px;margin-top:38px;flex-wrap:wrap}
+.stat b{font-family:"Shippori Mincho",serif;font-size:30px;font-weight:800;display:block;line-height:1}
+.stat b i{font-style:normal;color:var(--sakura-deep);font-size:17px;margin-left:2px}
+.stat span{font-size:12px;color:var(--ink-faint);font-weight:700;letter-spacing:.14em}
+
+/* featured poster */
+.feature{position:relative}
+.poster{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-height:560px;width:100%;
+  background:linear-gradient(165deg,#bfe6f2 0%,#e8f4f8 34%,#fbe9f1 68%,#f7d9e6 100%);
+  box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.8)}
+.poster::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 68%);top:-110px;right:-80px}
+.poster::after{content:"";position:absolute;inset:auto -20% -32% -20%;height:55%;
+  background:radial-gradient(ellipse at 50% 100%,rgba(127,200,219,.5),transparent 70%)}
+.poster-inner{position:absolute;inset:0;padding:34px;display:flex;flex-direction:column;z-index:2}
+.poster-tag{align-self:flex-start;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);
+  font-size:11px;font-weight:900;letter-spacing:.28em;padding:8px 15px;border-radius:999px;color:var(--sakura-deep)}
+.poster-vert{position:absolute;right:26px;top:96px;writing-mode:vertical-rl;letter-spacing:.5em;
+  font-family:"Shippori Mincho",serif;font-size:15px;color:rgba(33,48,62,.55);font-weight:700}
+.poster h2{font-family:"Shippori Mincho",serif;font-size:clamp(30px,3.6vw,42px);line-height:1.3;font-weight:800;margin-top:auto}
+.poster .p-meta{margin-top:14px;font-size:14.5px;color:var(--ink-soft);line-height:1.9;font-weight:500}
+.poster .p-meta b{color:var(--ink)}
+.countdown{display:flex;gap:10px;margin-top:20px}
+.cd{background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:16px;padding:10px 0;width:72px;text-align:center;
+  box-shadow:var(--shadow-sm)}
+.cd b{font-family:"Shippori Mincho",serif;font-size:26px;display:block;line-height:1.05}
+.cd span{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:var(--ink-faint)}
+.poster .btn{margin-top:20px;align-self:flex-start}
+.sparkle{position:absolute;color:#fff;text-shadow:0 0 12px rgba(242,163,192,.9);animation:tw 2.6s ease-in-out infinite;z-index:2}
+@keyframes tw{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+
+/* marquee */
+.marquee{margin:44px 0 6px;border-block:1px solid var(--line);padding:13px 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:mq 30s linear infinite;
+  font-family:"Shippori Mincho",serif;font-weight:700;letter-spacing:.3em;font-size:13.5px;color:var(--ink-faint);white-space:nowrap}
+.marquee-track i{font-style:normal;color:var(--sakura)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:56px 0 10px}
+.sec-head{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:8px}
+.sec-head .jp{font-family:"Shippori Mincho",serif;font-size:15px;letter-spacing:.42em;color:var(--sky-deep);font-weight:700}
+.sec-head h2{font-family:"Shippori Mincho","Noto Serif TC",serif;font-size:clamp(30px,4vw,42px);font-weight:800;line-height:1.2}
+.sec-head p{color:var(--ink-soft);font-size:14.5px;margin-left:auto;max-width:380px;line-height:1.8}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 26px}
+.note{font-size:12.5px;color:var(--ink-faint);background:rgba(255,255,255,.7);border:1px dashed var(--line);
+  border-radius:14px;padding:11px 16px;line-height:1.8;margin-bottom:24px}
+.note b{color:var(--sakura-deep)}
+
+/* event cards */
+.event{display:grid;grid-template-columns:96px 150px 1fr auto;gap:24px;align-items:center;
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 26px;margin-bottom:16px;box-shadow:var(--shadow-sm);
+  transition:transform .22s,box-shadow .22s,border-color .22s;position:relative;overflow:hidden}
+.event::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--sky),var(--sakura));opacity:0;transition:opacity .22s}
+.event:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cfe6ef}
+.event:hover::before{opacity:1}
+.event.past{opacity:.62;filter:saturate(.55)}
+.dateblock{text-align:center;border-right:1px solid var(--line);padding-right:22px}
+.dateblock .dow{font-family:"Shippori Mincho",serif;font-size:15px;color:var(--sakura-deep);font-weight:800;letter-spacing:.2em}
+.dateblock .day{font-family:"Shippori Mincho",serif;font-size:46px;font-weight:800;line-height:1.05}
+.dateblock .ym{font-size:12px;color:var(--ink-faint);font-weight:700;letter-spacing:.12em}
+.thumb{height:128px;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px}
+.thumb span{font-family:"Shippori Mincho",serif;font-weight:800;color:rgba(255,255,255,.96);
+  font-size:19px;line-height:1.3;text-shadow:0 2px 14px rgba(33,48,62,.35);position:relative;z-index:2}
+.thumb::after{content:"✦";position:absolute;top:10px;right:13px;color:rgba(255,255,255,.85);font-size:15px}
+.t-sky{background:linear-gradient(150deg,#8fd0e4,#4d9dbd 60%,#357d9c)}
+.t-sakura{background:linear-gradient(150deg,#f6c3d7,#ec8fb4 60%,#d96b97)}
+.t-mint{background:linear-gradient(150deg,#b5e4d2,#6fc3a5 60%,#4a9d80)}
+.t-night{background:linear-gradient(150deg,#5d7d99,#33506b 60%,#21384f)}
+.t-cream{background:linear-gradient(150deg,#f3dfba,#e0b96e 60%,#c29442)}
+.ev-main{min-width:0}
+.ev-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.pill{font-size:11px;font-weight:900;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
+.pill-hot{background:#fdeef4;color:var(--sakura-deep)}
+.pill-open{background:#e7f6f0;color:#2c8a68}
+.pill-mail{background:#eef4fb;color:var(--sky-deep)}
+.pill-past{background:#eef1f4;color:var(--ink-faint)}
+.ev-main h3{font-size:21px;font-weight:900;line-height:1.4}
+.ev-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:9px;font-size:13.5px;color:var(--ink-soft);font-weight:500}
+.ev-meta b{color:var(--ink)}
+.lineup{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.lchip{font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);
+  padding:5px 12px;border-radius:999px;color:var(--ink-soft);transition:all .16s}
+.lchip:hover{border-color:var(--sakura);color:var(--sakura-deep);transform:translateY(-1px)}
+.lchip.oshi{background:#fdeef4;border-color:#f6c3d7;color:var(--sakura-deep)}
+.ev-side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.price{font-size:12px;color:var(--ink-faint);font-weight:700;letter-spacing:.06em}
+.price b{font-family:"Shippori Mincho",serif;font-size:27px;color:var(--ink);font-weight:800}
+.price .drink{display:block;margin-top:2px}
+.ev-btns{display:flex;gap:9px}
+.empty{text-align:center;padding:64px 20px;color:var(--ink-faint);background:rgba(255,255,255,.65);
+  border:1px dashed var(--line);border-radius:var(--radius);line-height:2}
+.empty .serif{font-size:22px;color:var(--ink-soft);display:block}
+
+/* groups */
+.groups{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.group{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px 22px;box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s;position:relative;overflow:hidden}
+.group:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.group::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--gc,var(--sky))}
+.g-avatar{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:15px;
+  font-family:"Shippori Mincho",serif;font-size:24px;font-weight:800;color:#fff;background:var(--gc,var(--sky));
+  box-shadow:var(--shadow-sm)}
+.group h3{font-size:17.5px;font-weight:900;line-height:1.45}
+.group .g-jp{font-family:"Shippori Mincho",serif;color:var(--ink-faint);font-size:13px;letter-spacing:.14em;margin-top:2px}
+.g-tags{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0}
+.g-tags span{font-size:11.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);
+  color:var(--ink-soft);padding:4px 10px;border-radius:999px}
+.g-next{font-size:12.5px;color:var(--ink-soft);line-height:1.75;min-height:44px}
+.g-next b{color:var(--sky-deep)}
+.g-foot{display:flex;gap:8px;margin-top:15px}
+.oshibtn{flex:1;padding:10px;border-radius:999px;border:1px solid var(--line);font-weight:900;font-size:13.5px;
+  color:var(--ink-soft);transition:all .18s;background:var(--paper)}
+.oshibtn:hover{border-color:var(--sakura);color:var(--sakura-deep)}
+.oshibtn.on{background:linear-gradient(120deg,var(--sakura-deep),#ef8fb6);color:#fff;border-color:transparent;
+  box-shadow:0 10px 22px -10px rgba(226,109,156,.65)}
+.g-view{padding:10px 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);
+  font-weight:900;font-size:13.5px;color:var(--ink-soft);transition:all .18s}
+.g-view:hover{border-color:var(--sky);color:var(--sky-deep)}
+
+/* venues */
+.venue-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:26px;align-items:stretch}
+.mapcard{background:linear-gradient(160deg,#eef7fa,#fdf3f7);border:1px solid var(--line);
+  border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:26px;position:relative;overflow:hidden;min-height:380px}
+.mapcard h3{font-family:"Shippori Mincho",serif;font-size:19px;font-weight:800;letter-spacing:.1em}
+.mapcard p{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.8}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:5px;transition:transform .2s;z-index:3}
+.pin:hover{transform:translate(-50%,-108%) scale(1.05)}
+.pin .dot{width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  background:var(--sakura-deep);border:3px solid #fff;box-shadow:0 8px 18px -6px rgba(226,109,156,.8)}
+.pin.sky .dot{background:var(--sky-deep);box-shadow:0 8px 18px -6px rgba(46,138,165,.8)}
+.pin label{font-size:11.5px;font-weight:900;background:rgba(255,255,255,.92);padding:4px 11px;border-radius:999px;
+  box-shadow:var(--shadow-sm);cursor:pointer;white-space:nowrap}
+.venue-list{display:flex;flex-direction:column;gap:14px}
+.venue{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 24px;box-shadow:var(--shadow-sm);transition:all .22s}
+.venue.hl{border-color:var(--sakura);box-shadow:var(--shadow);transform:translateY(-2px)}
+.venue h3{font-size:17px;font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.venue p{font-size:13.5px;color:var(--ink-soft);line-height:1.9;margin-top:8px}
+.venue .v-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* footer */
+footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;background:rgba(255,255,255,.55)}
+.foot{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.foot p{font-size:13px;color:var(--ink-faint);line-height:2;max-width:520px}
+.foot .f-links{margin-left:auto;display:flex;gap:22px;font-size:13.5px;font-weight:700;color:var(--ink-soft)}
+
+/* drawer */
+.overlay{position:fixed;inset:0;background:rgba(33,48,62,.42);backdrop-filter:blur(5px);
+  opacity:0;pointer-events:none;transition:opacity .25s;z-index:80}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,94vw);background:var(--paper);z-index:90;
+  transform:translateX(105%);transition:transform .34s cubic-bezier(.32,.9,.3,1);
+  box-shadow:-24px 0 60px rgba(33,48,62,.25);overflow-y:auto}
+.drawer.open{transform:none}
+.dr-hero{padding:34px 32px 26px;color:#fff;position:relative}
+.dr-hero .pill{background:rgba(255,255,255,.22);color:#fff}
+.dr-hero h3{font-family:"Shippori Mincho","Noto Serif TC",serif;font-size:29px;line-height:1.4;margin-top:14px;font-weight:800}
+.dr-hero p{opacity:.92;font-size:14px;margin-top:9px;line-height:1.85}
+.dr-close{position:absolute;top:20px;right:20px;width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.25);color:#fff;font-size:17px;display:grid;place-items:center;transition:background .2s}
+.dr-close:hover{background:rgba(255,255,255,.45)}
+.dr-body{padding:26px 32px 40px}
+.dr-sec{margin-bottom:28px}
+.dr-sec h4{font-size:12px;font-weight:900;letter-spacing:.3em;color:var(--sky-deep);margin-bottom:14px}
+.tl{display:flex;flex-direction:column}
+.tl-row{display:flex;gap:18px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.tl-row:last-child{border-bottom:none}
+.tl-row time{font-family:"Shippori Mincho",serif;font-weight:800;width:62px;flex:none;color:var(--sakura-deep)}
+.tl-row span{color:var(--ink-soft)} .tl-row b{color:var(--ink)}
+.ticket{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:15px 18px;margin-bottom:10px}
+.ticket b{font-size:15px} .ticket small{display:block;color:var(--ink-faint);font-size:12px;margin-top:3px;line-height:1.7}
+.ticket .tp{font-family:"Shippori Mincho",serif;font-size:22px;font-weight:800;white-space:nowrap}
+.dr-note{font-size:13px;color:var(--ink-soft);line-height:2;background:var(--cream);
+  border:1px solid #f0e2c8;border-radius:16px;padding:16px 19px}
+.dr-actions{display:flex;gap:10px;flex-wrap:wrap}
+.dr-actions .btn{flex:1;justify-content:center;padding:14px 10px}
+.src{font-size:12.5px;color:var(--ink-faint);margin-top:20px;line-height:1.9}
+.src a{color:var(--sky-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* toast + mobile nav */
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:120;
+  background:var(--ink);color:#fff;font-size:14px;font-weight:700;padding:14px 24px;border-radius:999px;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobilenav{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:70;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border:1px solid var(--line);
+  border-radius:999px;box-shadow:var(--shadow);padding:8px}
+.mobilenav a{flex:1;text-align:center;font-size:12.5px;font-weight:900;color:var(--ink-soft);
+  padding:10px 4px;border-radius:999px}
+.mobilenav a:active{background:#fdeef4;color:var(--sakura-deep)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:38px}
+  .poster{aspect-ratio:16/11;max-height:none}
+  .groups{grid-template-columns:repeat(2,1fr)}
+  .venue-grid{grid-template-columns:1fr}
+  .event{grid-template-columns:82px 1fr;grid-template-rows:auto auto}
+  .thumb{display:none}
+  .ev-side{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;text-align:left}
+  .dateblock{grid-row:span 2}
+}
+@media(max-width:640px){
+  .nav nav{display:none}
+  .hero{padding-top:42px}
+  .groups{grid-template-columns:1fr}
+  .event{grid-template-columns:68px 1fr;padding:19px;gap:17px}
+  .dateblock{padding-right:15px}.dateblock .day{font-size:36px}
+  .ev-main h3{font-size:18px}
+  .ev-btns .btn{padding:11px 17px}
+  .stats{gap:24px}
+  .poster-vert{display:none}
+  .mobilenav{display:flex}
+  .sec-head p{margin-left:0}
+  footer{padding-bottom:130px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>
+    <nav>
+      <a href="#events">演出</a><a href="#groups">團體</a><a href="#venues">場地</a>
+    </nav>
+    <button class="oshicount" id="oshiCountBtn" title="只看我的推し出演場次">♡ 我的推し <b id="oshiCount">0</b></button>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Hong Kong Chika Idol Guide</span>
+        <h1>地下の星、<br><span class="hl">香港で光る。</span></h1>
+        <p class="hero-sub"><b>香港地下偶像演出資訊</b>，只放你最關心的事：<b>哪天有演出、誰出演、幾點開場、票價多少、場地在哪、還能不能預約</b>。不用再翻遍每個團體的限時動態。</p>
+        <form class="searchbar" id="searchForm">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="searchInput" type="search" placeholder="搜尋團體、演出、場地…例如 CELESTIA" autocomplete="off">
+          <button class="btn btn-primary" type="submit">搜尋</button>
+        </form>
+        <div class="chips" id="quickChips">
+          <button class="chip" data-quick="upcoming">近期演出</button>
+          <button class="chip" data-quick="countdown">跨年場次</button>
+          <button class="chip" data-quick="public">場地公開</button>
+          <button class="chip" data-quick="oshi">我的推し出演</button>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="statEvents">–</b><span>近期演出</span></div>
+          <div class="stat"><b id="statGroups">–</b><span>收錄團體</span></div>
+          <div class="stat"><b>12/14</b><span>資料核實</span></div>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="poster">
+          <span class="sparkle" style="top:16%;left:12%;font-size:20px">✦</span>
+          <span class="sparkle" style="top:30%;left:44%;font-size:14px;animation-delay:.7s">✦</span>
+          <span class="sparkle" style="top:12%;left:66%;font-size:16px;animation-delay:1.3s">✦</span>
+          <div class="poster-inner">
+            <span class="poster-tag">跨年焦點 ✦ COUNTDOWN</span>
+            <div class="poster-vert">年越しライブ</div>
+            <h2>PoP Star<br>New Year Countdown<br>Party 2027</h2>
+            <p class="p-meta"><b>12月31日（四）22:00 開場 / 22:30 開演</b><br>CHAMAME 茶豆 · 牛頭角<br>早鳥 $220（12/20 前）· 普通 $250 · 當日 $300，另加 1 Drink $20</p>
+            <div class="countdown" id="countdown">
+              <div class="cd"><b data-cd="d">–</b><span>DAYS</span></div>
+              <div class="cd"><b data-cd="h">–</b><span>HOURS</span></div>
+              <div class="cd"><b data-cd="m">–</b><span>MINS</span></div>
+              <div class="cd"><b data-cd="s">–</b><span>SECS</span></div>
+            </div>
+            <button class="btn btn-sakura" data-open-event="popstar-countdown">查看陣容與票價 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mqTrack"></div></div>
+  </div>
+
+  <!-- EVENTS -->
+  <section id="events">
+    <div class="sec-head reveal">
+      <div><div class="jp">今後のライブ</div><h2>近期演出</h2></div>
+      <p>時間、陣容、票價、場地狀態全部放在同一張卡。點團體名可以只看她們的場次，點「詳情」看時間表與票種。</p>
+    </div>
+    <div class="filters" id="eventFilters">
+      <button class="chip on" data-filter="upcoming">即將舉行</button>
+      <button class="chip" data-filter="all">全部場次</button>
+      <button class="chip" data-filter="countdown">跨年</button>
+      <button class="chip" data-filter="public">場地公開</button>
+      <button class="chip" data-filter="oshi">我的推し出演</button>
+      <button class="chip" data-filter="past">近期回顧</button>
+    </div>
+    <div class="note">原型版資料核實於 <b>2026-12-14</b>，來源為主辦方公開帖文。標示「電郵通知」的場次為會員制活動，地址由主辦方於當日通知購票者；購票前請以主辦方最新公布為準。</div>
+    <div id="eventList"></div>
+  </section>
+
+  <!-- GROUPS -->
+  <section id="groups">
+    <div class="sec-head reveal">
+      <div><div class="jp">グループ</div><h2>團體檔案</h2></div>
+      <p>先收錄一批活躍團體。按 ♡ 把她們加入「我的推し」，之後首頁會優先顯示她們出演的場次。成員檔案逐團核實中。</p>
+    </div>
+    <div class="filters" id="groupFilters">
+      <button class="chip on" data-gfilter="all">全部</button>
+      <button class="chip" data-gfilter="oshi">我的推し</button>
+      <button class="chip" data-gfilter="soon">近期有演出</button>
+    </div>
+    <div class="groups" id="groupGrid"></div>
+  </section>
+
+  <!-- VENUES -->
+  <section id="venues">
+    <div class="sec-head reveal">
+      <div><div class="jp">会場</div><h2>場地</h2></div>
+      <p>公開場地直接標地址與最近車站；會員制場地不公開地址，我們會明確標示，不會讓你到了現場才發現找不到。</p>
+    </div>
+    <div class="venue-grid">
+      <div class="mapcard reveal">
+        <h3>香港 · ライブ会場マップ</h3>
+        <p>示意地圖。點標記查看場地詳情。</p>
+        <svg viewBox="0 0 560 330" width="100%" height="300" aria-hidden="true" style="margin-top:8px">
+          <defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#dceff6"/><stop offset="1" stop-color="#f6e3ee"/></linearGradient></defs>
+          <rect x="0" y="0" width="560" height="330" rx="20" fill="url(#sea)"/>
+          <path d="M40 210 Q120 150 210 168 T400 150 Q490 138 530 178 L530 330 L40 330 Z" fill="#ffffff" opacity=".85"/>
+          <path d="M70 262 Q180 226 300 244 T520 236 L520 330 L70 330 Z" fill="#eef6f1"/>
+          <path d="M60 292 Q200 262 340 278 T530 272" fill="none" stroke="#bcd9e6" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+          <text x="86" y="196" font-size="13" fill="#93a7b5" font-weight="700" letter-spacing="3">九龍</text>
+          <text x="330" y="206" font-size="13" fill="#93a7b5" font-weight="700" letter-spacing="3">觀塘 · 牛頭角</text>
+          <text x="210" y="312" font-size="13" fill="#93a7b5" font-weight="700" letter-spacing="3">維多利亞港</text>
+          <circle cx="150" cy="120" r="3" fill="#f2a3c0"/><circle cx="470" cy="96" r="3" fill="#7fc8db"/>
+          <circle cx="300" cy="80" r="2.5" fill="#f2a3c0"/><circle cx="96" cy="80" r="2.5" fill="#8fd3bd"/>
+        </svg>
+        <button class="pin sky" style="left:68%;top:52%" data-venue="chamame"><label>CHAMAME 茶豆</label><span class="dot"></span></button>
+        <button class="pin" style="left:34%;top:60%" data-venue="tides"><label>TIDES 黃埔</label><span class="dot"></span></button>
+      </div>
+      <div class="venue-list" id="venueList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="#top"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>
+      <p style="margin-top:16px">香港地下偶像演出資訊站。資料來自主辦方與團體的公開公布，逐場核實後上架；發現錯誤或想投稿場次，歡迎聯絡我們更正。</p>
+    </div>
+    <div class="f-links">
+      <a href="#events">演出</a><a href="#groups">團體</a><a href="#venues">場地</a>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+<div class="toast" id="toast"></div>
+<nav class="mobilenav">
+  <a href="#events">演出</a><a href="#groups">團體</a><a href="#venues">場地</a><a href="#top">搜尋</a>
+</nav>
+<script>
+/* ============ 資料（核實於 2026-12-14，來源：主辦方公開帖文） ============ */
+const EVENTS = [
+  {
+    id:"frontier-fiesta", title:"FRONTiER FiESTA", organizer:"Frontier Production",
+    date:"2026-12-31", open:"17:30", start:"18:00", thumb:"t-sakura", thumbText:"FRONTiER\nFiESTA",
+    venue:"會員制場地", venueNote:"地址於當日 00:00 後以電郵通知購票者", venuePublic:false,
+    tags:["countdown"], status:{text:"預約開放中", cls:"pill-open"},
+    lineup:["FBI","MOBELLIA","Synchro Soul","FRONTIER UNITS","神秘嘉賓（未公布）"],
+    priceFrom:150, drink:20,
+    tickets:[
+      {name:"S 票", price:1260, desc:"第一順位入場，含 20 張 $60 cheki 代用券及特快券 5 張"},
+      {name:"A 票", price:700, desc:"第二順位入場，含 10 張 $60 cheki 代用券"},
+      {name:"B 票", price:200, desc:"第三順位入場，含 1 張 $60 cheki 代用券"},
+      {name:"C 票", price:150, desc:"第四順位入場"},
+      {name:"中學生或以下", price:80, desc:"第五順位入場，進場時出示學生證"}
+    ],
+    notes:["各隊出演約 30 分鐘","Walk-in 另加 $50","拍攝及錄影許可另加 $50","入場另加飲品券 $20","cheki 代用券限當日使用，可補差價換 Frontier Production 旗下隊伍 cheki 券"],
+    bookUrl:"https://www.instagram.com/girls_in__the_frontier/", bookLabel:"到主辦方 IG 報名",
+    sourceUrl:"https://www.instagram.com/p/Dg15yXZJVV-/", sourceName:"Girls in The Frontier 公開帖文（2026-12-12）"
+  },
+  {
+    id:"popstar-countdown", title:"PoP Star New Year Countdown Party 2027", organizer:"PoP Star Production",
+    date:"2026-12-31", open:"22:00", start:"22:30", thumb:"t-night", thumbText:"COUNTDOWN\nPARTY 2027",
+    venue:"CHAMAME 茶豆", venueNote:"牛頭角觀塘道 368 號 1 樓 A（牛頭角站 B5 出口）", venuePublic:true,
+    tags:["countdown"], status:{text:"早鳥至 12/20", cls:"pill-hot"},
+    lineup:["Sentimental Kiss","Harmonic Rhythm","Paradise","Diavolo","Étoile Polaire","00ピクセル","Nexit!","栞クローバー Shiori Clover","毒花バレット","MUSUBI","Please Wait あ Moment"],
+    priceFrom:220, drink:20,
+    tickets:[
+      {name:"早鳥", price:220, desc:"12 月 20 日 23:59 前報名"},
+      {name:"普通", price:250, desc:"12 月 21 日起報名"},
+      {name:"當日", price:300, desc:"現場購票，名額有限"}
+    ],
+    notes:["23:59 暫停演出進行倒數，00:01 繼續","入場另購 1 Drink $20","私人會員活動，成功報名後自動成為會員","預約須付全額才作保留，詳情經電郵聯絡"],
+    bookUrl:"https://forms.gle/YH6Cser2b5DHXoA7A", bookLabel:"立即預約",
+    sourceUrl:"https://www.instagram.com/p/Dg2CgjVvSjA/", sourceName:"PoP Star Production 公開帖文（2026-12-12）"
+  },
+  {
+    id:"popstar-mini20", title:"PoP Star mini live vol.20", organizer:"PoP Star Production",
+    date:"2027-01-01", open:"18:00", start:"18:30", thumb:"t-sky", thumbText:"mini live\nvol.20",
+    venue:"CHAMAME 茶豆", venueNote:"牛頭角觀塘道 368 號 1 樓 A（牛頭角站 B5 出口）", venuePublic:true,
+    tags:["countdown"], status:{text:"預約開放中", cls:"pill-open"},
+    lineup:["Sentimental Kiss","エレプリ","Re♡Kiss","栞クローバー Shiori Clover","毒花バレット","Paradise","Étoile Polaire","ZEIT","Nexit!","Diavolo","CELESTIA","花丸 HANAMARU","FOR.est","おそい犬","勿忘我","Harmonic Rhythm"],
+    priceFrom:280, drink:20,
+    tickets:[
+      {name:"普通", price:280, desc:"預約票"},
+      {name:"當日", price:330, desc:"現場購票，名額有限"},
+      {name:"兩天通票", price:480, desc:"包含 12 月 31 日及 1 月 1 日晚上活動"}
+    ],
+    notes:["入場另購 1 Drink $20","場地人數有限，滿額即止","預約須付全額才作保留，詳情經電郵聯絡"],
+    bookUrl:"https://forms.gle/m3eP1UH3Zc2118DG6", bookLabel:"立即預約",
+    sourceUrl:"https://www.instagram.com/p/Dg4nTQaB_gI/", sourceName:"PoP Star Production 公開帖文（2026-12-13）"
+  },
+  {
+    id:"frontier-1213", title:"Girls in The Frontier", organizer:"Frontier Production",
+    date:"2026-12-13", open:"17:45", start:"18:00", thumb:"t-mint", thumbText:"Girls in\nThe Frontier",
+    venue:"會員制場地", venueNote:"地址於當日以電郵通知", venuePublic:false,
+    tags:[], status:{text:"已結束", cls:"pill-past"},
+    lineup:["FRONTIER CUTE","Noir Paresse","ピュア恋物語","Hinachi","プリメモ","儚月テレパシー","バブルビーム","FBI","ASTRAMUSE","FRONTIER COOL","結局地獄","LoBeLia","Synchro Soul"],
+    priceFrom:160, drink:20,
+    tickets:[
+      {name:"全日 VIP", price:270, desc:"第一順位入場及後物販優先，含拍攝錄影許可"},
+      {name:"普通", price:220, desc:""},
+      {name:"女性", price:160, desc:""}
+    ],
+    notes:["會員制活動"],
+    bookUrl:"", bookLabel:"",
+    sourceUrl:"https://www.instagram.com/girls_in__the_frontier/", sourceName:"Girls in The Frontier 公開帖文"
+  },
+  {
+    id:"celestia-1206", title:"ETERNAL TESTAMENT：CELESTIA 第二楽章「契約」新體制披露 LIVE", organizer:"CELESTIA",
+    date:"2026-12-06", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"CELESTIA\n新體制披露",
+    venue:"會員制場地", venueNote:"購票後經電郵通知", venuePublic:false,
+    tags:[], status:{text:"已結束", cls:"pill-past"},
+    lineup:["CELESTIA","Itamiito","FBI","Synchro Soul","○○チルドレン","りな×スズ","Please Wait あ Moment"],
+    priceFrom:220, drink:20,
+    tickets:[
+      {name:"VIP", price:480, desc:"第一順位入場、物販優先、簽名海報及限定周邊"},
+      {name:"Normal", price:250, desc:""},
+      {name:"Earlybird", price:220, desc:""}
+    ],
+    notes:["票價另加 1 Drink $20"],
+    bookUrl:"", bookLabel:"",
+    sourceUrl:"https://www.instagram.com/p/DgAFvrVCkF7/", sourceName:"CELESTIA 公開帖文"
+  }
+];
+
+const GROUPS = [
+  {name:"モノクローム MONOCHROME", jp:"モノクローム", initial:"モ", color:"linear-gradient(140deg,#5d7d99,#33506b)", tags:["日系輕搖滾","電子流行","粵語原創"], note:"曾代表香港登上日本 Tokyo Idol Festival。"},
+  {name:"Kaleidoscope", jp:"カレイドスコープ", initial:"K", color:"linear-gradient(140deg,#f2a3c0,#e26d9c)", tags:["多元風格","粵語原創","應援教學"], note:"活躍於同人活動與日系偶像聯演舞台。"},
+  {name:"CELESTIA", jp:"セレスティア", initial:"C", color:"linear-gradient(140deg,#8d7fc4,#5f4f9e)", tags:["哥德世界觀","新體制"], note:"2026-12-06 完成新體制披露公演，現行四人體制。"},
+  {name:"花丸 HANAMARU", jp:"はなまる", initial:"花", color:"linear-gradient(140deg,#f6c3d7,#ec8fb4)", tags:["活躍中"], note:"近期出演 PoP Star mini live vol.20。"},
+  {name:"白日夢 Hakuchuumu", jp:"はくちゅうむ", initial:"夢", color:"linear-gradient(140deg,#a8d8ea,#5aa7c7)", tags:["王道系"], note:"日系王道風格，成員檔案核實中。"},
+  {name:"Nova", jp:"ノヴァ", initial:"N", color:"linear-gradient(140deg,#7fc8db,#2e8aa5)", tags:["電子音樂","AI 人偶概念"], note:"原創曲包括《NOVA時代》與粵語歌《夜茶》。"},
+  {name:"Ace Mode", jp:"エースモード", initial:"A", color:"linear-gradient(140deg,#f3b8a0,#e07a5f)", tags:["元氣系","撲克牌主題"], note:"曾主辦專唱廣東歌的「廣東話之夜」。"},
+  {name:"薄明 HAKUMEI", jp:"はくめい", initial:"薄", color:"linear-gradient(140deg,#c9d6df,#7d97a8)", tags:["活躍中"], note:"成員 Ayamai 曾發行日語原創單曲。"},
+  {name:"狂想 Serenade", jp:"きょうそう", initial:"狂", color:"linear-gradient(140deg,#e8a2b8,#c25e7e)", tags:["搖滾取向"], note:"Initial.Ks 旗下團體之一。"},
+  {name:"Synchro Soul", jp:"シンクロソウル", initial:"S", color:"linear-gradient(140deg,#8fd3bd,#4a9d80)", tags:["Frontier 旗下"], note:"跨年夜出演 FRONTiER FiESTA。"},
+  {name:"FBI", jp:"エフビーアイ", initial:"F", color:"linear-gradient(140deg,#f0d48a,#d9a94e)", tags:["活躍中"], note:"跨年夜出演 FRONTiER FiESTA。"},
+  {name:"Re♡Kiss", jp:"リキス", initial:"R", color:"linear-gradient(140deg,#f6c3d7,#e58bb1)", tags:["翻唱為主"], note:"2025 年初成立，成員多來自舞團背景。"}
+];
+
+const VENUES = [
+  {id:"chamame", name:"CHAMAME 茶豆 Livehouse", area:"牛頭角",
+   desc:"目前香港日系偶像活動最常用的公開場地之一，跨年兩場 PoP Star 活動都在這裡舉行。",
+   meta:["牛頭角觀塘道 368 號 1 樓 A","牛頭角站 B5 出口","地址公開"]},
+  {id:"tides", name:"TIDES", area:"黃埔",
+   desc:"黃埔的大型表演場地，曾舉行 ＠JAM×TALE in Hong Kong 的第二日演出。",
+   meta:["紅磡德安街 1 號黃埔天地","黃埔站","地址公開"]},
+  {id:"members", name:"會員制場地（電郵通知）", area:"地址不公開",
+   desc:"不少地下偶像活動採會員制，地址於活動當日凌晨以電郵通知購票者。我們會在演出卡上明確標示，購票後記得查收電郵。",
+   meta:["購票後通知","請留意電郵"]}
+];
+</script>
+<script>
+/* ============ 狀態與工具 ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+let oshi = new Set(JSON.parse(localStorage.getItem("chika-oshi") || "[]"));
+let eventFilter = "upcoming", groupFilter = "all", query = "", lineupFilter = "";
+
+const DOW = ["日","月","火","水","木","金","土"];
+const DOW_ZH = ["日","一","二","三","四","五","六"];
+function dObj(s){ const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d);}
+function isPast(ev){ return dObj(ev.date) < TODAY;}
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(msg){
+const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function saveOshi(){
+localStorage.setItem("chika-oshi", JSON.stringify([...oshi]));
+$("#oshiCount").textContent = oshi.size;
+}
+
+/* ============ 演出列表 ============ */
+function matchQuery(ev){
+if(!query) return true;
+const hay = [ev.title, ev.organizer, ev.venue,...ev.lineup].join(" ").toLowerCase();
+return query.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+function filteredEvents(){
+return EVENTS.filter(ev => {
+if(lineupFilter &&!ev.lineup.some(n => n.toLowerCase().includes(lineupFilter.toLowerCase()))) return false;
+if(!matchQuery(ev)) return false;
+switch(eventFilter){
+case "upcoming": return!isPast(ev);
+case "past": return isPast(ev);
+case "countdown": return ev.tags.includes("countdown") &&!isPast(ev);
+case "public": return ev.venuePublic &&!isPast(ev);
+case "oshi": return!isPast(ev) && ev.lineup.some(n => [...oshi].some(o => n.toLowerCase().includes(o.toLowerCase()) || o.toLowerCase().includes(n.toLowerCase())));
+default: return true;
+}
+}).sort((a,b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+}
+function renderEvents(){
+const list = filteredEvents();
+const box = $("#eventList");
+if(!list.length){
+box.innerHTML = `<div class="empty"><span class="serif">まだ何もない…</span>
+${eventFilter==="oshi" &&!oshi.size? "你還沒有加入任何推し團體，先到下面「團體檔案」按 ♡ 吧。": "這個條件下暫時沒有場次，換個篩選試試。"}
+<br><button class="btn btn-ghost" style="margin-top:14px" onclick="resetFilters()">清除篩選</button></div>`;
+return;
+}
+box.innerHTML = list.map(ev => {
+const d = dObj(ev.date), past = isPast(ev);
+return `<article class="event ${past? "past": ""}">
+<div class="dateblock">
+<div class="dow">${DOW[d.getDay()]}曜日</div>
+<div class="day">${d.getDate()}</div>
+<div class="ym">${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}（週${DOW_ZH[d.getDay()]}）</div>
+</div>
+<div class="thumb ${ev.thumb}"><span>${esc(ev.thumbText).replace(/\n/g,"<br>")}</span></div>
+<div class="ev-main">
+<div class="ev-top">
+<span class="pill ${ev.status.cls}">${esc(ev.status.text)}</span>
+<span class="pill ${ev.venuePublic? "pill-open": "pill-mail"}">${ev.venuePublic? "場地公開": "地址電郵通知"}</span>
+</div>
+<h3>${esc(ev.title)}</h3>
+<div class="ev-meta">
+<span>🕐 <b>${ev.open}</b> 開場 · <b>${ev.start}</b> 開演</span>
+<span>📍 <b>${esc(ev.venue)}</b></span>
+<span>主辦 ${esc(ev.organizer)}</span>
+</div>
+<div class="lineup">${ev.lineup.map(n =>
+`<button class="lchip ${[...oshi].some(o => n.toLowerCase().includes(o.toLowerCase()))? "oshi": ""}" data-lineup="${esc(n)}" title="只看 ${esc(n)} 的場次">${esc(n)}</button>`).join("")}
+</div>
+</div>
+<div class="ev-side">
+<div class="price">票價由<b> $${ev.priceFrom}</b> 起<span class="drink">另加 1 Drink $${ev.drink}</span></div>
+<div class="ev-btns">
+<button class="btn btn-ghost" data-open-event="${ev.id}">詳情</button>
+${ev.bookUrl &&!past? `<a class="btn btn-sakura" href="${ev.bookUrl}" target="_blank" rel="noopener">${esc(ev.bookLabel)}</a>`: ""}
+</div>
+</div>
+</article>`;
+}).join("");
+}
+function resetFilters(){
+eventFilter = "upcoming"; query = ""; lineupFilter = "";
+$("#searchInput").value = "";
+$$("#eventFilters.chip").forEach(c => c.classList.toggle("on", c.dataset.filter === "upcoming"));
+renderEvents();
+}
+
+/* ============ 團體 ============ */
+function nextShow(groupName){
+const key = groupName.split(" ")[0].toLowerCase();
+const evs = EVENTS.filter(ev =>!isPast(ev) &&
+ev.lineup.some(n => n.toLowerCase().includes(key) || groupName.toLowerCase().includes(n.toLowerCase())))
+.sort((a,b) => a.date.localeCompare(b.date));
+return evs[0] || null;
+}
+function renderGroups(){
+let list = GROUPS;
+if(groupFilter === "oshi") list = list.filter(g => oshi.has(g.name));
+if(groupFilter === "soon") list = list.filter(g => nextShow(g.name));
+const box = $("#groupGrid");
+if(!list.length){
+box.innerHTML = `<div class="empty" style="grid-column:1/-1"><span class="serif">推しはまだいない</span>還沒有推し團體，在「全部」裡按 ♡ 加入吧。</div>`;
+return;
+}
+box.innerHTML = list.map(g => {
+const nx = nextShow(g.name), on = oshi.has(g.name);
+const nd = nx? dObj(nx.date): null;
+return `<article class="group" style="--gc:${g.color}">
+<div class="g-avatar">${esc(g.initial)}</div>
+<h3>${esc(g.name)}</h3><div class="g-jp">${esc(g.jp)}</div>
+<div class="g-tags">${g.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+<p class="g-next">${nx
+? `下一場 <b>${nd.getMonth()+1}/${nd.getDate()}（週${DOW_ZH[nd.getDay()]}）${nx.start}</b><br>${esc(nx.title)}`
+: esc(g.note)}</p>
+<div class="g-foot">
+<button class="oshibtn ${on? "on": ""}" data-oshi="${esc(g.name)}">${on? "♥ 推し中": "♡ 加入推し"}</button>
+<button class="g-view" data-view-group="${esc(g.name)}">場次</button>
+</div>
+</article>`;
+}).join("");
+}
+
+/* ============ 場地 ============ */
+function renderVenues(){
+$("#venueList").innerHTML = VENUES.map(v => `
+<article class="venue reveal" id="venue-${v.id}">
+<h3>${esc(v.name)} <span class="pill ${v.id==="members"? "pill-mail": "pill-open"}">${esc(v.area)}</span></h3>
+<p>${esc(v.desc)}</p>
+<div class="v-meta">${v.meta.map(m => `<span class="lchip">${esc(m)}</span>`).join("")}</div>
+</article>`).join("");
+}
+
+/* ============ 詳情抽屜 ============ */
+function openEvent(id){
+const ev = EVENTS.find(e => e.id === id); if(!ev) return;
+const d = dObj(ev.date), past = isPast(ev);
+$("#drawer").innerHTML = `
+<div class="dr-hero ${ev.thumb}">
+<button class="dr-close" id="drClose" aria-label="關閉">✕</button>
+<span class="pill">${esc(ev.status.text)}</span>
+<h3>${esc(ev.title)}</h3>
+<p>${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日（週${DOW_ZH[d.getDay()]}）· 主辦 ${esc(ev.organizer)}</p>
+</div>
+<div class="dr-body">
+<div class="dr-sec"><h4>時間表 TIMETABLE</h4><div class="tl">
+<div class="tl-row"><time>${ev.open}</time><span><b>開場</b> OPEN</span></div>
+<div class="tl-row"><time>${ev.start}</time><span><b>開演</b> START</span></div>
+${ev.id==="popstar-countdown"? `<div class="tl-row"><time>23:59</time><span><b>倒數</b> COUNTDOWN，00:01 繼續演出</span></div>`: ""}
+<div class="tl-row"><time>終演後</time><span>物販 / 特典會（以主辦方當日公布為準）</span></div>
+</div></div>
+<div class="dr-sec"><h4>出演陣容 LINEUP</h4>
+<div class="lineup" style="margin-top:0">${ev.lineup.map(n => `<span class="lchip">${esc(n)}</span>`).join("")}</div>
+</div>
+<div class="dr-sec"><h4>票價 TICKETS</h4>
+${ev.tickets.map(t => `<div class="ticket"><div><b>${esc(t.name)}</b>${t.desc? `<small>${esc(t.desc)}</small>`: ""}</div><div class="tp">$${t.price}</div></div>`).join("")}
+<p style="font-size:12.5px;color:var(--ink-faint);margin-top:4px">另加 1 Drink $${ev.drink}（入場時購買）</p>
+</div>
+<div class="dr-sec"><h4>場地 VENUE</h4>
+<p style="font-size:15px;line-height:1.9"><b>${esc(ev.venue)}</b><br><span style="color:var(--ink-soft)">${esc(ev.venueNote)}</span></p>
+</div>
+<div class="dr-sec"><h4>注意事項 NOTES</h4>
+<div class="dr-note">${ev.notes.map(n => `・${esc(n)}`).join("<br>")}</div>
+</div>
+<div class="dr-actions">
+${ev.bookUrl &&!past? `<a class="btn btn-sakura" href="${ev.bookUrl}" target="_blank" rel="noopener">${esc(ev.bookLabel)}</a>`: ""}
+<button class="btn btn-ghost" id="drCal">加入日曆</button>
+<button class="btn btn-ghost" id="drShare">複製分享文</button>
+</div>
+<p class="src">資料來源：<a href="${ev.sourceUrl}" target="_blank" rel="noopener">${esc(ev.sourceName)}</a><br>核實日期 2026-12-14，如有變動以主辦方公布為準。</p>
+</div>`;
+$("#overlay").classList.add("open");
+const dr = $("#drawer"); dr.classList.add("open"); dr.setAttribute("aria-hidden","false");
+document.body.style.overflow = "hidden";
+$("#drClose").onclick = closeDrawer;
+$("#drCal").onclick = () => downloadICS(ev);
+$("#drShare").onclick = () => {
+const text = `${d.getMonth()+1}/${d.getDate()}（週${DOW_ZH[d.getDay()]}）${ev.open} 開場 / ${ev.start} 開演 @ ${ev.venue}，票價 $${ev.priceFrom} 起（另加 1 Drink $${ev.drink}）。陣容：${ev.lineup.join(" / ")} — via CHIKA SCENE`;
+navigator.clipboard?.writeText(text).then(() => toast("分享文已複製，去貼給朋友吧 ✦"));
+};
+}
+function closeDrawer(){
+$("#overlay").classList.remove("open");
+const dr = $("#drawer"); dr.classList.remove("open"); dr.setAttribute("aria-hidden","true");
+document.body.style.overflow = "";
+}
+function downloadICS(ev){
+const dt = ev.date.replace(/-/g,"") + "T" + ev.start.replace(":","") + "00";
+const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CHIKA SCENE//HK//ZH","BEGIN:VEVENT",
+"UID:" + ev.id + "@chikascene.com","DTSTART;TZID=Asia/Hong_Kong:" + dt,
+"SUMMARY:" + ev.title,"LOCATION:" + ev.venue + " " + ev.venueNote,
+"DESCRIPTION:陣容：" + ev.lineup.join(" / ") + "；票價 $" + ev.priceFrom + " 起，另加 1 Drink $" + ev.drink,
+"END:VEVENT","END:VCALENDAR"].join("\r\n");
+const a = document.createElement("a");
+a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"}));
+a.download = ev.id + ".ics"; a.click(); URL.revokeObjectURL(a.href);
+toast("日曆檔已下載，記得加入你的日曆 ✦");
+}
+
+/* ============ 互動綁定 ============ */
+document.addEventListener("click", e => {
+const open = e.target.closest("[data-open-event]");
+if(open){ openEvent(open.dataset.openEvent); return;}
+const lc = e.target.closest("[data-lineup]");
+if(lc){
+lineupFilter = lc.dataset.lineup; eventFilter = "all"; query = "";
+$$("#eventFilters.chip").forEach(c => c.classList.toggle("on", c.dataset.filter === "all"));
+renderEvents();
+$("#events").scrollIntoView({behavior:"smooth"});
+toast(`只看 ${lineupFilter} 出演的場次`);
+return;
+}
+const ob = e.target.closest("[data-oshi]");
+if(ob){
+const name = ob.dataset.oshi;
+if(oshi.has(name)){ oshi.delete(name); toast(`已取消推し ${name}`);}
+else { oshi.add(name); toast(`♥ ${name} 已加入我的推し`);}
+saveOshi(); renderGroups(); renderEvents();
+return;
+}
+const vg = e.target.closest("[data-view-group]");
+if(vg){
+query = vg.dataset.viewGroup.split(" ")[0]; lineupFilter = "";
+eventFilter = "all"; $("#searchInput").value = query;
+$$("#eventFilters.chip").forEach(c => c.classList.toggle("on", c.dataset.filter === "all"));
+renderEvents();
+$("#events").scrollIntoView({behavior:"smooth"});
+return;
+}
+const pin = e.target.closest("[data-venue]");
+if(pin){
+$$(".venue").forEach(v => v.classList.remove("hl"));
+const card = $("#venue-" + pin.dataset.venue);
+if(card){ card.classList.add("hl"); card.scrollIntoView({behavior:"smooth", block:"center"});}
+}
+});
+$("#overlay").addEventListener("click", closeDrawer);
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeDrawer();});
+
+$$("#eventFilters.chip").forEach(c => c.addEventListener("click", () => {
+eventFilter = c.dataset.filter; lineupFilter = "";
+$$("#eventFilters.chip").forEach(x => x.classList.toggle("on", x === c));
+renderEvents();
+}));
+$$("#groupFilters.chip").forEach(c => c.addEventListener("click", () => {
+groupFilter = c.dataset.gfilter;
+$$("#groupFilters.chip").forEach(x => x.classList.toggle("on", x === c));
+renderGroups();
+}));
+$$("#quickChips.chip").forEach(c => c.addEventListener("click", () => {
+eventFilter = c.dataset.quick; lineupFilter = "";
+$$("#eventFilters.chip").forEach(x => x.classList.toggle("on", x.dataset.filter === eventFilter));
+renderEvents();
+$("#events").scrollIntoView({behavior:"smooth"});
+}));
+$("#oshiCountBtn").addEventListener("click", () => {
+eventFilter = "oshi"; lineupFilter = "";
+$$("#eventFilters.chip").forEach(x => x.classList.toggle("on", x.dataset.filter === "oshi"));
+renderEvents();
+$("#events").scrollIntoView({behavior:"smooth"});
+});
+$("#searchForm").addEventListener("submit", e => {
+e.preventDefault();
+query = $("#searchInput").value.trim(); lineupFilter = "";
+if(query) eventFilter = "all";
+$$("#eventFilters.chip").forEach(x => x.classList.toggle("on", x.dataset.filter === eventFilter));
+renderEvents();
+$("#events").scrollIntoView({behavior:"smooth"});
+});
+$("#searchInput").addEventListener("input", e => {
+query = e.target.value.trim(); lineupFilter = "";
+if(query) eventFilter = "all";
+renderEvents();
+});
+
+/* ============ 倒數 / 跑馬燈 / 進場動畫 ============ */
+function tickCountdown(){
+const target = new Date("2026-12-31T22:30:00+08:00");
+let diff = Math.max(0, target - new Date());
+const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24,
+m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
+const set = (k,v) => { const el = document.querySelector(`[data-cd="${k}"]`); if(el) el.textContent = v;};
+set("d", d); set("h", String(h).padStart(2,"0")); set("m", String(m).padStart(2,"0")); set("s", String(s).padStart(2,"0"));
+}
+setInterval(tickCountdown, 1000); tickCountdown();
+
+const mqItems = ["CHIKA SCENE","香港地下偶像","今後のライブ","推しに会いに行こう","HONG KONG","地下の星、香港で光る","LIVE INFORMATION"];
+$("#mqTrack").innerHTML = [...mqItems,...mqItems].map(t => `<span>${t}</span><i>✦</i>`).join("");
+
+const io = new IntersectionObserver(es => es.forEach(en => {
+if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);}
+}), {threshold:.12});
+$$(".reveal").forEach(el => io.observe(el));
+
+/* ============ 初始化 ============ */
+$("#statEvents").innerHTML = EVENTS.filter(ev =>!isPast(ev)).length + "<i>場</i>";
+$("#statGroups").innerHTML = GROUPS.length + "<i>團</i>";
+saveOshi(); renderEvents(); renderGroups(); renderVenues();
+$$("#venueList.reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
