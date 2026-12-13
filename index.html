@@ -99,14 +99,14 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:14px
 
 /* featured poster */
 .feature{position:relative}
-.poster{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-height:560px;width:100%;
+.poster{position:relative;border-radius:28px;overflow:hidden;width:100%;display:flex;
   background:linear-gradient(165deg,#bfe6f2 0%,#e8f4f8 34%,#fbe9f1 68%,#f7d9e6 100%);
   box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.8)}
 .poster::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
   background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,255,255,0) 68%);top:-110px;right:-80px}
 .poster::after{content:"";position:absolute;inset:auto -20% -32% -20%;height:55%;
   background:radial-gradient(ellipse at 50% 100%,rgba(127,200,219,.5),transparent 70%)}
-.poster-inner{position:absolute;inset:0;padding:34px;display:flex;flex-direction:column;z-index:2}
+.poster-inner{position:relative;flex:1;min-height:540px;padding:34px;display:flex;flex-direction:column;z-index:2}
 .poster-tag{align-self:flex-start;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);
   font-size:11px;font-weight:900;letter-spacing:.28em;padding:8px 15px;border-radius:999px;color:var(--sakura-deep)}
 .poster-vert{position:absolute;right:26px;top:96px;writing-mode:vertical-rl;letter-spacing:.5em;
@@ -115,10 +115,10 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:14px
 .poster .p-meta{margin-top:14px;font-size:14.5px;color:var(--ink-soft);line-height:1.9;font-weight:500}
 .poster .p-meta b{color:var(--ink)}
 .countdown{display:flex;gap:10px;margin-top:20px}
-.cd{background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:16px;padding:10px 0;width:72px;text-align:center;
+.cd{background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:16px;padding:12px 0 11px;width:72px;text-align:center;
   box-shadow:var(--shadow-sm)}
 .cd b{font-family:"Shippori Mincho",serif;font-size:26px;display:block;line-height:1.05}
-.cd span{font-size:10.5px;font-weight:900;letter-spacing:.2em;color:var(--ink-faint)}
+.cd span{display:block;margin-top:3px;font-size:10.5px;font-weight:900;letter-spacing:.2em;color:var(--ink-faint);line-height:1.4}
 .poster .btn{margin-top:20px;align-self:flex-start}
 .sparkle{position:absolute;color:#fff;text-shadow:0 0 12px rgba(242,163,192,.9);animation:tw 2.6s ease-in-out infinite;z-index:2}
 @keyframes tw{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
@@ -300,7 +300,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
 
 @media(max-width:1020px){
   .hero-grid{grid-template-columns:1fr;gap:38px}
-  .poster{aspect-ratio:16/11;max-height:none}
+  .poster-inner{min-height:0;padding:28px}
   .groups{grid-template-columns:repeat(2,1fr)}
   .venue-grid{grid-template-columns:1fr}
   .event{grid-template-columns:82px 1fr;grid-template-rows:auto auto}
@@ -318,6 +318,10 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
   .ev-btns .btn{padding:11px 17px}
   .stats{gap:24px}
   .poster-vert{display:none}
+  .poster-inner{padding:24px 22px}
+  .poster h2{font-size:30px}
+  .cd{width:64px}
+  .countdown{gap:8px;flex-wrap:wrap}
   .mobilenav{display:flex}
   .sec-head p{margin-left:0}
   footer{padding-bottom:130px}
