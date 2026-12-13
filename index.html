@@ -470,6 +470,39 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
 const DATA_UPDATED = "2026-12-14";
 const EVENTS = [
   {
+    id:"yakoboku-christmas-1224", title:"YAKOBOKU主催「学園祭・クリスマスイブの約束」", organizer:"YAKOBOKU",
+    date:"2026-12-24", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"学園祭\nクリスマスイブ",
+    venue:"旺角區（地址電郵通知）", venueNote:"詳細地址於 12 月 23 日晚以電郵通知購票者", venuePublic:false,
+    tags:[], status:{text:"VIP 至 12/15", cls:"pill-hot"},
+    lineup:["YAKOBOKU","花丸 HANAMARU","Kaleidoscope","M.A.D"],
+    priceFrom:200, drink:20,
+    tickets:[
+      {name:"VIP", price:400, desc:"12 月 15 日 23:59 截止。第一順位入場及後物販，含 Fast Pass、全員合照、聖誕衣裝掛件、紀念票"},
+      {name:"普通", price:200, desc:"12 月 23 日 23:59 截止。第二順位入場及後物販，含紀念票"},
+      {name:"Walk-in", price:250, desc:"現場購票"}
+    ],
+    notes:["聖誕特別衣裝公演","YAKOBOKU 學生會成員減 $20","入場另加 1 Drink $20","YAKOBOKU 演出時段不開放拍攝及錄影"],
+    bookUrl:"https://forms.gle/7C653QYT6rsiZKFJ8", bookLabel:"立即預約",
+    sourceUrl:"https://www.instagram.com/p/DgrlN5MqFP7/", sourceName:"YAKOBOKU 公開帖文（2026-12-08）"
+  },
+  {
+    id:"arisukiri-birthday-0116", title:"有栖キリ2026生誕祭「ボロ兎の贈りもの」", organizer:"有栖キリ（YAKOBOKU）",
+    date:"2027-01-16", open:"18:00", start:"18:30", thumb:"t-night", thumbText:"有栖キリ\n生誕祭",
+    venue:"CHAMAME 茶豆", venueNote:"牛頭角觀塘道 368 號 1 樓 A（牛頭角站 B5 出口）", venuePublic:true,
+    tags:[], status:{text:"預約開放中", cls:"pill-open"},
+    lineup:["YAKOBOKU","Twinkle☆Charm","Aconitine Schale","Itamiito","Toxic Enoch","朝日ひな","兎萌さき","水野ゆみ"],
+    priceFrom:170, drink:20,
+    tickets:[
+      {name:"VIP", price:520, desc:"第一順位入場及特典會，含紀念門票、特別 T 恤、匙扣、生寫、證件照、Fast Pass、15 秒影片券"},
+      {name:"普通", price:200, desc:"第二順位入場及特典會，含紀念門票"},
+      {name:"女性", price:170, desc:"第二順位入場及特典會"},
+      {name:"當日", price:250, desc:"第三順位入場及特典會"}
+    ],
+    notes:["所有門票入場另加 1 Drink $20","一份表格只可購買一張門票","演出全程嚴禁拍攝、錄音及錄影（開放曲目除外）"],
+    bookUrl:"https://forms.gle/Jzv3aEJGWxYFuasb8", bookLabel:"立即預約",
+    sourceUrl:"https://www.instagram.com/p/Dgu_YC9Izt_/", sourceName:"有栖キリ 公開帖文（2026-12-09）"
+  },
+  {
     id:"frontier-fiesta", title:"FRONTiER FiESTA", organizer:"Frontier Production",
     date:"2026-12-31", open:"17:30", start:"18:00", thumb:"t-sakura", thumbText:"FRONTiER\nFiESTA",
     venue:"會員制場地", venueNote:"地址於當日 00:00 後以電郵通知購票者", venuePublic:false,
@@ -565,6 +598,7 @@ const GROUPS = [
   {name:"狂想 Serenade", ig:"kyousousrn_official", jp:"きょうそう", initial:"狂", color:"linear-gradient(140deg,#e8a2b8,#c25e7e)", tags:["搖滾取向"], note:"Initial.Ks 旗下團體之一。"},
   {name:"Synchro Soul", ig:"synchro_soul.info", jp:"シンクロソウル", initial:"S", color:"linear-gradient(140deg,#8fd3bd,#4a9d80)", tags:["Frontier 旗下"], note:"跨年夜出演 FRONTiER FiESTA。"},
   {name:"FBI", ig:"fbi_idolinfo_", jp:"エフビーアイ", initial:"F", color:"linear-gradient(140deg,#f0d48a,#d9a94e)", tags:["活躍中"], note:"跨年夜出演 FRONTiER FiESTA。"},
+  {name:"YAKOBOKU ヤコボク", ig:"yakoboku_info", jp:"ヤコボク", initial:"Y", color:"linear-gradient(140deg,#f6c3d7,#e58bb1)", tags:["スクールアイドル","學園主題"], note:"概念「スクールアイドル、若々しく自由な夜の花が咲く」。"},
   {name:"Re♡Kiss", ig:"rekiss__official", jp:"リキス", initial:"R", color:"linear-gradient(140deg,#f6c3d7,#e58bb1)", tags:["翻唱為主"], note:"2025 年初成立，成員多來自舞團背景。"}
 ];
 
