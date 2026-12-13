@@ -350,7 +350,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
         <div class="stats">
           <div class="stat"><b id="statEvents">–</b><span>近期演出</span></div>
           <div class="stat"><b id="statGroups">–</b><span>收錄團體</span></div>
-          <div class="stat"><b>12/14</b><span>資料核實</span></div>
+          <div class="stat"><b id="statUpdated">12/14</b><span>資料核實</span></div>
         </div>
       </div>
       <div class="feature">
@@ -391,7 +391,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
       <button class="chip" data-filter="oshi">我的推し出演</button>
       <button class="chip" data-filter="past">近期回顧</button>
     </div>
-    <div class="note">原型版資料核實於 <b>2026-12-14</b>，來源為主辦方公開帖文。標示「電郵通知」的場次為會員制活動，地址由主辦方於當日通知購票者；購票前請以主辦方最新公布為準。</div>
+    <div class="note">資料核實於 <b id="noteUpdated">2026-12-14</b>，來源為主辦方公開帖文。標示「電郵通知」的場次為會員制活動，地址由主辦方於當日通知購票者；購票前請以主辦方最新公布為準。</div>
     <div id="eventList"></div>
   </section>
 
@@ -459,7 +459,8 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
   <a href="#events">演出</a><a href="#groups">團體</a><a href="#venues">場地</a><a href="#top">搜尋</a>
 </nav>
 <script>
-/* ============ 資料（核實於 2026-12-14，來源：主辦方公開帖文） ============ */
+/* ============ 資料（來源：主辦方公開帖文；每日自動更新只改 DATA_UPDATED 與 EVENTS） ============ */
+const DATA_UPDATED = "2026-12-14";
 const EVENTS = [
   {
     id:"frontier-fiesta", title:"FRONTiER FiESTA", organizer:"Frontier Production",
@@ -745,7 +746,7 @@ ${ev.bookUrl &&!past? `<a class="btn btn-sakura" href="${ev.bookUrl}" target="_b
 <button class="btn btn-ghost" id="drCal">加入日曆</button>
 <button class="btn btn-ghost" id="drShare">複製分享文</button>
 </div>
-<p class="src">資料來源：<a href="${ev.sourceUrl}" target="_blank" rel="noopener">${esc(ev.sourceName)}</a><br>核實日期 2026-12-14，如有變動以主辦方公布為準。</p>
+<p class="src">資料來源：<a href="${ev.sourceUrl}" target="_blank" rel="noopener">${esc(ev.sourceName)}</a><br>核實日期 ${DATA_UPDATED}，如有變動以主辦方公布為準。</p>
 </div>`;
 $("#overlay").classList.add("open");
 const dr = $("#drawer"); dr.classList.add("open"); dr.setAttribute("aria-hidden","false");
@@ -873,6 +874,9 @@ $$(".reveal").forEach(el => io.observe(el));
 /* ============ 初始化 ============ */
 $("#statEvents").innerHTML = EVENTS.filter(ev =>!isPast(ev)).length + "<i>場</i>";
 $("#statGroups").innerHTML = GROUPS.length + "<i>團</i>";
+const _du = DATA_UPDATED.split("-");
+$("#statUpdated").textContent = Number(_du[1]) + "/" + Number(_du[2]);
+$("#noteUpdated").textContent = DATA_UPDATED;
 saveOshi(); renderEvents(); renderGroups(); renderVenues();
 $$("#venueList.reveal").forEach(el => io.observe(el));
 </script>
