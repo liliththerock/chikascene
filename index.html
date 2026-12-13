@@ -243,6 +243,13 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
 .foot p{font-size:13px;color:var(--ink-faint);line-height:2;max-width:520px}
 .foot .f-links{margin-left:auto;display:flex;gap:22px;font-size:13.5px;font-weight:700;color:var(--ink-soft)}
 
+.group{cursor:pointer}
+.g-ig{font-size:12px;color:var(--sakura-deep,#d96b93);letter-spacing:.04em;margin-top:2px}
+.g-ig.muted{color:#9aa7b1}
+.ig-embed-wrap{margin-top:14px;min-height:120px}
+.ig-embed-wrap .instagram-media{margin:0 auto!important;min-width:0!important;width:100%!important}
+.dr-h{font-family:"Shippori Mincho","Noto Serif TC",serif;font-size:17px;margin:26px 0 4px}
+.ig-fallback{display:block;text-align:center;padding:18px;border:1px dashed #e5c3d2;border-radius:14px;color:#8a97a3;font-size:13px}
 /* drawer */
 .overlay{position:fixed;inset:0;background:rgba(33,48,62,.42);backdrop-filter:blur(5px);
   opacity:0;pointer-events:none;transition:opacity .25s;z-index:80}
@@ -547,18 +554,18 @@ const EVENTS = [
 ];
 
 const GROUPS = [
-  {name:"モノクローム MONOCHROME", jp:"モノクローム", initial:"モ", color:"linear-gradient(140deg,#5d7d99,#33506b)", tags:["日系輕搖滾","電子流行","粵語原創"], note:"曾代表香港登上日本 Tokyo Idol Festival。"},
-  {name:"Kaleidoscope", jp:"カレイドスコープ", initial:"K", color:"linear-gradient(140deg,#f2a3c0,#e26d9c)", tags:["多元風格","粵語原創","應援教學"], note:"活躍於同人活動與日系偶像聯演舞台。"},
-  {name:"CELESTIA", jp:"セレスティア", initial:"C", color:"linear-gradient(140deg,#8d7fc4,#5f4f9e)", tags:["哥德世界觀","新體制"], note:"2026-12-06 完成新體制披露公演，現行四人體制。"},
-  {name:"花丸 HANAMARU", jp:"はなまる", initial:"花", color:"linear-gradient(140deg,#f6c3d7,#ec8fb4)", tags:["活躍中"], note:"近期出演 PoP Star mini live vol.20。"},
-  {name:"白日夢 Hakuchuumu", jp:"はくちゅうむ", initial:"夢", color:"linear-gradient(140deg,#a8d8ea,#5aa7c7)", tags:["王道系"], note:"日系王道風格，成員檔案核實中。"},
+  {name:"モノクローム MONOCHROME", ig:"mono_info", jp:"モノクローム", initial:"モ", color:"linear-gradient(140deg,#5d7d99,#33506b)", tags:["日系輕搖滾","電子流行","粵語原創"], note:"曾代表香港登上日本 Tokyo Idol Festival。"},
+  {name:"Kaleidoscope", ig:"kaleidoscope.info", jp:"カレイドスコープ", initial:"K", color:"linear-gradient(140deg,#f2a3c0,#e26d9c)", tags:["多元風格","粵語原創","應援教學"], note:"活躍於同人活動與日系偶像聯演舞台。"},
+  {name:"CELESTIA", ig:"celestia_info", jp:"セレスティア", initial:"C", color:"linear-gradient(140deg,#8d7fc4,#5f4f9e)", tags:["哥德世界觀","新體制"], note:"2026-12-06 完成新體制披露公演，現行四人體制。"},
+  {name:"花丸 HANAMARU", ig:"hanamaru_info", jp:"はなまる", initial:"花", color:"linear-gradient(140deg,#f6c3d7,#ec8fb4)", tags:["活躍中"], note:"近期出演 PoP Star mini live vol.20。"},
+  {name:"白日夢 Hakuchuumu", ig:"hakuchuumu.official", jp:"はくちゅうむ", initial:"夢", color:"linear-gradient(140deg,#a8d8ea,#5aa7c7)", tags:["王道系"], note:"日系王道風格，成員檔案核實中。"},
   {name:"Nova", jp:"ノヴァ", initial:"N", color:"linear-gradient(140deg,#7fc8db,#2e8aa5)", tags:["電子音樂","AI 人偶概念"], note:"原創曲包括《NOVA時代》與粵語歌《夜茶》。"},
-  {name:"Ace Mode", jp:"エースモード", initial:"A", color:"linear-gradient(140deg,#f3b8a0,#e07a5f)", tags:["元氣系","撲克牌主題"], note:"曾主辦專唱廣東歌的「廣東話之夜」。"},
-  {name:"薄明 HAKUMEI", jp:"はくめい", initial:"薄", color:"linear-gradient(140deg,#c9d6df,#7d97a8)", tags:["活躍中"], note:"成員 Ayamai 曾發行日語原創單曲。"},
-  {name:"狂想 Serenade", jp:"きょうそう", initial:"狂", color:"linear-gradient(140deg,#e8a2b8,#c25e7e)", tags:["搖滾取向"], note:"Initial.Ks 旗下團體之一。"},
-  {name:"Synchro Soul", jp:"シンクロソウル", initial:"S", color:"linear-gradient(140deg,#8fd3bd,#4a9d80)", tags:["Frontier 旗下"], note:"跨年夜出演 FRONTiER FiESTA。"},
-  {name:"FBI", jp:"エフビーアイ", initial:"F", color:"linear-gradient(140deg,#f0d48a,#d9a94e)", tags:["活躍中"], note:"跨年夜出演 FRONTiER FiESTA。"},
-  {name:"Re♡Kiss", jp:"リキス", initial:"R", color:"linear-gradient(140deg,#f6c3d7,#e58bb1)", tags:["翻唱為主"], note:"2025 年初成立，成員多來自舞團背景。"}
+  {name:"Ace Mode", ig:"ace_mode_official", jp:"エースモード", initial:"A", color:"linear-gradient(140deg,#f3b8a0,#e07a5f)", tags:["元氣系","撲克牌主題"], note:"曾主辦專唱廣東歌的「廣東話之夜」。"},
+  {name:"薄明 HAKUMEI", ig:"hakumei_info", jp:"はくめい", initial:"薄", color:"linear-gradient(140deg,#c9d6df,#7d97a8)", tags:["活躍中"], note:"成員 Ayamai 曾發行日語原創單曲。"},
+  {name:"狂想 Serenade", ig:"kyousousrn_official", jp:"きょうそう", initial:"狂", color:"linear-gradient(140deg,#e8a2b8,#c25e7e)", tags:["搖滾取向"], note:"Initial.Ks 旗下團體之一。"},
+  {name:"Synchro Soul", ig:"synchro_soul.info", jp:"シンクロソウル", initial:"S", color:"linear-gradient(140deg,#8fd3bd,#4a9d80)", tags:["Frontier 旗下"], note:"跨年夜出演 FRONTiER FiESTA。"},
+  {name:"FBI", ig:"fbi_idolinfo_", jp:"エフビーアイ", initial:"F", color:"linear-gradient(140deg,#f0d48a,#d9a94e)", tags:["活躍中"], note:"跨年夜出演 FRONTiER FiESTA。"},
+  {name:"Re♡Kiss", ig:"rekiss__official", jp:"リキス", initial:"R", color:"linear-gradient(140deg,#f6c3d7,#e58bb1)", tags:["翻唱為主"], note:"2025 年初成立，成員多來自舞團背景。"}
 ];
 
 const VENUES = [
@@ -685,9 +692,10 @@ return;
 box.innerHTML = list.map(g => {
 const nx = nextShow(g.name), on = oshi.has(g.name);
 const nd = nx? dObj(nx.date): null;
-return `<article class="group" style="--gc:${g.color}">
+return `<article class="group" style="--gc:${g.color}" data-group-card="${esc(g.name)}" title="查看 ${esc(g.name)} 檔案">
 <div class="g-avatar">${esc(g.initial)}</div>
 <h3>${esc(g.name)}</h3><div class="g-jp">${esc(g.jp)}</div>
+${g.ig? `<div class="g-ig">@${esc(g.ig)}</div>`: `<div class="g-ig muted">IG 待核實</div>`}
 <div class="g-tags">${g.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
 <p class="g-next">${nx
 ? `下一場 <b>${nd.getMonth()+1}/${nd.getDate()}（週${DOW_ZH[nd.getDay()]}）${nx.start}</b><br>${esc(nx.title)}`
@@ -758,6 +766,52 @@ const text = `${d.getMonth()+1}/${d.getDate()}（週${DOW_ZH[d.getDay()]}）${ev
 navigator.clipboard?.writeText(text).then(() => toast("分享文已複製，去貼給朋友吧 ✦"));
 };
 }
+/* ============ 團體檔案抽屜 + Instagram 官方嵌入 ============ */
+let igScriptState = "none";
+function loadIgEmbed(handle){
+const box = $("#igEmbed"); if(!box) return;
+box.innerHTML = `<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/${handle}/" data-instgrm-version="14"><a class="ig-fallback" href="https://www.instagram.com/${handle}/" target="_blank" rel="noopener">正在載入 @${handle} 的 Instagram…<br>如未顯示，點此直接前往</a></blockquote>`;
+const process = () => { if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process(); };
+if(igScriptState === "loaded"){ process(); return; }
+if(igScriptState === "loading"){ document.querySelector('script[src*="instagram.com/embed.js"]').addEventListener("load", process); return; }
+igScriptState = "loading";
+const sc = document.createElement("script");
+sc.async = true; sc.src = "https://www.instagram.com/embed.js";
+sc.onload = () => { igScriptState = "loaded"; process(); };
+document.body.appendChild(sc);
+}
+function openGroup(name){
+const g = GROUPS.find(x => x.name === name); if(!g) return;
+const nx = nextShow(g.name), nd = nx? dObj(nx.date): null, on = oshi.has(g.name);
+$("#drawer").innerHTML = `
+<div class="dr-hero" style="background:${g.color}">
+<button class="dr-close" id="drClose" aria-label="關閉">✕</button>
+<div class="dr-hero-in">
+<span class="pill pill-open">${esc(g.jp)}</span>
+<h3>${esc(g.name)}</h3>
+<p>${g.ig? "@" + esc(g.ig): "Instagram 帳號待核實"}</p>
+</div>
+</div>
+<div class="dr-body">
+<div class="g-tags">${g.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
+<p class="g-next" style="margin-top:12px">${nx
+? `下一場 <b>${nd.getMonth()+1}/${nd.getDate()}（週${DOW_ZH[nd.getDay()]}）${nx.start}</b> · ${esc(nx.title)}<br>${esc(nx.venue)}`
+: esc(g.note)}</p>
+<div class="dr-actions">
+<button class="btn ${on? "btn-sakura": "btn-ghost"}" data-oshi="${esc(g.name)}">${on? "♥ 推し中": "♡ 加入推し"}</button>
+<button class="btn btn-ghost" data-view-group="${esc(g.name)}">看她的場次</button>
+${g.ig? `<a class="btn btn-sakura" href="https://www.instagram.com/${g.ig}/" target="_blank" rel="noopener">前往 Instagram</a>`: ""}
+</div>
+${g.ig? `<h4 class="dr-h">Instagram 最新帖文</h4><div class="ig-embed-wrap" id="igEmbed"></div>
+<p class="src">由 Instagram 官方嵌入即時載入，顯示該帳號最新帖文；如對方關閉嵌入或帳號轉為私人，將無法顯示。</p>`
+: `<p class="src">官方 Instagram 帳號尚待核實，核實後會在這裡嵌入最新帖文。</p>`}
+</div>`;
+$("#overlay").classList.add("open");
+const dr = $("#drawer"); dr.classList.add("open"); dr.setAttribute("aria-hidden","false");
+dr.scrollTop = 0; document.body.style.overflow = "hidden";
+$("#drClose").addEventListener("click", closeDrawer);
+if(g.ig) loadIgEmbed(g.ig);
+}
 function closeDrawer(){
 $("#overlay").classList.remove("open");
 const dr = $("#drawer"); dr.classList.remove("open"); dr.setAttribute("aria-hidden","true");
@@ -795,6 +849,7 @@ const name = ob.dataset.oshi;
 if(oshi.has(name)){ oshi.delete(name); toast(`已取消推し ${name}`);}
 else { oshi.add(name); toast(`♥ ${name} 已加入我的推し`);}
 saveOshi(); renderGroups(); renderEvents();
+if($("#drawer").classList.contains("open") && $("#igEmbed") !== null && e.target.closest("#drawer")) openGroup(name);
 return;
 }
 const vg = e.target.closest("[data-view-group]");
@@ -806,6 +861,8 @@ renderEvents();
 $("#events").scrollIntoView({behavior:"smooth"});
 return;
 }
+const gc = e.target.closest("[data-group-card]");
+if(gc &&!e.target.closest("button, a")){ openGroup(gc.dataset.groupCard); return;}
 const pin = e.target.closest("[data-venue]");
 if(pin){
 $$(".venue").forEach(v => v.classList.remove("hl"));
