@@ -47,13 +47,13 @@ header{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px) saturate(1.4)
   background:conic-gradient(from 210deg,var(--sky),var(--sakura),var(--mint),var(--sky));
   box-shadow:var(--shadow-sm)}
 .logo-mark::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}
-.logo small{display:block;font-size:9.5px;letter-spacing:.32em;color:var(--ink-faint);font-weight:700}
+.logo small{display:block;font-size:9px;letter-spacing:.2em;white-space:nowrap;color:var(--ink-faint);font-weight:700}
 .nav nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px;font-weight:700;color:var(--ink-soft)}
 .nav nav a{position:relative;padding:6px 0;transition:color .2s}
 .nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;border-radius:2px;
   background:linear-gradient(90deg,var(--sky-deep),var(--sakura-deep));transition:width .25s}
 .nav nav a:hover{color:var(--ink)} .nav nav a:hover::after{width:100%}
-.oshicount{display:flex;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);
+.oshicount{display:flex;white-space:nowrap;flex:none;margin-left:auto;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);
   padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .2s}
 .oshicount:hover{transform:translateY(-1px)}
 .oshicount b{color:var(--sakura-deep)}
@@ -176,7 +176,7 @@ section{padding:56px 0 10px}
 .pill-open{background:#e7f6f0;color:#2c8a68}
 .pill-mail{background:#eef4fb;color:var(--sky-deep)}
 .pill-past{background:#eef1f4;color:var(--ink-faint)}
-.ev-main h3{font-size:21px;font-weight:900;line-height:1.4}
+.ev-main h3{font-size:21px;font-weight:900;line-height:1.4;overflow-wrap:anywhere}
 .ev-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:9px;font-size:13.5px;color:var(--ink-soft);font-weight:500}
 .ev-meta b{color:var(--ink)}
 .lineup{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
@@ -313,7 +313,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
   .poster-inner{min-height:0;padding:28px}
   .groups{grid-template-columns:repeat(2,1fr)}
   .venue-grid{grid-template-columns:1fr}
-  .event{grid-template-columns:82px 96px 1fr;grid-template-rows:auto auto}
+  .event{grid-template-columns:82px 96px minmax(0,1fr);grid-template-rows:auto auto}
   .thumb{height:128px;padding:10px}
   .thumb span{font-size:15px}
   .ev-side{grid-column:3;flex-direction:row;align-items:center;justify-content:space-between;text-align:left}
@@ -323,10 +323,10 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
   .nav nav{display:none}
   .hero{padding-top:42px}
   .groups{grid-template-columns:1fr}
-  .event{grid-template-columns:56px 78px 1fr;padding:17px;gap:13px}
+  .event{grid-template-columns:52px 72px minmax(0,1fr);padding:17px;gap:13px}
   .thumb{height:104px;border-radius:12px;padding:8px}
   .thumb span{font-size:13px}
-  .dateblock{padding-right:15px}.dateblock .day{font-size:36px}
+  .dateblock{padding-right:10px;white-space:nowrap}.dateblock .day{font-size:32px}.dateblock .ym{font-size:11px}
   .ev-main h3{font-size:18px}
   .ev-btns .btn{padding:11px 17px}
   .stats{gap:24px}
