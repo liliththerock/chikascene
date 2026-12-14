@@ -471,8 +471,135 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
 </nav>
 <script>
 /* ============ 資料（來源：主辦方公開帖文；每日自動更新只改 DATA_UPDATED 與 EVENTS） ============ */
-const DATA_UPDATED = "2026-12-14";
+const DATA_UPDATED = "2026-12-15";
 const EVENTS = [
+  {
+    id:"karnival-debut-1221", title:"カーニバル初披露演出拼盤LIVE Vol.1「浴衣と花火、はじまりの夜」", organizer:"Karnival",
+    date:"2026-12-21", open:"19:00", start:"19:30", thumb:"t-sky", thumbText:"Karnival\n初披露",
+    venue:"CHAMAME 茶豆", venueNote:"牛頭角觀塘道 368 號波頓科創中心 1 樓 A（牛頭角站 B5 出口）", venuePublic:true,
+    tags:[], status:{text:"預約開放中", cls:"pill-open"},
+    lineup:["Karnival","Kaleidoscope","薄明 HAKUMEI","ZEIT","華音 Kanon","ラブマニア"],
+    priceFrom:250, drink:20,
+    tickets:[
+      {name:"VVIP", price:520, desc:"12 月 7 日 23:59 截止。第一順位入場，含紀念大相、首次限定團體 Tee、壓克力相框搖搖樂鎖匙扣、團體 Poster 及立牌、特典會優先入場、攝影券"},
+      {name:"VIP", price:380, desc:"12 月 7 日 23:59 截止。第二順位入場，含團體立牌及 Poster、攝影券"},
+      {name:"早鳥", price:200, desc:"12 月 7 日 23:59 截止。第三順位入場，不含攝影資格"},
+      {name:"普通", price:250, desc:"第三順位入場，不含攝影資格，禁止拍攝"},
+      {name:"Walk-in", price:280, desc:"不含攝影資格，禁止拍攝"}
+    ],
+    notes:["Karnival 首次舞台演出","入場另付飲品券 $20（購票時不需預付）"],
+    bookUrl:"https://forms.gle/sGCWwteFBJx1X1JbA", bookLabel:"立即預約",
+    sourceUrl:"https://www.instagram.com/p/DgCYJOZOgLs/", sourceName:"Karnival 公開帖文（2026-11-22）"
+  },
+  {
+    id:"kyousou-2nd-1222", title:"【The RHAPSODY : II】狂想セレナーデ 二周年 ONE MAN LIVE", organizer:"狂想 Serenade（Initial'Ks）",
+    date:"2026-12-22", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"狂想\n二周年",
+    venue:"CHAMAME 茶豆", venueNote:"牛頭角觀塘道 368 號波頓科創中心 1 樓 A（牛頭角站 B5 出口）", venuePublic:true,
+    tags:[], status:{text:"早鳥至 12/15", cls:"pill-hot"},
+    lineup:["狂想 Serenade","Itamiito（O.A.）"],
+    priceFrom:200, drink:"待核實",
+    tickets:[
+      {name:"VVIP", price:600, desc:"12 月 8 日 23:59 截止。第一順位入場，含指名成員 T-shirt、全員大立牌、全員大チェキ、頸鏈、全員 Poster、指定成員影片券"},
+      {name:"VIP", price:380, desc:"12 月 8 日 23:59 截止。第二順位入場，含指名成員 T-shirt、全員大立牌"},
+      {name:"Early Bird", price:200, desc:"12 月 15 日 23:59 截止。第三順位入場"},
+      {name:"Normal", price:220, desc:"12 月 21 日 23:59 截止。第三順位入場"},
+      {name:"Walk-in", price:250, desc:"第三順位入場，購票請 DM 主辦方專頁查詢"}
+    ],
+    notes:["1 Drink 金額待核實，主辦方帖文未有公布"],
+    bookUrl:"https://forms.gle/XVTJDYXLWhtL5Soo6", bookLabel:"立即預約",
+    sourceUrl:"https://www.instagram.com/p/DgNIrA3p_by/", sourceName:"狂想 Serenade 公開帖文（2026-11-26）"
+  },
+  {
+    id:"frontier-1227", title:"Girls in The Frontier（日部・夜部）", organizer:"Frontier Production",
+    date:"2026-12-27", open:"13:45", start:"14:00", thumb:"t-mint", thumbText:"Girls in\nThe Frontier",
+    venue:"會員制場地", venueNote:"地址於當日 00:00 後以電郵通知購票者", venuePublic:false,
+    tags:[], status:{text:"預約開放中", cls:"pill-open"},
+    lineup:["FRONTIER CUTE","LoBeLia","プリメモ","Destinee","FRONTIER COOL","FOOLWISH","儚月テレパシー","毒花バレット","Harmonic Rhythm","勿忘我","神秘嘉賓（未公布）","バブルビーム","FBI","Crescendo","MOBELLIA","AI+MAHO","Synchro Soul"],
+    priceFrom:140, drink:20,
+    tickets:[
+      {name:"全日 VIP", price:360, desc:"第一順位入場及後物販優先，含拍攝及錄影許可（以隊伍限制優先）"},
+      {name:"普通（日部）", price:140, desc:"日部 13:45 入場 / 14:00 開演"},
+      {name:"普通（夜部）", price:220, desc:"夜部 18:45 入場 / 19:00 開演"},
+      {name:"女性（日部）", price:80, desc:""},
+      {name:"女性（夜部）", price:160, desc:""},
+      {name:"中學生或以下（日部）", price:70, desc:"進場時出示學生證"},
+      {name:"中學生或以下（夜部）", price:110, desc:"進場時出示學生證"}
+    ],
+    notes:["日部 13:45 入場 / 14:00 開演；夜部 18:45 入場 / 19:00 開演","日部陣容：FRONTIER CUTE、LoBeLia、プリメモ、Destinee、FRONTIER COOL、FOOLWISH、儚月テレパシー","夜部陣容：FRONTIER COOL、毒花バレット、Harmonic Rhythm、勿忘我、未公布嘉賓、バブルビーム、FBI、Crescendo、MOBELLIA、AI+MAHO、Synchro Soul","Walk-in 另加 $50","入場另加飲品券 $20","只供已報名人士參與，入場時出示確認電郵；參加者自動成為會員"],
+    bookUrl:"https://www.instagram.com/girls_in__the_frontier/", bookLabel:"到主辦方 IG 報名",
+    sourceUrl:"https://www.instagram.com/p/Dg54D1KJDkq/", sourceName:"Girls in The Frontier 公開帖文（2026-12-13）"
+  },
+  {
+    id:"momose-mizu-birthday-1230", title:"百瀬みず初生誕祭 2026「まるで天使」", organizer:"百瀬みず（結局地獄）",
+    date:"2026-12-30", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"百瀬みず\n初生誕祭",
+    venue:"CHAMAME 茶豆", venueNote:"牛頭角觀塘道 368 號 1 樓 A（牛頭角站 B5 出口）", venuePublic:true,
+    tags:[], status:{text:"早鳥至 12/16", cls:"pill-hot"},
+    lineup:["結局地獄","Ks♡ME","Destinee","Tokoyami","FOOLWISH","Synchro Soul","CELESTIA","ピュア恋物語","儚月テレパシー","KOORI","RINKI"],
+    priceFrom:220, drink:20,
+    tickets:[
+      {name:"VVIP【天国守護者】", price:520, desc:"12 月 16 日 23:59 截止。第一順位入場，含攝影許可、證件照、立牌、10 秒影片、手寫信、生寫、掛飾、T-shirt、cheki 盒"},
+      {name:"VIP【貴族】", price:350, desc:"12 月 16 日 23:59 截止。第二順位入場，含隨機生寫、掛飾、T-shirt"},
+      {name:"Early Bird", price:220, desc:"12 月 16 日 23:59 截止。第三順位入場"},
+      {name:"Normal", price:250, desc:"12 月 29 日 23:59 截止。第三順位入場"}
+    ],
+    notes:["入場另收 Drink $20"],
+    bookUrl:"https://forms.gle/wAdRjBVe8LaAf7ev5", bookLabel:"立即預約",
+    sourceUrl:"https://www.instagram.com/p/DgXKF06h4BC/", sourceName:"百瀬みず 公開帖文（2026-11-30）"
+  },
+  {
+    id:"kosaka-mirai-2nd-0107", title:"《The Tryrannical Maidel》狐坂みらい 2周年 LIVE", organizer:"狐坂みらい（Kaleidoscope）",
+    date:"2027-01-07", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"狐坂みらい\n2周年",
+    venue:"CHAMAME 茶豆", venueNote:"牛頭角觀塘道 368 號波頓科創中心 1 樓 A（牛頭角站 B5 出口）", venuePublic:true,
+    tags:[], status:{text:"早鳥至 12/24", cls:"pill-hot"},
+    lineup:["Kaleidoscope","King Killer","Karnival","Chotto Crazy","VERIMATE","蜜蜜","小心","いちり","茶鬼"],
+    priceFrom:200, drink:20,
+    tickets:[
+      {name:"將領 VVIP", price:680, desc:"12 月 24 日 23:59 截止。第一順位入場，含紀念大相、限定外套、襟章、證件相、匙扣、海報、立牌、特典會優先入場、攝影券"},
+      {name:"親衛隊 VIP", price:380, desc:"12 月 24 日 23:59 截止。第二順位入場，含紀念海報及立牌、攝影券"},
+      {name:"早鳥", price:200, desc:"12 月 24 日 23:59 截止。第三順位入場，不含攝影資格"},
+      {name:"普通", price:250, desc:"第三順位入場，不含攝影資格，禁止拍攝"},
+      {name:"Walk-in", price:280, desc:"不含攝影資格，禁止拍攝"}
+    ],
+    notes:["入場另付飲品券 $20（購票時不需預付）"],
+    bookUrl:"https://forms.gle/YLVM3hjP4f9UG2YC6", bookLabel:"立即預約",
+    sourceUrl:"https://www.instagram.com/p/DgpHbI5GGGX/", sourceName:"Kaleidoscope 公開帖文（2026-12-07）"
+  },
+  {
+    id:"momoi-pui-birthday-0108", title:"Dawn of Doomsday — 桃井プイ 2027 生誕祭「終末の暁」", organizer:"桃井プイ（白日夢 Hakuchuumu）",
+    date:"2027-01-08", open:"19:45", start:"20:15", thumb:"t-night", thumbText:"桃井プイ\n生誕祭",
+    venue:"CHAMAME 茶豆", venueNote:"牛頭角觀塘道 368 號 1 樓 A（牛頭角站 B5 出口）", venuePublic:true,
+    tags:[], status:{text:"早鳥至 12/21", cls:"pill-hot"},
+    lineup:["白日夢 Hakuchuumu","剣持無理（スパークル）","木花開イブ（ピュア恋物語）","Rua（Melty♡Glitch）","Bella","花見なる","東風ゆきは","高橋くみ","ゆずき"],
+    priceFrom:150, drink:20,
+    tickets:[
+      {name:"VVIP【終末熾翼】", price:688, desc:"限量 7 名，12 月 21 日 23:59 截止。最優先入場，含限定入場卡、掛牌、簽名色紙、限定立牌、御守、收藏小卡、生寫 8 張、10 秒影片券、手寫信"},
+      {name:"VIP【破曉聖光】", price:488, desc:"限量 10 名，12 月 21 日 23:59 截止。次優先入場，含限定入場卡、掛牌、紀念色紙、收藏小卡、生寫 4 張"},
+      {name:"Early Bird【第一道微光】", price:150, desc:"12 月 21 日 23:59 截止"},
+      {name:"Regular【黎明見證者】", price:200, desc:"含限定入場卡"},
+      {name:"Walk-in【終末旅人】", price:250, desc:"最後順位入場，含限定入場卡"}
+    ],
+    notes:["入場另付飲品券 $20 現金（現場只接受現金，不設找續）","加購攝影券 $150（限量 5 名）","未經許可禁止相機攝影、錄影及錄音"],
+    bookUrl:"https://forms.gle/v6ajdXpZGpMZhZYV6", bookLabel:"立即預約",
+    sourceUrl:"https://www.instagram.com/p/Dg67F5-IyjP/", sourceName:"白日夢 Hakuchuumu 公開帖文（2026-12-14）"
+  },
+  {
+    id:"mizore-birthday-0114", title:"霙誕 2027【Indulge】永遠に子供扱いして", organizer:"霙（Initial'Ks）",
+    date:"2027-01-14", open:"19:00", start:"19:30", thumb:"t-sky", thumbText:"霙誕\n2027",
+    venue:"CHAMAME 茶豆", venueNote:"牛頭角觀塘道 368 號 1 樓 A（牛頭角站 B5 出口）", venuePublic:true,
+    tags:[], status:{text:"早鳥至 12/28", cls:"pill-hot"},
+    lineup:["霙","堕天✧スターズ","狂想 Serenade","Ks♡ME","KN♡CK-KNOCK","水見泣く","日咲ひまり","白糖しょうゆ","星宮ひめ","神無月ちゅちゅ","チーズ","三日月あいら","キド","天乃おとね","神呪しおり","まる"],
+    priceFrom:220, drink:20,
+    tickets:[
+      {name:"VVIP", price:680, desc:"12 月 28 日 23:29 截止。第一順位入場，含拍攝許可及多項限定特典、應援 T、cheki 盒、生寫電子檔、立牌匙扣、熊熊耳仔"},
+      {name:"VIP", price:420, desc:"12 月 28 日 23:29 截止。第二順位入場，含黏土公仔匙扣、應援 T、cheki 盒、生寫電子檔、立牌匙扣、熊熊耳仔"},
+      {name:"早鳥", price:220, desc:"12 月 28 日 23:29 截止。第三順位入場，含熊熊耳仔"},
+      {name:"普通", price:250, desc:"1 月 13 日 23:29 截止。第三順位入場，含熊熊耳仔"},
+      {name:"Walk-in", price:280, desc:"第三順位入場"}
+    ],
+    notes:["陣容陸續公布（And more）","所有門票入場另付 Drink $20","除 VVIP 外禁止拍攝"],
+    bookUrl:"https://www.instagram.com/mizore_owo_staff/", bookLabel:"到主辦方 IG 查詢",
+    sourceUrl:"https://www.instagram.com/p/DgXOygIks3f/", sourceName:"霙誕 2027 公開帖文（2026-11-30）"
+  },
   {
     id:"yakoboku-christmas-1224", title:"YAKOBOKU主催「学園祭・クリスマスイブの約束」", organizer:"YAKOBOKU",
     date:"2026-12-24", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"学園祭\nクリスマスイブ",
@@ -529,7 +656,7 @@ const EVENTS = [
     date:"2026-12-31", open:"22:00", start:"22:30", thumb:"t-night", thumbText:"COUNTDOWN\nPARTY 2027",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角觀塘道 368 號 1 樓 A（牛頭角站 B5 出口）", venuePublic:true,
     tags:["countdown"], status:{text:"早鳥至 12/20", cls:"pill-hot"},
-    lineup:["Sentimental Kiss","Harmonic Rhythm","Paradise","Diavolo","Étoile Polaire","00ピクセル","Nexit!","栞クローバー Shiori Clover","毒花バレット","MUSUBI","Please Wait あ Moment"],
+    lineup:["Sentimental Kiss","Harmonic Rhythm","Paradise","Diavolo","Étoile Polaire","00ピクセル","Nexit!","栞クローバー Shiori Clover","毒花バレット","MUSUBI","Please Wait あ Moment","おそい犬"],
     priceFrom:220, drink:20,
     tickets:[
       {name:"早鳥", price:220, desc:"12 月 20 日 23:59 前報名"},
