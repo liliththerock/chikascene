@@ -319,11 +319,21 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
   .ev-side{grid-column:3;flex-direction:row;align-items:center;justify-content:space-between;text-align:left}
   .dateblock{grid-row:span 2}
 }
+section[id]{scroll-margin-top:84px}
 @media(max-width:640px){
   .nav nav{display:none}
+  .nav{gap:12px}
+  .logo{font-size:15px;letter-spacing:.08em}
+  .logo small{letter-spacing:.12em}
+  .oshicount{padding:7px 12px;font-size:12.5px}
   .hero{padding-top:42px}
   .groups{grid-template-columns:1fr}
-  .event{grid-template-columns:52px 72px minmax(0,1fr);padding:17px;gap:13px}
+  .event{grid-template-columns:44px 64px minmax(0,1fr);padding:15px;gap:11px}
+  .ev-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;width:100%}
+  .price{white-space:nowrap}
+  .price .drink{display:inline;margin-left:6px}
+  .ev-btns{flex:none}
+  .ev-btns .btn{white-space:nowrap}
   .thumb{height:104px;border-radius:12px;padding:8px}
   .thumb span{font-size:13px}
   .dateblock{padding-right:10px;white-space:nowrap}.dateblock .day{font-size:32px}.dateblock .ym{font-size:11px}
@@ -481,7 +491,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
 <div class="toast" id="toast"></div>
 <nav class="mobilenav">
-  <a href="#events">演出</a><a href="/groups/">團體</a><a href="/idols/">成員</a><a href="#venues">場地</a><a href="#top">搜尋</a>
+  <a href="#events">演出</a><a href="/groups/">團體</a><a href="/idols/">成員</a><a href="#venues">場地</a>
 </nav>
 <script>
 /* ============ 資料（來源：主辦方公開帖文；每日自動更新只改 DATA_UPDATED 與 EVENTS） ============ */
