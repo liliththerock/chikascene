@@ -491,7 +491,7 @@ section[id]{scroll-margin-top:84px}
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
 <div class="toast" id="toast"></div>
 <nav class="mobilenav">
-  <a href="#events">演出</a><a href="/groups/">團體</a><a href="#venues">場地</a>
+  <a href="#events">演出</a><a href="/groups/">團體</a><a href="#oshi" id="navOshi">我推</a><a href="#venues">場地</a>
 </nav>
 <script>
 /* ============ 資料（來源：主辦方公開帖文；每日自動更新只改 DATA_UPDATED 與 EVENTS） ============ */
@@ -1090,6 +1090,14 @@ $$("#eventFilters .chip").forEach(x => x.classList.toggle("on", x.dataset.filter
 renderEvents();
 $("#events").scrollIntoView({behavior:"smooth"});
 }));
+function goOshi(){
+eventFilter = "oshi"; lineupFilter = ""; query = ""; $("#searchInput").value = "";
+$$("#eventFilters .chip").forEach(x => x.classList.toggle("on", x.dataset.filter === "oshi"));
+renderEvents();
+$("#events").scrollIntoView({behavior:"smooth"});
+}
+$("#navOshi")?.addEventListener("click", e => { e.preventDefault(); goOshi(); });
+if(location.hash === "#oshi") setTimeout(goOshi, 60);
 $("#oshiCountBtn").addEventListener("click", () => {
 eventFilter = "oshi"; lineupFilter = ""; query = ""; $("#searchInput").value = "";
 $$("#eventFilters .chip").forEach(x => x.classList.toggle("on", x.dataset.filter === "oshi"));
