@@ -359,7 +359,7 @@ section[id]{scroll-margin-top:84px}
   <div class="wrap nav">
     <a class="logo" href="#top"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>
     <nav>
-      <a href="#events">演出</a><a href="/groups/">團體</a><a href="#venues">場地</a>
+      <a href="#events">演出</a><a href="/groups/">團體</a><a href="#oshi" class="nav-oshi">我推</a><a href="#venues">場地</a>
     </nav>
     <button class="oshicount" id="oshiCountBtn" title="只看我的推し出演場次">♡ 我的推し <b id="oshiCount">0</b></button>
   </div>
@@ -437,7 +437,7 @@ section[id]{scroll-margin-top:84px}
   <section id="groups">
     <div class="sec-head reveal">
       <div><div class="jp">グループ</div><h2>團體檔案</h2></div>
-      <p>先收錄一批活躍團體。按 ♡ 把她們加入「我的推し」，之後首頁會優先顯示她們出演的場次。成員檔案逐團核實中，<a href="/groups/" style="color:var(--sky-deep);font-weight:900">團體檔案頁</a>與<a href="/idols/" style="color:var(--sky-deep);font-weight:900">成員檔案頁</a>已上線。</p>
+      <p>先收錄一批活躍團體。按 ♡ 把她們加入「我的推し」，之後首頁會優先顯示她們出演的場次。成員檔案在各團體頁內逐團核實中，<a href="/groups/" style="color:var(--sky-deep);font-weight:900">團體檔案頁</a>已上線。</p>
     </div>
     <div class="filters" id="groupFilters">
       <button class="chip on" data-gfilter="all">全部</button>
@@ -485,7 +485,7 @@ section[id]{scroll-margin-top:84px}
       <p style="margin-top:16px">香港地下偶像演出資訊站。資料來自主辦方與團體的公開公布，逐場核實後上架；發現錯誤或想投稿場次，歡迎聯絡我們更正。</p><p style="margin-top:10px">場地政策：本站不刊登詳細街道地址。公開宣傳的場地只顯示名稱與地區；會員制或未公開場地一律標示「地址電郵通知」，以主辦方通知為準。團體或場地如需更正或下架資料，請聯絡我們，我們會盡快處理。</p>
     </div>
     <div class="f-links">
-      <a href="#events">演出</a><a href="/groups/">團體</a><a href="#venues">場地</a>
+      <a href="#events">演出</a><a href="/groups/">團體</a><a href="#oshi" class="nav-oshi">我推</a><a href="#venues">場地</a>
     </div>
   </div>
 </footer>
@@ -494,7 +494,7 @@ section[id]{scroll-margin-top:84px}
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
 <div class="toast" id="toast"></div>
 <nav class="mobilenav">
-  <a href="#events">演出</a><a href="/groups/">團體</a><a href="#oshi" id="navOshi">我推</a><a href="#venues">場地</a>
+  <a href="#events">演出</a><a href="/groups/">團體</a><a href="#oshi" id="navOshi" class="nav-oshi">我推</a><a href="#venues">場地</a>
 </nav>
 <script>
 /* ============ 資料（來源：主辦方公開帖文；每日自動更新只改 DATA_UPDATED 與 EVENTS） ============ */
@@ -828,7 +828,7 @@ const box = $("#eventList");
 if(!list.length){
 box.innerHTML = `<div class="empty"><span class="serif">まだ何もない…</span>
 ${eventFilter==="oshi" &&!oshi.size? "你還沒有加入任何推し團體，先到下面「團體檔案」按 ♡ 吧。": "這個條件下暫時沒有場次，換個篩選試試。"}
-<br><button class="btn btn-ghost" style="margin-top:14px" onclick="resetFilters()">清除篩選</button></div>`;
+<br>${eventFilter==="oshi" &&!oshi.size? `<a class="btn btn-sakura" style="margin-top:14px" href="#groups">去團體檔案加推</a> `: ""}<button class="btn btn-ghost" style="margin-top:14px" onclick="resetFilters()">清除篩選</button></div>`;
 return;
 }
 box.innerHTML = list.map(ev => {
@@ -1109,7 +1109,7 @@ $("#events").scrollIntoView({behavior:"smooth"});
 $$(".mobilenav a").forEach(a => a.addEventListener("click", () => {
 $$(".mobilenav a").forEach(x => x.classList.toggle("on", x === a));
 }));
-$("#navOshi")?.addEventListener("click", e => { e.preventDefault(); goOshi(); });
+$$(".nav-oshi").forEach(a => a.addEventListener("click", e => { e.preventDefault(); goOshi(); }));
 if(location.hash === "#oshi") setTimeout(goOshi, 60);
 $("#oshiCountBtn").addEventListener("click", () => {
 eventFilter = "oshi"; lineupFilter = ""; query = ""; $("#searchInput").value = "";

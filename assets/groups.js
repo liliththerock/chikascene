@@ -11,6 +11,28 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
+  function oshiSet() {
+    try { return new Set(JSON.parse(localStorage.getItem("chika-oshi") || "[]")); }
+    catch (e) { return new Set(); }
+  }
+  function oshiBtn(g) {
+    var on = oshiSet().has(g.name);
+    return '<button type="button" class="btn ' + (on ? "btn-primary" : "btn-ghost") +
+      '" id="oshiToggle" data-name="' + esc(g.name) + '">' +
+      (on ? "♥ 推し中（點按取消）" : "♡ 加入我推") + "</button>";
+  }
+  function bindOshi(g) {
+    var b = document.getElementById("oshiToggle");
+    if (!b) return;
+    b.addEventListener("click", function () {
+      var set = oshiSet();
+      if (set.has(g.name)) set.delete(g.name); else set.add(g.name);
+      localStorage.setItem("chika-oshi", JSON.stringify(Array.from(set)));
+      var on = set.has(g.name);
+      b.className = "btn " + (on ? "btn-primary" : "btn-ghost");
+      b.textContent = on ? "♥ 推し中（點按取消）" : "♡ 加入我推";
+    });
+  }
   function groupBySlug(slug) {
     for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].slug === slug) return GROUPS[i];
     return null;
@@ -90,7 +112,7 @@
       groupAva(g, "ava-lg") +
       '<div><div class="jp">' + esc(g.jp) + "</div><h1>" + esc(g.name) + "</h1>" +
       igLine(g.ig) + tagsHtml(g.tags) + '<p class="sub">' + esc(g.note) + "</p>" +
-      '<div class="actions">' +
+      '<div class="actions">' + oshiBtn(g) +
       (g.ig ? '<a class="btn btn-primary" href="https://www.instagram.com/' + esc(g.ig) + '/" target="_blank" rel="noopener">官方 Instagram ↗</a>' : "") +
       '<a class="btn btn-ghost" href="/#events">查看近期演出</a></div>' +
       "</div></div></div>" +
@@ -100,6 +122,7 @@
           members.map(memberCard).join("") + "</div>"
         : '<p class="sub">成員檔案核實中——逐團向官方帳號確認後上架，不會先放未核實名單。</p>') +
       "</section>";
+    bindOshi(g);
     window.scrollTo(0, 0);
   }
 
@@ -128,7 +151,8 @@
     var g = groupBySlug(m.group);
     document.title = m.name + " — CHIKA SCENE 成員檔案";
     app.innerHTML =
-      '<a class="back" href="/idols/">← 全部成員</a>' +
+      (g ? '<a class="back" href="/groups/#/' + esc(g.slug) + '">← ' + esc(g.short) + '</a>'
+         : '<a class="back" href="/groups/">← 全部團體</a>') +
       '<div class="hero-card" style="--gc:' + esc(m.grad) + '"><div class="hero-flex">' +
       memberAva(m, "ava-lg") +
       '<div><div class="jp">' + esc(g ? g.short : m.group) + "</div><h1>" + esc(m.name) + "</h1>" +
