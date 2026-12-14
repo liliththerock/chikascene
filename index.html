@@ -196,7 +196,8 @@ section{padding:56px 0 10px}
 /* groups */
 .groups{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
 .group{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
-  padding:24px 22px;box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s;position:relative;overflow:hidden}
+  padding:24px 22px;box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;height:100%}
 .group:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .group::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--gc,var(--sky))}
 .g-avatar{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:15px;
@@ -209,7 +210,10 @@ section{padding:56px 0 10px}
   color:var(--ink-soft);padding:4px 10px;border-radius:999px}
 .g-next{font-size:12.5px;color:var(--ink-soft);line-height:1.75;min-height:44px}
 .g-next b{color:var(--sky-deep)}
-.g-foot{display:flex;gap:8px;margin-top:15px}
+.g-foot{display:flex;gap:8px;margin-top:auto;padding-top:15px}
+.g-avatar{position:relative;overflow:hidden;flex:none}
+.dr-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;border:3px solid rgba(255,255,255,.65);box-shadow:var(--shadow-sm)}
+.g-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .oshibtn{flex:1;padding:10px;border-radius:999px;border:1px solid var(--line);font-weight:900;font-size:13.5px;
   color:var(--ink-soft);transition:all .18s;background:var(--paper)}
 .oshibtn:hover{border-color:var(--sakura);color:var(--sakura-deep)}
@@ -254,9 +258,8 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
 .dr-h{font-family:"Shippori Mincho","Noto Serif TC",serif;font-size:17px;margin:26px 0 4px}
 .ig-fallback{display:block;text-align:center;padding:18px;border:1px dashed #e5c3d2;border-radius:14px;color:#8a97a3;font-size:13px}
 /* drawer */
-.overlay{position:fixed;inset:0;background:rgba(33,48,62,.42);backdrop-filter:blur(5px);
-  opacity:0;pointer-events:none;transition:opacity .25s;z-index:80}
-.overlay.open{opacity:1;pointer-events:auto}
+.overlay{position:fixed;inset:0;background:transparent;pointer-events:none;z-index:80}
+.overlay.open{pointer-events:none}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,94vw);background:var(--paper);z-index:90;
   transform:translateX(105%);transition:transform .34s cubic-bezier(.32,.9,.3,1);
   box-shadow:-24px 0 60px rgba(33,48,62,.25);overflow-y:auto}
@@ -265,9 +268,13 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
 .dr-hero .pill{background:rgba(255,255,255,.22);color:#fff}
 .dr-hero h3{font-family:"Shippori Mincho","Noto Serif TC",serif;font-size:29px;line-height:1.4;margin-top:14px;font-weight:800}
 .dr-hero p{opacity:.92;font-size:14px;margin-top:9px;line-height:1.85}
-.dr-close{position:absolute;top:20px;right:20px;width:38px;height:38px;border-radius:50%;
-  background:rgba(255,255,255,.25);color:#fff;font-size:17px;display:grid;place-items:center;transition:background .2s}
-.dr-close:hover{background:rgba(255,255,255,.45)}
+.dr-close{position:sticky;top:14px;float:right;margin:14px 14px -52px 0;z-index:5;width:38px;height:38px;border-radius:50%;
+  background:rgba(33,48,62,.38);backdrop-filter:blur(6px);color:#fff;font-size:17px;display:grid;place-items:center;transition:background .2s}
+.dr-close:hover{background:rgba(33,48,62,.6)}
+.ticket.expired{opacity:.55}
+.ticket .expired-tag{font-size:11px;font-weight:900;color:#fff;background:#9aa7b1;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:2px}
+.filter-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;font-size:13px;color:var(--ink-soft);font-weight:700}
+.filter-status button{font-size:12.5px;font-weight:900;color:var(--sakura-deep);border:1px solid #f6c3d7;background:#fdeef4;border-radius:999px;padding:5px 13px}
 .dr-body{padding:26px 32px 40px}
 .dr-sec{margin-bottom:28px}
 .dr-sec h4{font-size:12px;font-weight:900;letter-spacing:.3em;color:var(--sky-deep);margin-bottom:14px}
@@ -409,6 +416,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
       <button class="chip" data-filter="past">近期回顧</button>
     </div>
     <div class="note">資料核實於 <b id="noteUpdated">2026-12-14</b>，來源為主辦方公開帖文。標示「電郵通知」的場次為會員制活動，地址由主辦方於當日通知購票者；購票前請以主辦方最新公布為準。</div>
+    <div class="filter-status" id="filterStatus"></div>
     <div id="eventList"></div>
   </section>
 
@@ -478,7 +486,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
 <script>
 /* ============ 資料（來源：主辦方公開帖文；每日自動更新只改 DATA_UPDATED 與 EVENTS） ============ */
 const DATA_UPDATED = "2026-12-15";
-const POSTERS = new Set(["karnival-debut-1221","kyousou-2nd-1222","frontier-1227","momose-mizu-birthday-1230","kosaka-mirai-2nd-0107","momoi-pui-birthday-0108"]);
+const POSTERS = new Set(["karnival-debut-1221","kyousou-2nd-1222","frontier-1227","momose-mizu-birthday-1230","kosaka-mirai-2nd-0107","momoi-pui-birthday-0108","mizore-birthday-0114","yakoboku-christmas-1224","arisukiri-birthday-0116","frontier-fiesta","popstar-countdown","popstar-mini20","celestia-1206"]);
 const EVENTS = [
   {
     id:"karnival-debut-1221", title:"カーニバル初披露演出拼盤LIVE Vol.1「浴衣と花火、はじまりの夜」", organizer:"Karnival",
@@ -796,6 +804,13 @@ default: return true;
 }
 function renderEvents(){
 const list = filteredEvents();
+const fs = $("#filterStatus");
+if(fs){
+const parts = [`顯示 ${list.length} 場`];
+if(query) parts.push(`搜尋「${query}」`);
+if(lineupFilter) parts.push(`只看 ${lineupFilter} 出演`);
+fs.innerHTML = `<span>${esc(parts.join(" · "))}</span>` + ((query || lineupFilter)? `<button onclick="resetFilters()">清除篩選</button>`: "");
+}
 const box = $("#eventList");
 if(!list.length){
 box.innerHTML = `<div class="empty"><span class="serif">まだ何もない…</span>
@@ -865,7 +880,7 @@ box.innerHTML = list.map(g => {
 const nx = nextShow(g.name), on = oshi.has(g.name);
 const nd = nx? dObj(nx.date): null;
 return `<article class="group" style="--gc:${g.color}" data-group-card="${esc(g.name)}" title="查看 ${esc(g.name)} 檔案">
-<div class="g-avatar">${esc(g.initial)}</div>
+<div class="g-avatar">${esc(g.initial)}${g.ig? `<img src="assets/groups/${g.ig}.jpg" alt="${esc(g.name)} 頭像" loading="lazy" onerror="this.remove()">`: ""}</div>
 <h3>${esc(g.name)}</h3><div class="g-jp">${esc(g.jp)}</div>
 ${g.ig? `<div class="g-ig">@${esc(g.ig)}</div>`: `<div class="g-ig muted">IG 待核實</div>`}
 <div class="g-tags">${g.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
@@ -895,9 +910,9 @@ function openEvent(id){
 const ev = EVENTS.find(e => e.id === id); if(!ev) return;
 const d = dObj(ev.date), past = isPast(ev);
 $("#drawer").innerHTML = `
+<button class="dr-close" id="drClose" aria-label="關閉">✕</button>
 ${POSTERS.has(ev.id)? `<div class="dr-poster"><img src="assets/events/${ev.id}.jpg" alt="${esc(ev.title)} 宣傳海報"></div>`: ""}
 <div class="dr-hero ${ev.thumb}">
-<button class="dr-close" id="drClose" aria-label="關閉">✕</button>
 <span class="pill">${esc(ev.status.text)}</span>
 <h3>${esc(ev.title)}</h3>
 <p>${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日（週${DOW_ZH[d.getDay()]}）· 主辦 ${esc(ev.organizer)}</p>
@@ -913,7 +928,9 @@ ${ev.id==="popstar-countdown"? `<div class="tl-row"><time>23:59</time><span><b>�
 <div class="lineup" style="margin-top:0">${ev.lineup.map(n => `<span class="lchip">${esc(n)}</span>`).join("")}</div>
 </div>
 <div class="dr-sec"><h4>票價 TICKETS</h4>
-${ev.tickets.map(t => `<div class="ticket"><div><b>${esc(t.name)}</b>${t.desc? `<small>${esc(t.desc)}</small>`: ""}</div><div class="tp">$${t.price}</div></div>`).join("")}
+${ev.tickets.map(t => { const m = (t.desc||"").match(/(\d+)\s*月\s*(\d+)\s*日/); let expired = false;
+if(m){ const dl = new Date(d.getFullYear(), Number(m[1])-1, Number(m[2])+1); if(dl > dObj(ev.date)) dl.setFullYear(dl.getFullYear()-1); expired = dl <= TODAY; }
+return `<div class="ticket ${expired? "expired": ""}"><div><b>${esc(t.name)}</b>${expired? `<span class="expired-tag">已截止</span>`: ""}${t.desc? `<small>${esc(t.desc)}</small>`: ""}</div><div class="tp">$${t.price}</div></div>`; }).join("")}
 <p style="font-size:12.5px;color:var(--ink-faint);margin-top:4px">另加 1 Drink $${ev.drink}（入場時購買）</p>
 </div>
 <div class="dr-sec"><h4>場地 VENUE</h4>
@@ -931,7 +948,7 @@ ${ev.bookUrl &&!past? `<a class="btn btn-sakura" href="${ev.bookUrl}" target="_b
 </div>`;
 $("#overlay").classList.add("open");
 const dr = $("#drawer"); dr.classList.add("open"); dr.setAttribute("aria-hidden","false");
-document.body.style.overflow = "hidden";
+
 $("#drClose").onclick = closeDrawer;
 $("#drCal").onclick = () => downloadICS(ev);
 $("#drShare").onclick = () => {
@@ -957,9 +974,10 @@ function openGroup(name){
 const g = GROUPS.find(x => x.name === name); if(!g) return;
 const nx = nextShow(g.name), nd = nx? dObj(nx.date): null, on = oshi.has(g.name);
 $("#drawer").innerHTML = `
-<div class="dr-hero" style="background:${g.color}">
 <button class="dr-close" id="drClose" aria-label="關閉">✕</button>
+<div class="dr-hero" style="background:${g.color}">
 <div class="dr-hero-in">
+${g.ig? `<img class="dr-avatar" src="assets/groups/${g.ig}.jpg" alt="${esc(g.name)} 頭像" onerror="this.remove()">`: ""}
 <span class="pill pill-open">${esc(g.jp)}</span>
 <h3>${esc(g.name)}</h3>
 <p>${g.ig? "@" + esc(g.ig): "Instagram 帳號待核實"}</p>
@@ -981,14 +999,14 @@ ${g.ig? `<h4 class="dr-h">Instagram 最新帖文</h4><div class="ig-embed-wrap" 
 </div>`;
 $("#overlay").classList.add("open");
 const dr = $("#drawer"); dr.classList.add("open"); dr.setAttribute("aria-hidden","false");
-dr.scrollTop = 0; document.body.style.overflow = "hidden";
+dr.scrollTop = 0; 
 $("#drClose").addEventListener("click", closeDrawer);
 if(g.ig) loadIgEmbed(g.ig);
 }
 function closeDrawer(){
 $("#overlay").classList.remove("open");
 const dr = $("#drawer"); dr.classList.remove("open"); dr.setAttribute("aria-hidden","true");
-document.body.style.overflow = "";
+
 }
 function downloadICS(ev){
 const dt = ev.date.replace(/-/g,"") + "T" + ev.start.replace(":","") + "00";
@@ -1030,7 +1048,7 @@ if(vg){
 query = vg.dataset.viewGroup.split(" ")[0]; lineupFilter = "";
 eventFilter = "all"; $("#searchInput").value = query;
 $$("#eventFilters .chip").forEach(c => c.classList.toggle("on", c.dataset.filter === "all"));
-renderEvents();
+renderEvents(); closeDrawer();
 $("#events").scrollIntoView({behavior:"smooth"});
 return;
 }
@@ -1047,7 +1065,7 @@ $("#overlay").addEventListener("click", closeDrawer);
 document.addEventListener("keydown", e => { if(e.key === "Escape") closeDrawer();});
 
 $$("#eventFilters .chip").forEach(c => c.addEventListener("click", () => {
-eventFilter = c.dataset.filter; lineupFilter = "";
+eventFilter = c.dataset.filter; lineupFilter = ""; query = ""; $("#searchInput").value = "";
 $$("#eventFilters .chip").forEach(x => x.classList.toggle("on", x === c));
 renderEvents();
 }));
@@ -1057,13 +1075,13 @@ $$("#groupFilters .chip").forEach(x => x.classList.toggle("on", x === c));
 renderGroups();
 }));
 $$("#quickChips .chip").forEach(c => c.addEventListener("click", () => {
-eventFilter = c.dataset.quick; lineupFilter = "";
+eventFilter = c.dataset.quick; lineupFilter = ""; query = ""; $("#searchInput").value = "";
 $$("#eventFilters .chip").forEach(x => x.classList.toggle("on", x.dataset.filter === eventFilter));
 renderEvents();
 $("#events").scrollIntoView({behavior:"smooth"});
 }));
 $("#oshiCountBtn").addEventListener("click", () => {
-eventFilter = "oshi"; lineupFilter = "";
+eventFilter = "oshi"; lineupFilter = ""; query = ""; $("#searchInput").value = "";
 $$("#eventFilters .chip").forEach(x => x.classList.toggle("on", x.dataset.filter === "oshi"));
 renderEvents();
 $("#events").scrollIntoView({behavior:"smooth"});
