@@ -179,6 +179,8 @@ section{padding:56px 0 10px}
 .pill-open{background:#e7f6f0;color:#2c8a68}
 .pill-mail{background:#eef4fb;color:var(--sky-deep)}
 .pill-past{background:#eef1f4;color:var(--ink-faint)}
+.pill-deadline{background:var(--cream);color:#a07c2c;box-shadow:inset 0 0 0 1px #f0e2c8}
+.pill-deadline.urgent{background:var(--sakura-deep);color:#fff;box-shadow:none}
 .ev-main h3{font-size:21px;font-weight:900;line-height:1.4;overflow-wrap:anywhere}
 .ev-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:9px;font-size:13.5px;color:var(--ink-soft);font-weight:500}
 .ev-meta b{color:var(--ink)}
@@ -795,6 +797,65 @@ localStorage.setItem("chika-oshi", JSON.stringify([...oshi]));
 $("#oshiCount").textContent = oshi.size;
 }
 
+/* ============ 售票截止倒數（建議 #34） ============
+   由票種 desc 的「X 月 Y 日 HH:MM 截止／前報名」推算最近一個未過的截止（香港時間）；
+   無明確截止時間的場次不顯示，不猜日期。截止後自動切到下一個票種截止。 */
+function ticketDeadlineTs(ev, t){
+const m = (t.desc || "").match(/(\d+)\s*月\s*(\d+)\s*日\s*(\d{1,2}):(\d{2})\s*(?:截止|前)/);
+if(!m) return null;
+const ey = Number(ev.date.split("-")[0]);
+const eventEnd = Date.parse(ev.date + "T23:59:59+08:00");
+let ts = Date.UTC(ey, Number(m[1])-1, Number(m[2]), Number(m[3])-8, Number(m[4]));
+if(ts > eventEnd) ts = Date.UTC(ey-1, Number(m[1])-1, Number(m[2]), Number(m[3])-8, Number(m[4]));
+return {ts, month:Number(m[1]), day:Number(m[2]),
+  time:String(Number(m[3])).padStart(2,"0") + ":" + m[4]};
+}
+function deadlineInfo(ev, now){
+now = now || new Date();
+if(isPast(ev) || !ev.tickets) return null;
+let best = null;
+ev.tickets.forEach(t => {
+const d = ticketDeadlineTs(ev, t);
+if(!d || d.ts <= now.getTime()) return;
+if(!best || d.ts < best.ts) best = {...d, names:[t.name]};
+else if(d.ts === best.ts) best.names.push(t.name);
+});
+if(!best) return null;
+const label = best.names.some(n => /早鳥|early\s*bird/i.test(n)) ? "早鳥"
+  : best.names.some(n => /vip/i.test(n)) ? "VIP" : "預售";
+const diff = best.ts - now.getTime();
+let remain;
+if(diff >= 48*36e5) remain = "剩 " + Math.floor(diff/864e5) + " 日 " + Math.floor(diff%864e5/36e5) + " 小時";
+else if(diff >= 36e5) remain = "剩 " + Math.floor(diff/36e5) + " 小時 " + Math.floor(diff%36e5/6e4) + " 分";
+else remain = "剩 " + Math.max(1, Math.ceil(diff/6e4)) + " 分鐘";
+return {text:label + "截止倒數：" + remain + "（" + best.month + "/" + best.day + " " + best.time + "）",
+  urgent:diff <= 24*36e5};
+}
+function deadlinePill(ev){
+const info = deadlineInfo(ev);
+return info ? `<span class="pill pill-deadline${info.urgent ? " urgent" : ""}" data-deadline-for="${ev.id}">${esc(info.text)}</span>` : "";
+}
+/* 狀態標籤寫的截止日已過（如「早鳥至 12/15」）時，改回「預約開放中」，避免與倒數矛盾 */
+function statusPill(ev){
+const m = ev.status.text.match(/至\s*(\d+)\/(\d+)/);
+if(m && !isPast(ev)){
+const ey = Number(ev.date.split("-")[0]);
+let ts = Date.UTC(ey, Number(m[1])-1, Number(m[2]), 23-8, 59);
+if(ts > Date.parse(ev.date + "T23:59:59+08:00")) ts = Date.UTC(ey-1, Number(m[1])-1, Number(m[2]), 23-8, 59);
+if(ts <= Date.now()) return `<span class="pill pill-open">預約開放中</span>`;
+}
+return `<span class="pill ${ev.status.cls}">${esc(ev.status.text)}</span>`;
+}
+setInterval(() => {
+$$("[data-deadline-for]").forEach(el => {
+const ev = EVENTS.find(e => e.id === el.dataset.deadlineFor);
+const info = ev && deadlineInfo(ev);
+if(!info){ el.remove(); return; }
+el.textContent = info.text;
+el.classList.toggle("urgent", info.urgent);
+});
+}, 60000);
+
 /* ============ 演出列表 ============ */
 function matchQuery(ev){
 if(!query) return true;
@@ -842,7 +903,7 @@ return `<article class="event ${past? "past": ""}">
 ${POSTERS.has(ev.id)? `<div class="thumb"><img src="assets/events/${ev.id}.jpg" alt="${esc(ev.title)} 宣傳海報" loading="lazy"></div>`: `<div class="thumb ${ev.thumb}"><span>${esc(ev.thumbText).replace(/\n/g,"<br>")}</span></div>`}
 <div class="ev-main">
 <div class="ev-top">
-<span class="pill ${ev.status.cls}">${esc(ev.status.text)}</span>
+${statusPill(ev)}${deadlinePill(ev)}
 <span class="pill ${ev.venuePublic? "pill-open": "pill-mail"}">${ev.venuePublic? "場地公開": "地址電郵通知"}</span>
 </div>
 <h3>${esc(ev.title)}</h3>
@@ -941,8 +1002,7 @@ ${ev.id==="popstar-countdown"? `<div class="tl-row"><time>23:59</time><span><b>�
 <div class="lineup" style="margin-top:0">${ev.lineup.map(n => `<span class="lchip">${esc(n)}</span>`).join("")}</div>
 </div>
 <div class="dr-sec"><h4>票價 TICKETS</h4>
-${ev.tickets.map(t => { const m = (t.desc||"").match(/(\d+)\s*月\s*(\d+)\s*日/); let expired = false;
-if(m){ const dl = new Date(d.getFullYear(), Number(m[1])-1, Number(m[2])+1); if(dl > dObj(ev.date)) dl.setFullYear(dl.getFullYear()-1); expired = dl <= TODAY; }
+${ev.tickets.map(t => { const dl = ticketDeadlineTs(ev, t); const expired = !!dl && dl.ts <= Date.now();
 return `<div class="ticket ${expired? "expired": ""}"><div><b>${esc(t.name)}</b>${expired? `<span class="expired-tag">已截止</span>`: ""}${t.desc? `<small>${esc(t.desc)}</small>`: ""}</div><div class="tp">$${t.price}</div></div>`; }).join("")}
 <p style="font-size:12.5px;color:var(--ink-faint);margin-top:4px">另加 1 Drink $${ev.drink}（入場時購買）</p>
 </div>
