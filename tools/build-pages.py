@@ -102,6 +102,10 @@ ev_list = "".join(f'<a href="/events/{ev["id"]}/">{E(ev["date"])} · {E(ev["titl
 page("/events/", "演出列表", "香港地下偶像演出列表：日期、陣容、票價、場地。", f"<h1>演出</h1><div class='list'>{ev_list}</div>")
 ve_list = "".join(f'<a href="/venues/{v["id"]}/">{E(v["name"])}<br><span class="meta">{E(v["area"])}</span></a>' for v in VE)
 page("/venues/", "場地列表", "香港地下偶像演出場地。", f"<h1>場地</h1><div class='list'>{ve_list}</div>")
+gr_list = "".join(f'<a href="/groups/{slug(g)}/" data-search="{E((g["name"]+" "+g.get("jp","")+" "+(g.get("ig") or "")).lower())}">{E(g["name"])}<br><span class="meta">{E(g.get("jp",""))}{" · @"+E(g["ig"]) if g.get("ig") else ""}</span></a>' for g in GR)
+gr_search = """<input id="gsearch" type="search" placeholder="搜尋團體…" autocomplete="off" style="width:100%;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;margin:8px 0 4px;background:#fff;color:var(--ink)">
+<script>document.getElementById('gsearch').addEventListener('input',function(e){var q=e.target.value.trim().toLowerCase();document.querySelectorAll('.list a').forEach(function(a){a.style.display=(!q||a.dataset.search.includes(q))?'':'none'})});</script>"""
+page("/groups/", "團體檔案", f"香港地下偶像團體檔案，共 {len(GR)} 團：官方 Instagram 與簡介，一頁看清。", f"<h1>團體檔案</h1><p class='meta'>共 {len(GR)} 團</p>{gr_search}<div class='list'>{gr_list}</div>")
 # sitemap
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
