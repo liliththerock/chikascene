@@ -80,3 +80,5 @@ footer{border-top:1px solid var(--line);padding:34px 0 90px;color:var(--ink-fain
 .ig-fallback{display:block;text-align:center;padding:36px 18px;border:1px dashed var(--line);border-radius:16px;color:var(--sky-deep);font-weight:800;line-height:1.9}
 .md-src{color:var(--ink-faint);font-size:12.5px;line-height:1.8;margin-top:12px}
 @media(max-width:640px){.md-body{padding:20px 20px 40px}.md-hero{padding:28px 22px 22px}}
+.ig-embed-wrap{margin-top:16px;min-height:120px;max-width:540px}
+.ig-embed-wrap .instagram-media{margin:0 auto!important;min-width:0!important;width:100%!important}
