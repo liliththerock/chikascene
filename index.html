@@ -90,6 +90,8 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:14px
 .btn-sakura:hover{transform:translateY(-2px)}
 .btn-ghost{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--sky);transform:translateY(-1px)}
+.btn-closed{background:#e9e4e8;color:var(--ink-faint);cursor:not-allowed;box-shadow:none}
+.book-note{font-size:11.5px;color:var(--ink-faint);text-align:center;margin-top:6px}
 .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .chip{font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.75);
   border:1px solid var(--line);color:var(--ink-soft);transition:all .18s}
@@ -486,7 +488,7 @@ section[id]{scroll-margin-top:84px}
   <div class="wrap foot">
     <div>
       <a class="logo" href="#top"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>
-      <p style="margin-top:16px">香港地下偶像演出資訊站。資料來自主辦方與團體的公開公布，逐場核實後上架；發現錯誤或想投稿場次，歡迎聯絡我們更正。</p><p style="margin-top:10px">場地政策：本站不刊登詳細街道地址。公開宣傳的場地只顯示名稱與地區；會員制或未公開場地一律標示「地址電郵通知」，以主辦方通知為準。團體或場地如需更正或下架資料，請聯絡我們，我們會盡快處理。</p>
+      <p style="margin-top:16px">香港地下偶像演出資訊站。資料來自主辦方與團體的公開公布，逐場核實後上架；發現錯誤或想投稿場次，歡迎聯絡我們更正。</p><p style="margin-top:10px">場地政策：本站不刊登詳細街道地址。公開宣傳的場地只顯示名稱與地區；會員制或未公開場地一律標示「地址電郵通知」，以主辦方通知為準。團體或場地如需更正或下架資料，請聯絡我們，我們會盡快處理。</p><p style="margin-top:10px">預約說明：本站只整理演出資訊並連結至主辦方的預約表單或 Instagram，不經手付款與報名資料；預約、付款與入場安排一律以主辦方公布為準。</p>
     </div>
     <div class="f-links">
       <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" class="nav-oshi">我推</a><a href="#venues">場地</a>
@@ -523,7 +525,7 @@ const EVENTS = [
       {name:"Walk-in", price:280, desc:"不含攝影資格，禁止拍攝"}
     ],
     notes:["Karnival 首次舞台演出","入場另付飲品券 $20（購票時不需預付）"],
-    bookUrl:"https://forms.gle/sGCWwteFBJx1X1JbA", bookLabel:"立即預約",
+    bookUrl:"https://forms.gle/sGCWwteFBJx1X1JbA", bookLabel:"立即預約", bookType:"form", bookDeadline:"",
     sourceUrl:"https://www.instagram.com/p/DgCYJOZOgLs/", sourceName:"Karnival 公開帖文（2026-11-22）"
   },
   {
@@ -541,7 +543,7 @@ const EVENTS = [
       {name:"Walk-in", price:250, desc:"第三順位入場，購票請 DM 主辦方專頁查詢"}
     ],
     notes:["1 Drink 金額待核實，主辦方帖文未有公布"],
-    bookUrl:"https://forms.gle/XVTJDYXLWhtL5Soo6", bookLabel:"立即預約",
+    bookUrl:"https://forms.gle/XVTJDYXLWhtL5Soo6", bookLabel:"立即預約", bookType:"form", bookDeadline:"2026-12-21T23:59+08:00",
     sourceUrl:"https://www.instagram.com/p/DgNIrA3p_by/", sourceName:"狂想 Serenade 公開帖文（2026-11-26）"
   },
   {
@@ -561,7 +563,7 @@ const EVENTS = [
       {name:"中學生或以下（夜部）", price:110, desc:"進場時出示學生證"}
     ],
     notes:["日部 13:45 入場 / 14:00 開演；夜部 18:45 入場 / 19:00 開演","日部陣容：FRONTIER CUTE、LoBeLia、プリメモ、Destinee、FRONTIER COOL、FOOLWISH、儚月テレパシー","夜部陣容：FRONTIER COOL、毒花バレット、Harmonic Rhythm、勿忘我、未公布嘉賓、バブルビーム、FBI、Crescendo、MOBELLIA、AI+MAHO、Synchro Soul","Walk-in 另加 $50","入場另加飲品券 $20","只供已報名人士參與，入場時出示確認電郵；參加者自動成為會員"],
-    bookUrl:"https://www.instagram.com/girls_in__the_frontier/", bookLabel:"到主辦方 IG 報名",
+    bookUrl:"https://www.instagram.com/girls_in__the_frontier/", bookLabel:"到主辦方 IG 報名", bookType:"ig", bookDeadline:"",
     sourceUrl:"https://www.instagram.com/p/Dg54D1KJDkq/", sourceName:"Girls in The Frontier 公開帖文（2026-12-13）"
   },
   {
@@ -578,7 +580,7 @@ const EVENTS = [
       {name:"Normal", price:250, desc:"12 月 29 日 23:59 截止。第三順位入場"}
     ],
     notes:["入場另收 Drink $20"],
-    bookUrl:"https://forms.gle/wAdRjBVe8LaAf7ev5", bookLabel:"立即預約",
+    bookUrl:"https://forms.gle/wAdRjBVe8LaAf7ev5", bookLabel:"立即預約", bookType:"form", bookDeadline:"2026-12-29T23:59+08:00",
     sourceUrl:"https://www.instagram.com/p/DgXKF06h4BC/", sourceName:"百瀬みず 公開帖文（2026-11-30）"
   },
   {
@@ -596,7 +598,7 @@ const EVENTS = [
       {name:"Walk-in", price:280, desc:"不含攝影資格，禁止拍攝"}
     ],
     notes:["入場另付飲品券 $20（購票時不需預付）"],
-    bookUrl:"https://forms.gle/YLVM3hjP4f9UG2YC6", bookLabel:"立即預約",
+    bookUrl:"https://forms.gle/YLVM3hjP4f9UG2YC6", bookLabel:"立即預約", bookType:"form", bookDeadline:"",
     sourceUrl:"https://www.instagram.com/p/DgpHbI5GGGX/", sourceName:"Kaleidoscope 公開帖文（2026-12-07）"
   },
   {
@@ -614,7 +616,7 @@ const EVENTS = [
       {name:"Walk-in【終末旅人】", price:250, desc:"最後順位入場，含限定入場卡"}
     ],
     notes:["入場另付飲品券 $20 現金（現場只接受現金，不設找續）","加購攝影券 $150（限量 5 名）","未經許可禁止相機攝影、錄影及錄音"],
-    bookUrl:"https://forms.gle/v6ajdXpZGpMZhZYV6", bookLabel:"立即預約",
+    bookUrl:"https://forms.gle/v6ajdXpZGpMZhZYV6", bookLabel:"立即預約", bookType:"form", bookDeadline:"",
     sourceUrl:"https://www.instagram.com/p/Dg67F5-IyjP/", sourceName:"白日夢 Hakuchuumu 公開帖文（2026-12-14）"
   },
   {
@@ -632,7 +634,7 @@ const EVENTS = [
       {name:"Walk-in", price:280, desc:"第三順位入場"}
     ],
     notes:["陣容陸續公布（And more）","所有門票入場另付 Drink $20","除 VVIP 外禁止拍攝"],
-    bookUrl:"https://www.instagram.com/mizore_owo_staff/", bookLabel:"到主辦方 IG 查詢",
+    bookUrl:"https://www.instagram.com/mizore_owo_staff/", bookLabel:"到主辦方 IG 查詢", bookType:"ig", bookDeadline:"2027-01-13T23:29+08:00",
     sourceUrl:"https://www.instagram.com/p/DgXOygIks3f/", sourceName:"霙誕 2027 公開帖文（2026-11-30）"
   },
   {
@@ -648,7 +650,7 @@ const EVENTS = [
       {name:"Walk-in", price:250, desc:"現場購票"}
     ],
     notes:["聖誕特別衣裝公演","YAKOBOKU 學生會成員減 $20","入場另加 1 Drink $20","YAKOBOKU 演出時段不開放拍攝及錄影"],
-    bookUrl:"https://forms.gle/7C653QYT6rsiZKFJ8", bookLabel:"立即預約",
+    bookUrl:"https://forms.gle/7C653QYT6rsiZKFJ8", bookLabel:"立即預約", bookType:"form", bookDeadline:"2026-12-23T23:59+08:00",
     sourceUrl:"https://www.instagram.com/p/DgrlN5MqFP7/", sourceName:"YAKOBOKU 公開帖文（2026-12-08）"
   },
   {
@@ -665,7 +667,7 @@ const EVENTS = [
       {name:"當日", price:250, desc:"第三順位入場及特典會"}
     ],
     notes:["所有門票入場另加 1 Drink $20","一份表格只可購買一張門票","演出全程嚴禁拍攝、錄音及錄影（開放曲目除外）"],
-    bookUrl:"https://forms.gle/Jzv3aEJGWxYFuasb8", bookLabel:"立即預約",
+    bookUrl:"https://forms.gle/Jzv3aEJGWxYFuasb8", bookLabel:"立即預約", bookType:"form", bookDeadline:"",
     sourceUrl:"https://www.instagram.com/p/Dgu_YC9Izt_/", sourceName:"有栖キリ 公開帖文（2026-12-09）"
   },
   {
@@ -683,7 +685,7 @@ const EVENTS = [
       {name:"中學生或以下", price:80, desc:"第五順位入場，進場時出示學生證"}
     ],
     notes:["各隊出演約 30 分鐘","Walk-in 另加 $50","拍攝及錄影許可另加 $50","入場另加飲品券 $20","cheki 代用券限當日使用，可補差價換 Frontier Production 旗下隊伍 cheki 券"],
-    bookUrl:"https://www.instagram.com/girls_in__the_frontier/", bookLabel:"到主辦方 IG 報名",
+    bookUrl:"https://www.instagram.com/girls_in__the_frontier/", bookLabel:"到主辦方 IG 報名", bookType:"ig", bookDeadline:"",
     sourceUrl:"https://www.instagram.com/p/Dg15yXZJVV-/", sourceName:"Girls in The Frontier 公開帖文（2026-12-12）"
   },
   {
@@ -699,7 +701,7 @@ const EVENTS = [
       {name:"當日", price:300, desc:"現場購票，名額有限"}
     ],
     notes:["23:59 暫停演出進行倒數，00:01 繼續","入場另購 1 Drink $20","私人會員活動，成功報名後自動成為會員","預約須付全額才作保留，詳情經電郵聯絡"],
-    bookUrl:"https://forms.gle/YH6Cser2b5DHXoA7A", bookLabel:"立即預約",
+    bookUrl:"https://forms.gle/YH6Cser2b5DHXoA7A", bookLabel:"立即預約", bookType:"form", bookDeadline:"",
     sourceUrl:"https://www.instagram.com/p/Dg2CgjVvSjA/", sourceName:"PoP Star Production 公開帖文（2026-12-12）"
   },
   {
@@ -715,7 +717,7 @@ const EVENTS = [
       {name:"兩天通票", price:480, desc:"包含 12 月 31 日及 1 月 1 日晚上活動"}
     ],
     notes:["入場另購 1 Drink $20","場地人數有限，滿額即止","預約須付全額才作保留，詳情經電郵聯絡"],
-    bookUrl:"https://forms.gle/m3eP1UH3Zc2118DG6", bookLabel:"立即預約",
+    bookUrl:"https://forms.gle/m3eP1UH3Zc2118DG6", bookLabel:"立即預約", bookType:"form", bookDeadline:"",
     sourceUrl:"https://www.instagram.com/p/Dg4nTQaB_gI/", sourceName:"PoP Star Production 公開帖文（2026-12-13）"
   },
   {
@@ -731,7 +733,7 @@ const EVENTS = [
       {name:"女性", price:160, desc:""}
     ],
     notes:["會員制活動"],
-    bookUrl:"", bookLabel:"",
+    bookUrl:"", bookLabel:"", bookType:"", bookDeadline:"",
     sourceUrl:"https://www.instagram.com/girls_in__the_frontier/", sourceName:"Girls in The Frontier 公開帖文"
   },
   {
@@ -747,7 +749,7 @@ const EVENTS = [
       {name:"Earlybird", price:220, desc:""}
     ],
     notes:["票價另加 1 Drink $20"],
-    bookUrl:"", bookLabel:"",
+    bookUrl:"", bookLabel:"", bookType:"", bookDeadline:"",
     sourceUrl:"https://www.instagram.com/p/DgAFvrVCkF7/", sourceName:"CELESTIA 公開帖文"
   }
 ];
@@ -863,6 +865,31 @@ el.classList.toggle("urgent", info.urgent);
 });
 }, 60000);
 
+
+/* ============ 預約連結治理（第一批） ============
+   bookType: form=表單預約（主按鈕）/ ig=到 IG 報名或查詢（次按鈕）/ dm=私訊主辦方（次按鈕）。
+   bookDeadline: ISO 時間（+08:00），空字串=主辦方未公布整體截止；過截止自動降級「預約已截止」不顯示連結。
+   點擊統計只記場次 ID＋演出日期的本機累計次數，不收集個人資料、不設 cookie。 */
+function bookButton(ev, past){
+  if(!ev.bookUrl || past) return "";
+  if(ev.bookDeadline && Date.parse(ev.bookDeadline) <= Date.now())
+    return `<span class="btn btn-closed" aria-disabled="true">預約已截止</span>`;
+  const type = ev.bookType || (ev.bookUrl.includes("instagram.com") ? "ig" : "form");
+  const cls = type === "form" ? "btn-sakura" : "btn-ghost";
+  const note = type === "form" ? "" : `<div class="book-note">將前往主辦方頁面完成報名</div>`;
+  return `<span><a class="btn ${cls}" href="${ev.bookUrl}" target="_blank" rel="noopener" data-book-click="${ev.id}" data-book-date="${ev.date}">${esc(ev.bookLabel)}</a>${note}</span>`;
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-book-click]"); if(!a) return;
+  try{
+    const key = "chika-book-clicks";
+    const counts = JSON.parse(localStorage.getItem(key) || "{}");
+    const k = a.dataset.bookClick + "|" + a.dataset.bookDate;
+    counts[k] = (counts[k] || 0) + 1;
+    localStorage.setItem(key, JSON.stringify(counts));
+  }catch(_){}
+});
+
 /* ============ 演出列表 ============ */
 function matchQuery(ev){
 if(!query) return true;
@@ -929,7 +956,7 @@ ${statusPill(ev)}${deadlinePill(ev)}
 <div class="price">票價由<b> $${ev.priceFrom}</b> 起<span class="drink">另加 1 Drink $${ev.drink}</span></div>
 <div class="ev-btns">
 <button class="btn btn-ghost" data-open-event="${ev.id}">詳情</button>
-${ev.bookUrl &&!past? `<a class="btn btn-sakura" href="${ev.bookUrl}" target="_blank" rel="noopener">${esc(ev.bookLabel)}</a>`: ""}
+${bookButton(ev, past)}
 </div>
 </div>
 </article>`;
@@ -1022,7 +1049,7 @@ return `<div class="ticket ${expired? "expired": ""}"><div><b>${esc(t.name)}</b>
 <div class="dr-note">${ev.notes.map(n => `・${esc(n)}`).join("<br>")}</div>
 </div>
 <div class="dr-actions">
-${ev.bookUrl &&!past? `<a class="btn btn-sakura" href="${ev.bookUrl}" target="_blank" rel="noopener">${esc(ev.bookLabel)}</a>`: ""}
+${bookButton(ev, past)}
 <button class="btn btn-ghost" id="drCal">加入日曆</button>
 <button class="btn btn-ghost" id="drShare">複製分享文</button>
 </div>
