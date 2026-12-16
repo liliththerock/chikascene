@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHIKA SCENE — 香港地下偶像演出誌</title>
-<meta name="description" content="香港地下偶像場景的演出日誌與團體檔案。逐場核實時間、陣容、票價與場地。">
+<title>CHIKA SCENE — 香港地下偶像演出資訊</title>
+<meta name="description" content="香港地下偶像演出資訊：時間、陣容、票價、場地，一眼看清。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="CHIKA SCENE — 香港地下偶像演出誌">
-<meta property="og:description" content="地下の星、香港で光る。香港地下偶像場景的演出日誌與團體檔案。">
+<meta property="og:title" content="CHIKA SCENE — 香港地下偶像演出資訊">
+<meta property="og:description" content="地下の星、香港で光る。演出時間、陣容、票價、場地，一眼看清。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chikascene.com/">
 <link rel="canonical" href="https://chikascene.com/">
@@ -369,6 +369,23 @@ section[id]{scroll-margin-top:84px}
   .sec-head p{margin-left:0}
   footer{padding-bottom:130px}
 }
+
+/* official videos */
+.videos{margin:8px 0 4px}
+.vid-stage{position:relative;border-radius:24px;overflow:hidden;background:#101820;aspect-ratio:16/9;box-shadow:0 24px 60px rgba(16,24,32,.22)}
+.vid-stage iframe,.vid-stage video{width:100%;height:100%;border:0;display:block;object-fit:cover}
+.vid-facade{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#101820}
+.vid-facade img{width:100%;height:100%;object-fit:cover;opacity:.92;display:block}
+.vid-play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900;letter-spacing:.08em;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.vid-play span{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.92);color:#182635;display:grid;place-items:center;font-size:26px;margin-bottom:10px}
+.vid-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.vid-badge{background:#182635;color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:900;letter-spacing:.06em}
+.vid-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.vid-card{text-align:left;border:1px solid var(--line,#e3ebf2);background:#fff;border-radius:16px;padding:10px;cursor:pointer;font:inherit}
+.vid-card.on{outline:2px solid var(--sky-deep,#3d7ea6)}
+.vid-card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
+.vid-card b{display:block;margin-top:8px;font-size:14px}
+.vid-card small{color:#71879a}
 </style>
 </head>
 <body>
@@ -387,9 +404,9 @@ section[id]{scroll-margin-top:84px}
   <div class="hero">
     <div class="hero-grid">
       <div>
-        <span class="eyebrow">The Hong Kong Chika Idol Scene</span>
+        <span class="eyebrow">Hong Kong Chika Idol Guide</span>
         <h1>地下の星、<br><span class="hl">香港で光る。</span></h1>
-        <p class="hero-sub">香港地下偶像場景的<b>演出日誌與團體檔案</b>。每一場的時間、陣容、票價與預約方式，逐場核實後收錄——不必再翻遍每個團體的限時動態。</p>
+        <p class="hero-sub"><b>香港地下偶像演出資訊</b>，只放你最關心的事：<b>哪天有演出、誰出演、幾點開場、票價多少、場地在哪、還能不能預約</b>。不用再翻遍每個團體的限時動態。</p>
         <form class="searchbar" id="searchForm">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
           <input id="searchInput" type="search" placeholder="搜尋團體、演出、場地…例如 CELESTIA" autocomplete="off">
@@ -404,7 +421,7 @@ section[id]{scroll-margin-top:84px}
         <div class="stats">
           <div class="stat"><b id="statEvents">–</b><span>近期演出</span></div>
           <div class="stat"><b id="statGroups">–</b><span>收錄團體</span></div>
-          <div class="stat"><b id="statUpdated">12/15</b><span>最後核實</span></div>
+          <div class="stat"><b id="statUpdated">12/15</b><span>資料核實</span></div>
         </div>
       </div>
       <div class="feature">
@@ -430,6 +447,18 @@ section[id]{scroll-margin-top:84px}
     </div>
     <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mqTrack"></div></div>
   </div>
+
+
+  <!-- OFFICIAL VIDEOS -->
+  <section id="videos" class="videos">
+    <div class="sec-head reveal">
+      <div><div class="jp">公式映像</div><h2>官方影片</h2></div>
+      <p>團體官方頻道公開影片，經官方嵌入播放；官方授權檔案到位後將於此輪播。點擊播放，聲音由你開啟。</p>
+    </div>
+    <div class="vid-stage" id="vidStage"></div>
+    <div class="vid-meta" id="vidMeta"></div>
+    <div class="vid-list" id="vidList"></div>
+  </section>
 
   <!-- EVENTS -->
   <section id="events">
@@ -498,25 +527,25 @@ section[id]{scroll-margin-top:84px}
   <section id="help">
     <div class="sec-head reveal">
       <div><div class="jp">サポート</div><h2>支援中心</h2></div>
-      <p>預約、票價、內容更正與演出投稿的說明集中於此。找不到答案時，先以主辦方最新公布為準。</p>
+      <p>預約、票價、資料更正與演出投稿的說明集中在這裡。找不到答案時，先以主辦方最新公布為準。</p>
     </div>
     <div class="help-grid">
       <div class="help-card reveal">
         <h3>如何預約</h3>
-        <p>在演出卡或詳情頁按預約按鈕即可：櫻粉色主按鈕是主辦方預約表單，填妥送出才算完成報名；次按鈕是前往主辦方 Instagram 報名或查詢，依對方公布方式辦理。按鈕顯示「預約已截止」代表已過主辦方公布的截止時間。本站只作編輯整理並連結主辦方，不經手付款與報名內容，預約是否成功以主辦方回覆為準。</p>
+        <p>在演出卡或詳情頁按預約按鈕即可：櫻粉色主按鈕是主辦方預約表單，填妥送出才算完成報名；次按鈕是前往主辦方 Instagram 報名或查詢，依對方公布方式辦理。按鈕顯示「預約已截止」代表已過主辦方公布的截止時間。本站只整理資訊並連結主辦方，不經手付款與報名資料，預約是否成功以主辦方回覆為準。</p>
       </div>
       <div class="help-card reveal">
         <h3>票價與 1 Drink</h3>
         <p>卡片票價為入場門票，早鳥、預約、當日價可能不同，以場次詳情標示為準。標示「＋1 Drink」或「另加 1 Drink」的場次，入場時需另購一杯飲品，金額見場次備註（常見為 $20），不包含在門票內。付款方式與退款安排由主辦方決定，本站不代收。</p>
       </div>
       <div class="help-card reveal">
-        <h3>內容更正／下架</h3>
-        <p>發現時間、陣容、票價或連結有誤，或團體／場地需要更正、下架內容，請電郵至 <a href="mailto:hello@chikascene.com">hello@chikascene.com</a>，我們會盡快核實處理。</p>
-        <a class="btn" href="mailto:hello@chikascene.com?subject=CHIKA%20SCENE%20%E5%85%A7%E5%AE%B9%E6%9B%B4%E6%AD%A3&body=%E3%80%90CHIKA%20SCENE%20%E5%85%A7%E5%AE%B9%E6%9B%B4%E6%AD%A3%E3%80%91%0A%E5%A0%B4%E6%AC%A1%EF%BC%8F%E5%9C%98%E9%AB%94%EF%BC%8F%E5%A0%B4%E5%9C%B0%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E9%8C%AF%E8%AA%A4%E5%85%A7%E5%AE%B9%EF%BC%9A%0A%E6%AD%A3%E7%A2%BA%E5%85%A7%E5%AE%B9%EF%BC%9A%0A%E4%BE%86%E6%BA%90%E9%80%A3%E7%B5%90%EF%BC%9A">電郵更正</a> <button class="btn btn-ghost" data-copy-template="fix">複製更正範本</button>
+        <h3>資料更正／下架</h3>
+        <p>發現時間、陣容、票價或連結有誤，或團體／場地需要更正、下架資料，請電郵至 <a href="mailto:hello@chikascene.com">hello@chikascene.com</a>，我們會盡快核實處理。</p>
+        <a class="btn" href="mailto:hello@chikascene.com?subject=CHIKA%20SCENE%20%E8%B3%87%E6%96%99%E6%9B%B4%E6%AD%A3&body=%E3%80%90CHIKA%20SCENE%20%E8%B3%87%E6%96%99%E6%9B%B4%E6%AD%A3%E3%80%91%0A%E5%A0%B4%E6%AC%A1%EF%BC%8F%E5%9C%98%E9%AB%94%EF%BC%8F%E5%A0%B4%E5%9C%B0%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E9%8C%AF%E8%AA%A4%E5%85%A7%E5%AE%B9%EF%BC%9A%0A%E6%AD%A3%E7%A2%BA%E5%85%A7%E5%AE%B9%EF%BC%9A%0A%E4%BE%86%E6%BA%90%E9%80%A3%E7%B5%90%EF%BC%9A">電郵更正</a> <button class="btn btn-ghost" data-copy-template="fix">複製更正範本</button>
       </div>
       <div class="help-card reveal">
         <h3>團體／主辦方投稿</h3>
-        <p>歡迎提交演出：日期、開場／開演時間、出演陣容、票價與 Drink、場地名稱與地區、預約連結、公開帖文連結。內容齊全的場次會優先核實收錄。</p>
+        <p>歡迎提交演出資訊：日期、開場／開演時間、出演陣容、票價與 Drink、場地名稱與地區、預約連結、公開帖文連結。資料齊全的場次會優先核實上架。</p>
         <a class="btn" href="mailto:hello@chikascene.com?subject=CHIKA%20SCENE%20%E6%BC%94%E5%87%BA%E6%8A%95%E7%A8%BF&body=%E3%80%90CHIKA%20SCENE%20%E6%BC%94%E5%87%BA%E6%8A%95%E7%A8%BF%E3%80%91%0A%E6%BC%94%E5%87%BA%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E6%97%A5%E6%9C%9F%EF%BC%9A%0A%E9%96%8B%E5%A0%B4%EF%BC%8F%E9%96%8B%E6%BC%94%E6%99%82%E9%96%93%EF%BC%9A%0A%E5%87%BA%E6%BC%94%E9%99%A3%E5%AE%B9%EF%BC%9A%0A%E7%A5%A8%E5%83%B9%EF%BC%88%E6%97%A9%E9%B3%A5%EF%BC%8F%E9%A0%90%E7%B4%84%EF%BC%8F%E7%95%B6%E6%97%A5%EF%BC%89%EF%BC%9A%0A1%20Drink%EF%BC%9A%0A%E5%A0%B4%E5%9C%B0%E5%90%8D%E7%A8%B1%E8%88%87%E5%9C%B0%E5%8D%80%EF%BC%9A%0A%E9%A0%90%E7%B4%84%E9%80%A3%E7%B5%90%EF%BC%9A%0A%E5%85%AC%E9%96%8B%E5%B8%96%E6%96%87%E9%80%A3%E7%B5%90%EF%BC%9A">電郵投稿</a> <button class="btn btn-ghost" data-copy-template="submit">複製投稿範本</button>
       </div>
     </div>
@@ -527,7 +556,7 @@ section[id]{scroll-margin-top:84px}
   <div class="wrap foot">
     <div>
       <a class="logo" href="#top"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>
-      <p style="margin-top:16px">香港地下偶像場景的演出日誌與團體檔案。內容來自主辦方與團體的公開公布，逐場核實後收錄；發現錯誤或想投稿場次，歡迎聯絡我們更正：<a href="mailto:hello@chikascene.com">hello@chikascene.com</a>。</p><p style="margin-top:10px">場地政策：本站不刊登詳細街道地址。公開宣傳的場地只顯示名稱與地區；會員制或未公開場地一律標示「地址電郵通知」，以主辦方通知為準。團體或場地如需更正或下架內容，請聯絡我們，我們會盡快處理。</p><p style="margin-top:10px">預約說明：本站只作編輯整理並連結至主辦方的預約表單或 Instagram，不經手付款與報名內容；預約、付款與入場安排一律以主辦方公布為準。</p>
+      <p style="margin-top:16px">香港地下偶像演出資訊站。資料來自主辦方與團體的公開公布，逐場核實後上架；發現錯誤或想投稿場次，歡迎聯絡我們更正：<a href="mailto:hello@chikascene.com">hello@chikascene.com</a>。</p><p style="margin-top:10px">場地政策：本站不刊登詳細街道地址。公開宣傳的場地只顯示名稱與地區；會員制或未公開場地一律標示「地址電郵通知」，以主辦方通知為準。團體或場地如需更正或下架資料，請聯絡我們，我們會盡快處理。</p><p style="margin-top:10px">預約說明：本站只整理演出資訊並連結至主辦方的預約表單或 Instagram，不經手付款與報名資料；預約、付款與入場安排一律以主辦方公布為準。</p>
     </div>
     <div class="f-links">
       <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" class="nav-oshi">我推</a><a href="#venues">場地</a><a href="#help">支援</a>
@@ -1021,7 +1050,7 @@ ${statusPill(ev)}${deadlinePill(ev)}
 <span>🕐 <b>${ev.open}</b> 開場 · <b>${ev.start}</b> 開演</span>
 <span>📍 <b>${esc(ev.venue)}</b></span>
 <span>主辦 ${esc(ev.organizer)}</span>
-<span class="verified${vStale? " stale": ""}" title="本場最後核實日期 ${verifiedAt(ev)}">核實於 ${verifiedAt(ev).slice(5)}${vStale? ` · ${vAge} 日未更新`: ""}</span>
+<span class="verified${vStale? " stale": ""}" title="本場資料最後核實日期 ${verifiedAt(ev)}">核實於 ${verifiedAt(ev).slice(5)}${vStale? ` · ${vAge} 日未更新`: ""}</span>
 </div>
 <div class="lineup">${ev.lineup.map(n =>
 `<button class="lchip ${[...oshi].some(o => n.toLowerCase().includes(o.toLowerCase()))? "oshi": ""}" data-lineup="${esc(n)}" title="只看 ${esc(n)} 的場次">${esc(n)}</button>`).join("")}
@@ -1129,7 +1158,7 @@ ${bookButton(ev, past)}
 <button class="btn btn-ghost" id="drCal">加入日曆</button>
 <button class="btn btn-ghost" id="drShare">複製分享文</button>
 </div>
-<p class="src">來源：<a href="${ev.sourceUrl}" target="_blank" rel="noopener">${esc(ev.sourceName)}</a><br>核實日期 ${verifiedAt(ev)}，如有變動以主辦方公布為準。</p>
+<p class="src">資料來源：<a href="${ev.sourceUrl}" target="_blank" rel="noopener">${esc(ev.sourceName)}</a><br>核實日期 ${verifiedAt(ev)}，如有變動以主辦方公布為準。</p>
 </div>`;
 $("#overlay").classList.add("open");
 const dr = $("#drawer"); dr.classList.add("open"); dr.setAttribute("aria-hidden","false");
@@ -1141,6 +1170,43 @@ const text = `${d.getMonth()+1}/${d.getDate()}（週${DOW_ZH[d.getDay()]}）${ev
 navigator.clipboard?.writeText(text).then(() => toast("分享文已複製，去貼給朋友吧 ✦"));
 };
 }
+
+/* ============ 官方影片（YouTube 嵌入 / 官方授權 mp4） ============ */
+/* 新增官方授權檔案：{group, title, type:"mp4", src:"https://…/clip.mp4", poster:"…", official:"https://…", hero:true}
+   hero:true 的 mp4 會作靜音自動播放背景；YouTube 點擊後有聲播放。 */
+const VIDEOS = [
+  {group:"モノクローム MONOCHROME", title:"「朔月」Official MV", type:"youtube", id:"7AVHeYwA67M", official:"https://www.youtube.com/@mono_info"},
+  {group:"モノクローム MONOCHROME", title:"「五百米公式」Official MV", type:"youtube", id:"B8FB5wLu8-g", official:"https://www.youtube.com/@mono_info"},
+  {group:"Kaleidoscope", title:"2nd Single「盛夏涼風」Live Video", type:"youtube", id:"GQsoTAJENho", official:"https://www.instagram.com/kaleidoscope.info/"}
+];
+let vidIdx = 0;
+function vidThumb(v){ return v.poster || (v.type==="youtube" ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : ""); }
+function renderVideo(play){
+  const v = VIDEOS[vidIdx]; if(!v) return;
+  const stage = $("#vidStage");
+  if(play && v.type==="youtube"){
+    stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0" title="${esc(v.group)} ${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  } else if(v.type==="mp4"){
+    stage.innerHTML = `<video src="${esc(v.src)}" poster="${esc(vidThumb(v))}" ${v.hero? "autoplay muted loop playsinline":"controls playsinline"}></video>`;
+    if(v.hero) stage.querySelector("video").addEventListener("click", e=>{ e.currentTarget.muted=false; e.currentTarget.controls=true; });
+  } else {
+    stage.innerHTML = `<button class="vid-facade" id="vidPlay" aria-label="播放 ${esc(v.group)} ${esc(v.title)}"><img src="${vidThumb(v)}" alt=""><span class="vid-play"><span>▶</span>點擊播放</span></button>`;
+    $("#vidPlay").addEventListener("click", ()=>renderVideo(true));
+  }
+  $("#vidMeta").innerHTML = `<span class="vid-badge">官方影片</span><b>${esc(v.group)}</b><span>${esc(v.title)}</span><a href="${esc(v.official)}" target="_blank" rel="noopener" style="color:var(--sky-deep);font-weight:900">前往官方頻道 →</a>`;
+  $("#vidList").innerHTML = VIDEOS.map((x,i)=>`<button class="vid-card ${i===vidIdx?"on":""}" data-vid="${i}"><img src="${vidThumb(x)}" alt="" loading="lazy"><b>${esc(x.group)}</b><small>${esc(x.title)} · 官方影片</small></button>`).join("");
+}
+document.addEventListener("click", e=>{ const c=e.target.closest("[data-vid]"); if(c){ vidIdx=+c.dataset.vid; renderVideo(false); } });
+renderVideo(false);
+function groupVideoHtml(name){
+  const v = VIDEOS.find(x=>x.group===name); if(!v) return "";
+  const inner = v.type==="youtube"
+    ? `<div class="vid-stage"><button class="vid-facade" data-group-vid="${esc(v.id)}" aria-label="播放官方影片"><img src="${vidThumb(v)}" alt=""><span class="vid-play"><span>▶</span>官方影片</span></button></div>`
+    : `<div class="vid-stage"><video src="${esc(v.src)}" poster="${esc(vidThumb(v))}" controls playsinline></video></div>`;
+  return `<h4 class="dr-h">官方影片</h4>${inner}<p class="src">${esc(v.group)} ${esc(v.title)} · <a href="${esc(v.official)}" target="_blank" rel="noopener">官方頻道</a></p>`;
+}
+document.addEventListener("click", e=>{ const b=e.target.closest("[data-group-vid]"); if(b){ b.parentElement.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.groupVid}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="官方影片"></iframe>`; } });
+
 /* ============ 團體檔案抽屜 + Instagram 官方嵌入 ============ */
 let igScriptState = "none";
 function loadIgEmbed(handle){
@@ -1178,6 +1244,7 @@ ${g.ig? `<img class="dr-avatar" src="assets/groups/${g.ig}.jpg" alt="${esc(g.nam
 <button class="btn btn-ghost" data-view-group="${esc(g.name)}">看她的場次</button>
 ${g.ig? `<a class="btn btn-sakura" href="https://www.instagram.com/${g.ig}/" target="_blank" rel="noopener">前往 Instagram</a>`: ""}
 </div>
+${groupVideoHtml(g.name)}
 ${g.ig? `<h4 class="dr-h">Instagram 最新帖文</h4><div class="ig-embed-wrap" id="igEmbed"></div>
 <p class="src">由 Instagram 官方嵌入即時載入，顯示該帳號最新帖文；如對方關閉嵌入或帳號轉為私人，將無法顯示。</p>`
 : `<p class="src">官方 Instagram 帳號尚待核實，核實後會在這裡嵌入最新帖文。</p>`}
@@ -1333,7 +1400,7 @@ $$("#venueList .reveal").forEach(el => io.observe(el));
 
 /* support center copy templates */
 const HELP_TEMPLATES = {
-  fix: "【CHIKA SCENE 內容更正】\n場次／團體／場地名稱：\n錯誤內容：\n正確內容：\n來源連結：",
+  fix: "【CHIKA SCENE 資料更正】\n場次／團體／場地名稱：\n錯誤內容：\n正確內容：\n來源連結：",
   submit: "【CHIKA SCENE 演出投稿】\n演出名稱：\n日期：\n開場／開演時間：\n出演陣容：\n票價（早鳥／預約／當日）：\n1 Drink：\n場地名稱與地區：\n預約連結：\n公開帖文連結："
 };
 $$("[data-copy-template]").forEach(b => b.addEventListener("click", () => {
