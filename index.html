@@ -253,6 +253,16 @@ section{padding:56px 0 10px}
 .venue p{font-size:13.5px;color:var(--ink-soft);line-height:1.9;margin-top:8px}
 .venue .v-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
+
+/* support center */
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.help-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow-sm)}
+.help-card h3{font-size:16.5px;font-weight:900;margin-bottom:10px}
+.help-card p,.help-card li{font-size:13.5px;color:var(--ink-soft);line-height:1.95}
+.help-card ul{padding-left:18px}
+.help-card .btn{margin-top:14px}
+@media(max-width:760px){.help-grid{grid-template-columns:1fr}}
+
 /* footer */
 footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;background:rgba(255,255,255,.55)}
 .foot{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start}
@@ -365,7 +375,7 @@ section[id]{scroll-margin-top:84px}
   <div class="wrap nav">
     <a class="logo" href="#top"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>
     <nav>
-      <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" class="nav-oshi">我推</a><a href="#venues">場地</a>
+      <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" class="nav-oshi">我推</a><a href="#venues">場地</a><a href="#help">支援</a>
     </nav>
     <button class="oshicount" id="oshiCountBtn" title="只看我的推し出演場次">♡ 我的推し <b id="oshiCount">0</b></button>
   </div>
@@ -482,6 +492,34 @@ section[id]{scroll-margin-top:84px}
       <div class="venue-list" id="venueList"></div>
     </div>
   </section>
+
+  <!-- SUPPORT CENTER -->
+  <section id="help">
+    <div class="sec-head reveal">
+      <div><div class="jp">サポート</div><h2>支援中心</h2></div>
+      <p>預約、票價、資料更正與演出投稿的說明集中在這裡。找不到答案時，先以主辦方最新公布為準。</p>
+    </div>
+    <div class="help-grid">
+      <div class="help-card reveal">
+        <h3>如何預約</h3>
+        <p>在演出卡或詳情頁按預約按鈕即可：櫻粉色主按鈕是主辦方預約表單，填妥送出才算完成報名；次按鈕是前往主辦方 Instagram 報名或查詢，依對方公布方式辦理。按鈕顯示「預約已截止」代表已過主辦方公布的截止時間。本站只整理資訊並連結主辦方，不經手付款與報名資料，預約是否成功以主辦方回覆為準。</p>
+      </div>
+      <div class="help-card reveal">
+        <h3>票價與 1 Drink</h3>
+        <p>卡片票價為入場門票，早鳥、預約、當日價可能不同，以場次詳情標示為準。標示「＋1 Drink」或「另加 1 Drink」的場次，入場時需另購一杯飲品，金額見場次備註（常見為 $20），不包含在門票內。付款方式與退款安排由主辦方決定，本站不代收。</p>
+      </div>
+      <div class="help-card reveal">
+        <h3>資料更正／下架</h3>
+        <p>發現時間、陣容、票價或連結有誤，或團體／場地需要更正、下架資料，請複製範本填好後，經本站公開聯絡渠道送交我們，我們會盡快核實處理。</p>
+        <button class="btn btn-ghost" data-copy-template="fix">複製更正範本</button>
+      </div>
+      <div class="help-card reveal">
+        <h3>團體／主辦方投稿</h3>
+        <p>歡迎提交演出資訊：日期、開場／開演時間、出演陣容、票價與 Drink、場地名稱與地區、預約連結、公開帖文連結。資料齊全的場次會優先核實上架。</p>
+        <button class="btn btn-ghost" data-copy-template="submit">複製投稿範本</button>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -491,7 +529,7 @@ section[id]{scroll-margin-top:84px}
       <p style="margin-top:16px">香港地下偶像演出資訊站。資料來自主辦方與團體的公開公布，逐場核實後上架；發現錯誤或想投稿場次，歡迎聯絡我們更正。</p><p style="margin-top:10px">場地政策：本站不刊登詳細街道地址。公開宣傳的場地只顯示名稱與地區；會員制或未公開場地一律標示「地址電郵通知」，以主辦方通知為準。團體或場地如需更正或下架資料，請聯絡我們，我們會盡快處理。</p><p style="margin-top:10px">預約說明：本站只整理演出資訊並連結至主辦方的預約表單或 Instagram，不經手付款與報名資料；預約、付款與入場安排一律以主辦方公布為準。</p>
     </div>
     <div class="f-links">
-      <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" class="nav-oshi">我推</a><a href="#venues">場地</a>
+      <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" class="nav-oshi">我推</a><a href="#venues">場地</a><a href="#help">支援</a>
     </div>
   </div>
 </footer>
@@ -1254,6 +1292,18 @@ $("#statUpdated").textContent = Number(_du[1]) + "/" + Number(_du[2]);
 $("#noteUpdated").textContent = DATA_UPDATED;
 saveOshi(); renderEvents(); renderGroups(); renderVenues();
 $$("#venueList .reveal").forEach(el => io.observe(el));
+
+/* support center copy templates */
+const HELP_TEMPLATES = {
+  fix: "【CHIKA SCENE 資料更正】\n場次／團體／場地名稱：\n錯誤內容：\n正確內容：\n來源連結：",
+  submit: "【CHIKA SCENE 演出投稿】\n演出名稱：\n日期：\n開場／開演時間：\n出演陣容：\n票價（早鳥／預約／當日）：\n1 Drink：\n場地名稱與地區：\n預約連結：\n公開帖文連結："
+};
+$$("[data-copy-template]").forEach(b => b.addEventListener("click", () => {
+  const text = HELP_TEMPLATES[b.dataset.copyTemplate];
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(() => toast("範本已複製，填好後送交我們 ✦")).catch(() => toast("複製失敗，請手動抄下範本欄位"));
+  } else { toast("此瀏覽器不支援自動複製"); }
+}));
 </script>
 </body>
 </html>
