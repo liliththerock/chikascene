@@ -35,6 +35,7 @@ img.poster{width:100%;border-radius:18px;margin:16px 0}.list a{display:block;bac
 footer{color:var(--soft);font-size:13px;margin-top:36px}
 .vid{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin:14px 0}.vid iframe{width:100%;height:100%;border:0;display:block}
 .vid-badge{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:800;margin-right:8px}
+.ig-embed{min-height:420px;display:flex;justify-content:center;margin:14px 0}.ig-embed .instagram-media{max-width:540px!important;width:100%!important;margin:0 auto!important}
 """
 def page(path, title, desc, body, og_type="website", extra=""):
     url = f"https://chikascene.com{path}"
@@ -92,10 +93,16 @@ for g in GR:
     if vids:
         items = "".join(f'<p><span class="vid-badge">官方影片</span><b>{E(v["title"])}</b> · <a href="{E(v["official"])}" target="_blank" rel="noopener">前往官方頻道 →</a></p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{E(v["id"])}?rel=0" title="{E(g["name"])} {E(v["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' for v in vids)
         vid_html = f'<div class="card"><h2>官方影片</h2>{items}</div>'
+    ig_html = ""
+    if g.get("ig"):
+        ig_url = f'https://www.instagram.com/{E(g["ig"])}/'
+        ig_html = f'''<div class="card"><h2>Instagram 最新帖文</h2><p class="meta">@{E(g["ig"])} · 官方 Instagram 嵌入</p><div class="ig-embed" data-ig-embed><blockquote class="instagram-media" data-instgrm-permalink="{ig_url}" data-instgrm-version="14"><a href="{ig_url}" target="_blank" rel="noopener">在 Instagram 查看 @{E(g["ig"])}</a></blockquote></div><a class="btn ghost" href="{ig_url}" target="_blank" rel="noopener">前往 Instagram</a></div>
+<script>(function(){{var box=document.querySelector('[data-ig-embed]');if(!box)return;function load(){{if(window.instgrm&&window.instgrm.Embeds){{window.instgrm.Embeds.process();return;}}var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=function(){{if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process();}};document.body.appendChild(s);}}if('IntersectionObserver' in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{io.disconnect();load();}}}});}},{{rootMargin:'600px 0px'}});io.observe(box);}}else{{load();}}}})();</script>'''
     body = f"""<h1>{E(g['name'])}</h1><p class="meta">{E(g.get('jp',''))}</p>
 <div class="card"><p>{E(g.get('note',''))}</p><p>{''.join(f'<span class="chip">{E(t)}</span>' for t in g.get('tags',[]))}</p>{ig}
 <a class="btn ghost" href="/groups/">返回團體檔案</a></div>
 {vid_html}
+{ig_html}
 {'<h2>相關演出</h2><div class="list">'+show_list+'</div>' if shows else ''}"""
     urls.append(page(f"/groups/{s}/", g["name"], g.get("note") or f"{g['name']} 香港地下偶像團體檔案。", body))
 # venue pages
