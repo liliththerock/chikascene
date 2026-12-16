@@ -41,8 +41,8 @@
     return MEMBERS.filter(function (m) { return m.group === slug; });
   }
   function groupAva(g, cls) {
-    var img = g.ig ? '<img src="/assets/groups/' + esc(g.ig) + '.jpg" alt="' + esc(g.short) + ' 頭像" loading="lazy" onerror="this.remove()">' : "";
-    return '<span class="ava ' + (cls || "") + '" style="--gc:' + esc(g.color) + ';background:' + esc(g.color) + '">' + esc(g.initial) + img + "</span>";
+    /* 團體頭像：無授權 IG 圖片已下架，改應援色＋首字設計頭像；官方授權圖到位後再加 photo 欄位 */
+    return '<span class="ava ' + (cls || "") + '" role="img" aria-label="' + esc(g.short) + '" style="--gc:' + esc(g.color) + ';background:' + esc(g.color) + '">' + esc(g.initial) + "</span>";
   }
   function memberAva(m, cls) {
     /* 頭像：只用官方授權圖片（m.photo，存 /assets/members/）；無授權時用應援色＋名字首字設計頭像，不抓取 IG 頭像 */
