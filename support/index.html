@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>應援中心（無帳號測試版）— CHIKA SCENE 香港地下偶像演出資訊</title>
+<meta name="description" content="無需帳號，每天免費 1 支團棒 + 1 支 idol 棒，香港時間午夜重置。測試版以本機狀態保存，排名為示範數字。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="應援中心（無帳號測試版）— CHIKA SCENE">
+<meta property="og:description" content="每天免費 2 支應援棒，投給你推的團體與 idol。無需帳號，本機保存。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chikascene.com/support/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/groups.css">
+<style>
+.beta{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.12em;background:#fdf3e3;color:#9a6b1e;border:1px solid #f3e2bd;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:32px;box-shadow:var(--shadow);margin-top:28px;position:relative;overflow:hidden}
+.panel::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--sky),var(--sakura))}
+.sticks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0 8px}
+.stick{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg)}
+.stick.used{opacity:.55}
+.stick b{font-size:20px}
+.stick span{display:block;color:var(--ink-soft);font-size:13.5px;line-height:1.8;margin-top:4px}
+.vote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.vote-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+.vote-card.voted{border-color:var(--sakura);background:#fdf3f7}
+.vote-card .ava{width:48px;height:48px;font-size:20px;margin-bottom:6px}
+.vote-card h3{font-size:16px;font-weight:900;line-height:1.45}
+.vote-card p{font-size:13px;color:var(--ink-soft);line-height:1.75}
+.stick-btn{margin-top:auto;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:14px;padding:11px 18px;border-radius:999px;background:linear-gradient(120deg,var(--sakura-deep),#ef8fb6);color:#fff}
+.stick-btn.sky{background:linear-gradient(120deg,var(--sky-deep),#3aa7c4)}
+.stick-btn:disabled{background:#dbe7ee;color:var(--ink-faint);cursor:not-allowed}
+.demo-note{font-size:13px;font-weight:700;color:#9a6b1e;background:#fdf3e3;border:1px solid #f3e2bd;border-radius:14px;padding:12px 16px;line-height:1.85;margin-top:14px}
+.rank-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.rank-box{border:1px dashed var(--line);border-radius:18px;padding:20px;background:rgba(255,255,255,.65)}
+.rank-box h3{font-size:16px;font-weight:900;margin-bottom:12px}
+.rank-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.rank-row:last-child{border-bottom:none}
+.rank-row .no{font-family:"Shippori Mincho",serif;font-weight:800;color:var(--sakura-deep);width:22px}
+.rank-row .num{margin-left:auto;color:var(--ink-faint);font-weight:700;font-size:13px}
+.record{font-size:14px;color:var(--ink-soft);line-height:2}
+.reset{margin-top:18px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink-faint);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:13px 22px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.vote-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.vote-grid,.sticks,.rank-cols{grid-template-columns:1fr}.panel{padding:24px 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="/"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>
+<nav><a href="/#events">演出</a><a href="/groups/">團體</a><a href="/idols/">成員</a><a href="/support/" class="on">應援</a><a href="/#venues">場地</a></nav>
+</div></header>
+<main class="wrap">
+<div class="jp">応援センター</div>
+<h1>應援中心</h1>
+<span class="beta">無帳號測試版 BETA</span>
+<p class="sub">每天免費 <b>2 支應援棒</b>：1 支團棒投給團體、1 支 idol 棒投給個人，香港時間午夜重置。無需註冊帳號，紀錄只保存在你這部裝置的瀏覽器；清除瀏覽資料後紀錄會消失，換裝置亦不會同步。我們只以匿名路徑計數應援頁瀏覽與投棒次數，用來判斷是否值得建立帳號系統，不收集姓名、電郵等個人資料。</p>
+
+<div class="panel">
+<h2 class="sec" style="font-family:'Shippori Mincho','Noto Serif TC',serif;font-size:24px">今日應援棒</h2>
+<div class="sticks" id="stickMeter"></div>
+<p class="record" id="todayNote"></p>
+</div>
+
+<section>
+<h2 class="sec">投團棒</h2>
+<p class="sub">選一個團體投出今日的團棒。團體名單來自團體官方公開帳號的核實資料。</p>
+<div class="vote-grid" id="groupGrid"></div>
+</section>
+
+<section>
+<h2 class="sec">投 idol 棒</h2>
+<p class="sub">成員檔案逐團核實中，目前只有已核實成員可投；其他團體成員核實後會陸續加入，不會登載未核實資料。</p>
+<div class="vote-grid" id="idolGrid"></div>
+</section>
+
+<section>
+<h2 class="sec">應援排行</h2>
+<p class="demo-note">示範排名（DEMO）：以下順序與數字是版式示範，不是真實票數。你在本機投出的應援棒不會改變這裡的公開數字；待使用量證明值得建立帳號與後端後，才會推出真實排行。</p>
+<div class="rank-cols">
+<div class="rank-box"><h3>團體排行・示範</h3><div id="groupRank"></div></div>
+<div class="rank-box"><h3>Idol 排行・示範</h3><div id="idolRank"></div></div>
+</div>
+</section>
+
+<section>
+<h2 class="sec">我的應援紀錄（本機）</h2>
+<div class="record" id="recordList"></div>
+<button class="reset" type="button" id="resetBtn">清除本機應援紀錄</button>
+</section>
+</main>
+<footer><div class="wrap">CHIKA SCENE — 香港地下偶像演出資訊。應援中心為無帳號測試版：紀錄只存本機、排行為示範數字。團體與成員資料來自其官方公開帳號，如有變動以團體公布為準。</div></footer>
+<nav class="mobilenav"><a href="/#events">演出</a><a href="/groups/">團體</a><a href="/idols/">成員</a><a href="/support/" class="on">應援</a><a href="/#venues">場地</a></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/groups-data.js"></script>
+<script>
+(function(){
+"use strict";
+var KEY = "chika-support-v1";
+var groups = window.CHIKA_GROUPS || [];
+var members = window.CHIKA_MEMBERS || [];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function hktToday(){
+  try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Hong_Kong",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
+  catch(e){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+}
+function load(){
+  var s = {date:hktToday(),groupVote:null,idolVote:null,history:[]};
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){var p = JSON.parse(raw); if(p && Array.isArray(p.history)) s = p;}
+  }catch(e){}
+  if(s.date !== hktToday()){s.date = hktToday(); s.groupVote = null; s.idolVote = null;}
+  return s;
+}
+var S = load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function beacon(path){
+  try{
+    if(navigator.sendBeacon){navigator.sendBeacon(path);}
+    else{fetch(path,{method:"POST",keepalive:true}).catch(function(){});}
+  }catch(e){}
+}
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){t.classList.remove("show");},2800);
+}
+function groupBySlug(slug){for(var i=0;i<groups.length;i++)if(groups[i].slug===slug)return groups[i];return null;}
+function memberBySlug(slug){for(var i=0;i<members.length;i++)if(members[i].slug===slug)return members[i];return null;}
+function render(){
+  var gUsed = !!S.groupVote, iUsed = !!S.idolVote;
+  var gv = gUsed ? groupBySlug(S.groupVote) : null;
+  var iv = iUsed ? memberBySlug(S.idolVote) : null;
+  document.getElementById("stickMeter").innerHTML =
+    '<div class="stick'+(gUsed?" used":"")+'"><b>團棒 '+(gUsed?0:1)+' / 1</b><span>'+(gUsed?("今日已投給 "+esc(gv?gv.short:S.groupVote)):"只能投給團體")+'</span></div>'+
+    '<div class="stick'+(iUsed?" used":"")+'"><b>Idol 棒 '+(iUsed?0:1)+' / 1</b><span>'+(iUsed?("今日已投給 "+esc(iv?iv.name:S.idolVote)):"只能投給個人")+'</span></div>';
+  document.getElementById("todayNote").textContent =
+    (gUsed && iUsed) ? "今日 2 支應援棒已用完，明天香港時間午夜自動補滿。" :
+    "今日還剩 "+((gUsed?0:1)+(iUsed?0:1))+" 支，香港時間午夜重置。";
+  document.getElementById("groupGrid").innerHTML = groups.length ? groups.map(function(g){
+    var voted = S.groupVote === g.slug;
+    return '<div class="vote-card'+(voted?" voted":"")+'">'+
+      '<span class="ava" style="background:'+esc(g.color||"var(--sky)")+'">'+esc(g.initial||"✦")+'</span>'+
+      '<h3>'+esc(g.short||g.name)+'</h3><p>'+esc(g.jp||"")+'</p>'+
+      '<button class="stick-btn" type="button" data-vote-group="'+esc(g.slug)+'" '+(gUsed?"disabled":"")+' aria-pressed="'+voted+'">'+(voted?"今日已投":"投團棒")+'</button></div>';
+  }).join("") : '<div class="empty">團體資料載入中或暫時未能載入，請稍後再試。</div>';
+  document.getElementById("idolGrid").innerHTML = members.length ? members.map(function(m){
+    var voted = S.idolVote === m.slug;
+    var g = groupBySlug(m.group);
+    return '<div class="vote-card'+(voted?" voted":"")+'">'+
+      '<span class="ava" style="background:'+esc(m.grad||"var(--sakura)")+'">'+esc(m.emoji||"✦")+'</span>'+
+      '<h3>'+esc(m.name)+'</h3><p>'+esc(g?g.short:m.group)+(m.colorName?"・應援色 "+esc(m.colorName):"")+'</p>'+
+      '<button class="stick-btn sky" type="button" data-vote-idol="'+esc(m.slug)+'" '+(iUsed?"disabled":"")+' aria-pressed="'+voted+'">'+(voted?"今日已投":"投 idol 棒")+'</button></div>';
+  }).join("") : '<div class="empty">已核實成員資料載入中或暫時未能載入，請稍後再試。</div>';
+  var demoG = [128,96,84,61,47], demoI = [112,88,73,59,41];
+  document.getElementById("groupRank").innerHTML = groups.slice(0,5).map(function(g,i){
+    return '<div class="rank-row"><span class="no">'+(i+1)+'</span><span>'+esc(g.short||g.name)+'</span><span class="num">示範 '+demoG[i]+' 棒</span></div>';
+  }).join("");
+  document.getElementById("idolRank").innerHTML = members.slice(0,5).map(function(m,i){
+    return '<div class="rank-row"><span class="no">'+(i+1)+'</span><span>'+esc(m.name)+'</span><span class="num">示範 '+demoI[i]+' 棒</span></div>';
+  }).join("");
+  document.getElementById("recordList").innerHTML = S.history.length ? S.history.slice(0,14).map(function(r){
+    return '<div>'+esc(r.date)+'・'+(r.type==="group"?"團棒":"Idol 棒")+' → <b>'+esc(r.name)+'</b></div>';
+  }).join("") : "還沒有應援紀錄，投出今日第一支應援棒吧。";
+}
+document.addEventListener("click",function(e){
+  var gb = e.target.closest("[data-vote-group]");
+  if(gb && !S.groupVote){
+    var slug = gb.getAttribute("data-vote-group");
+    var g = groupBySlug(slug); if(!g) return;
+    S.groupVote = slug;
+    S.history.unshift({date:S.date,type:"group",slug:slug,name:g.short||g.name});
+    save(); beacon("/__support/vote-group/"+encodeURIComponent(slug));
+    render(); toast("已把今日團棒投給 "+(g.short||g.name)+" ✦");
+    return;
+  }
+  var ib = e.target.closest("[data-vote-idol]");
+  if(ib && !S.idolVote){
+    var mslug = ib.getAttribute("data-vote-idol");
+    var m = memberBySlug(mslug); if(!m) return;
+    S.idolVote = mslug;
+    S.history.unshift({date:S.date,type:"idol",slug:mslug,name:m.name});
+    save(); beacon("/__support/vote-idol/"+encodeURIComponent(mslug));
+    render(); toast("已把今日 idol 棒投給 "+m.name+" ✦");
+  }
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  S = {date:hktToday(),groupVote:null,idolVote:null,history:[]};
+  save(); render(); toast("本機應援紀錄已清除");
+});
+save();
+render();
+beacon("/__support/view");
+})();
+</script>
+</body>
+</html>

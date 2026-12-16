@@ -68,3 +68,11 @@
 - 團體收集：groups-candidates.md 有 46 團候選，每日 cron 分批核實 10 團自動加入 GROUPS。
 - 空間預覽（chika-scene-tuan-ti-ye-yu-lan）已有多頁架構：首頁/團體/成員/應援中心/場地，團頁 /groups/<slug>/、應援徽章與每日應援棒原型、官方 IG 頭像。正式站尚未部署這套多頁與應援系統，等用戶確認後再做；應援排行目前是示範數字，上線需後端（Worker + 資料庫、匿名裝置 ID 綁定，收費前加帳號）。
 - 報名表格：Google Forms iframe 在 iPhone 被 Cookie 封鎖，不要嵌入，用新分頁按鈕；後期可做本機預填連結。
+
+## 應援中心無帳號測試版（建議 #21，2026-12-16）
+
+- `/support/` 獨立頁：每日免費 2 支（團棒 1 + idol 棒 1），香港時間午夜重置；狀態只存瀏覽器 localStorage（key `chika-support-v1`），無帳號、無後端、換裝置不同步。
+- 團體／成員名單即時讀 `/assets/groups-data.js`（已核實資料）；成員目前僅已核實者可投。
+- 排行是示範（DEMO）順序與數字，頁面已明確標示非真實票數；本機投票不改變公開數字。
+- 點擊量測：匿名路徑 beacon `/__support/view`、 `/__support/vote-group/<slug>`、 `/__support/vote-idol/<slug>`，以 Cloudflare 路徑計數讀取，不收集姓名／電郵等個人資料。觀察約 14 天的瀏覽→投棒轉化後，再決定是否建帳號系統與真實排行後端。
+- 首頁導覽（桌面／頁尾／手機）已加「應援」入口，sitemap 已加 `/support/`。
