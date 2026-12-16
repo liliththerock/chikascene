@@ -45,7 +45,10 @@
     return '<span class="ava ' + (cls || "") + '" style="--gc:' + esc(g.color) + ';background:' + esc(g.color) + '">' + esc(g.initial) + img + "</span>";
   }
   function memberAva(m, cls) {
-    return '<span class="ava ' + (cls || "") + '" style="background:' + esc(m.grad) + ';border:3px solid ' + esc(m.color) + '">' + esc(m.emoji) + "</span>";
+    /* 頭像：只用官方授權圖片（m.photo，存 /assets/members/）；無授權時用應援色＋名字首字設計頭像，不抓取 IG 頭像 */
+    var initial = m.initial || (m.name || "?").charAt(0);
+    var img = m.photo ? '<img src="/assets/members/' + esc(m.photo) + '" alt="' + esc(m.name) + ' 官方頭像" loading="lazy" onerror="this.remove()">' : "";
+    return '<span class="ava ava-member ' + (cls || "") + '" role="img" aria-label="' + esc(m.name) + '" style="background:' + esc(m.grad) + ';border:3px solid ' + esc(m.color) + '">' + esc(initial) + img + "</span>";
   }
   function igLine(ig) {
     return ig ? '<div class="ig">@' + esc(ig) + "</div>" : '<div class="ig muted">Instagram 帳號待核實</div>';
@@ -66,43 +69,6 @@
       var again = document.getElementById("q");
       if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
     });
-  }
-
-
-  /* Instagram 官方嵌入（詳情頁）：整張 profile 卡由 IG 即時載入（含真實頭像與最新帖文）。
-     官方嵌入無法裁切成小頭像，卡片層級不嵌入（多張嵌入拖垮效能與版面）；
-     團體／成員詳情頁懶載入一張，失敗保留前往 IG 的 fallback 連結。 */
-  function igEmbedHtml(handle, label) {
-    if (!handle) return "";
-    return '<section><h2 class="sec">Instagram</h2>' +
-      '<p class="sub">由 Instagram 官方嵌入即時載入，顯示 @' + esc(handle) + ' 的真實頭像與最新帖文。</p>' +
-      '<div class="ig-embed-wrap" data-ig-embed="' + esc(handle) + '">' +
-      '<a class="ig-fallback" href="https://www.instagram.com/' + esc(handle) + '/" target="_blank" rel="noopener">載入 ' + esc(label || handle) + ' 的 Instagram…<br>如未顯示，點此直接前往</a>' +
-      "</div></section>";
-  }
-  function loadIgEmbeds() {
-    var boxes = document.querySelectorAll("[data-ig-embed]");
-    if (!boxes.length) return;
-    var process = function () { if (window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process(); };
-    var activate = function (box) {
-      var handle = box.getAttribute("data-ig-embed");
-      box.innerHTML = '<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/' +
-        handle + '/" data-instgrm-version="14"><a class="ig-fallback" href="https://www.instagram.com/' + handle +
-        '/" target="_blank" rel="noopener">正在載入 @' + handle + ' 的 Instagram…<br>如未顯示，點此直接前往</a></blockquote>';
-      if (window.instgrm && window.instgrm.Embeds) { process(); return; }
-      var ex = document.querySelector('script[src*="instagram.com/embed.js"]');
-      if (ex) { ex.addEventListener("load", process); return; }
-      var sc = document.createElement("script");
-      sc.async = true; sc.src = "https://www.instagram.com/embed.js";
-      sc.onload = process;
-      document.body.appendChild(sc);
-    };
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); activate(en.target); } });
-      }, { rootMargin: "400px" });
-      boxes.forEach(function (b) { io.observe(b); });
-    } else { boxes.forEach(activate); }
   }
 
   function groupCard(g) {
@@ -249,9 +215,8 @@
         ? '<p class="sub">已核實 ' + members.length + ' 位成員，點卡片查看人物檔案。</p><div class="grid" style="margin-top:22px">' +
           members.map(memberCard).join("") + "</div>"
         : '<p class="sub">成員檔案核實中——逐團向官方帳號確認後上架，不會先放未核實名單。</p>') +
-      "</section>" + igEmbedHtml(g.ig, g.short);
+      "</section>";
     bindOshi(g);
-    loadIgEmbeds();
     window.scrollTo(0, 0);
   }
 
@@ -299,8 +264,7 @@
       "<div><span>學年</span><b>" + esc(m.grade) + "</b></div>" +
       "<div><span>部活</span><b>" + esc(m.club) + "</b></div>" +
       (m.note ? "<div><span>備註</span><b>" + esc(m.note) + "</b></div>" : "") +
-      "</div></div>" + igEmbedHtml(m.ig, m.name);
-    loadIgEmbeds();
+      "</div></div>";
     window.scrollTo(0, 0);
   }
 

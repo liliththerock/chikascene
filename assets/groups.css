@@ -24,6 +24,7 @@ h1{font-family:"Shippori Mincho","Noto Serif TC",serif;font-size:clamp(32px,4.5v
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:var(--gc,var(--sky))}
 .ava{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin-bottom:15px;font-family:"Shippori Mincho",serif;font-size:25px;font-weight:800;color:#fff;background:var(--gc,var(--sky));box-shadow:var(--shadow-sm);position:relative;overflow:hidden;flex:none}
 .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ava-member{text-shadow:0 1px 8px rgba(33,48,62,.35);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),inset 0 -14px 24px rgba(33,48,62,.18),var(--shadow-sm)}
 .card h2{font-size:17.5px;font-weight:900;line-height:1.45}
 .card .jp2{font-family:"Shippori Mincho",serif;color:var(--ink-faint);font-size:13px;letter-spacing:.14em;margin-top:2px}
 .ig{font-size:13px;color:var(--sky-deep);font-weight:700;margin-top:6px}
@@ -80,5 +81,3 @@ footer{border-top:1px solid var(--line);padding:34px 0 90px;color:var(--ink-fain
 .ig-fallback{display:block;text-align:center;padding:36px 18px;border:1px dashed var(--line);border-radius:16px;color:var(--sky-deep);font-weight:800;line-height:1.9}
 .md-src{color:var(--ink-faint);font-size:12.5px;line-height:1.8;margin-top:12px}
 @media(max-width:640px){.md-body{padding:20px 20px 40px}.md-hero{padding:28px 22px 22px}}
-.ig-embed-wrap{margin-top:16px;min-height:120px;max-width:540px}
-.ig-embed-wrap .instagram-media{margin:0 auto!important;min-width:0!important;width:100%!important}
