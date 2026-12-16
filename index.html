@@ -184,6 +184,8 @@ section{padding:56px 0 10px}
 .ev-main h3{font-size:21px;font-weight:900;line-height:1.4;overflow-wrap:anywhere}
 .ev-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:9px;font-size:13.5px;color:var(--ink-soft);font-weight:500}
 .ev-meta b{color:var(--ink)}
+.ev-meta .verified{font-size:12px;color:var(--ink-faint);font-weight:700;letter-spacing:.04em}
+.ev-meta .verified.stale{color:#a07c2c;background:var(--cream);border-radius:999px;padding:2px 9px;box-shadow:inset 0 0 0 1px #f0e2c8}
 .lineup{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
 .lchip{font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);
   padding:5px 12px;border-radius:999px;color:var(--ink-soft);transition:all .16s}
@@ -389,7 +391,7 @@ section[id]{scroll-margin-top:84px}
         <div class="stats">
           <div class="stat"><b id="statEvents">–</b><span>近期演出</span></div>
           <div class="stat"><b id="statGroups">–</b><span>收錄團體</span></div>
-          <div class="stat"><b id="statUpdated">12/14</b><span>資料核實</span></div>
+          <div class="stat"><b id="statUpdated">12/15</b><span>資料核實</span></div>
         </div>
       </div>
       <div class="feature">
@@ -430,7 +432,7 @@ section[id]{scroll-margin-top:84px}
       <button class="chip" data-filter="oshi">我的推し出演</button>
       <button class="chip" data-filter="past">近期回顧</button>
     </div>
-    <div class="note">資料核實於 <b id="noteUpdated">2026-12-14</b>，來源為主辦方公開帖文。標示「電郵通知」的場次為會員制活動，地址由主辦方於當日通知購票者；購票前請以主辦方最新公布為準。</div>
+    <div class="note">最近核實於 <b id="noteUpdated">2026-12-15</b>，來源為主辦方公開帖文；每張場次卡標示該場「核實於」日期，未舉行場次 3 日或以上未再核實會轉色提示。標示「電郵通知」的場次為會員制活動，地址由主辦方於當日通知購票者；購票前請以主辦方最新公布為準。</div>
     <div class="filter-status" id="filterStatus"></div>
     <div id="eventList"></div>
   </section>
@@ -499,13 +501,16 @@ section[id]{scroll-margin-top:84px}
   <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" id="navOshi" class="nav-oshi">我推</a><a href="#venues">場地</a>
 </nav>
 <script>
-/* ============ 資料（來源：主辦方公開帖文；每日自動更新只改 DATA_UPDATED 與 EVENTS） ============ */
+/* ============ 資料（來源：主辦方公開帖文；每日自動更新只改 DATA_UPDATED 與 EVENTS） ============
+   逐場核實日期（建議 #85）：每場 verifiedAt 是該場最後對來源帖文核實的日期，卡片顯示「核實於 MM-DD」，
+   未舉行場次 3 日或以上未再核實會轉色提示。每日更新只把當日真正逐場核實過的場次 verifiedAt 改為當日，
+   不要整批一起改，否則過期場次會被掩蓋；新場次上架時填上架核實日。缺 verifiedAt 時以 DATA_UPDATED 兜底。 */
 const DATA_UPDATED = "2026-12-15";
 const POSTERS = new Set(["karnival-debut-1221","kyousou-2nd-1222","frontier-1227","momose-mizu-birthday-1230","kosaka-mirai-2nd-0107","momoi-pui-birthday-0108","mizore-birthday-0114","yakoboku-christmas-1224","arisukiri-birthday-0116","frontier-fiesta","popstar-countdown","popstar-mini20","celestia-1206"]);
 const EVENTS = [
   {
     id:"karnival-debut-1221", title:"カーニバル初披露演出拼盤LIVE Vol.1「浴衣と花火、はじまりの夜」", organizer:"Karnival",
-    date:"2026-12-21", open:"19:00", start:"19:30", thumb:"t-sky", thumbText:"Karnival\n初披露",
+    date:"2026-12-21", verifiedAt:"2026-12-15", open:"19:00", start:"19:30", thumb:"t-sky", thumbText:"Karnival\n初披露",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["Karnival","Kaleidoscope","薄明 HAKUMEI","ZEIT","華音 Kanon","ラブマニア"],
@@ -523,7 +528,7 @@ const EVENTS = [
   },
   {
     id:"kyousou-2nd-1222", title:"【The RHAPSODY : II】狂想セレナーデ 二周年 ONE MAN LIVE", organizer:"狂想 Serenade（Initial'Ks）",
-    date:"2026-12-22", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"狂想\n二周年",
+    date:"2026-12-22", verifiedAt:"2026-12-15", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"狂想\n二周年",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"早鳥至 12/15", cls:"pill-hot"},
     lineup:["狂想 Serenade","Itamiito（O.A.）"],
@@ -541,7 +546,7 @@ const EVENTS = [
   },
   {
     id:"frontier-1227", title:"Girls in The Frontier（日部・夜部）", organizer:"Frontier Production",
-    date:"2026-12-27", open:"13:45", start:"14:00", thumb:"t-mint", thumbText:"Girls in\nThe Frontier",
+    date:"2026-12-27", verifiedAt:"2026-12-15", open:"13:45", start:"14:00", thumb:"t-mint", thumbText:"Girls in\nThe Frontier",
     venue:"會員制場地", venueNote:"地址於當日 00:00 後以電郵通知購票者", venuePublic:false,
     tags:[], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["FRONTIER CUTE","LoBeLia","プリメモ","Destinee","FRONTIER COOL","FOOLWISH","儚月テレパシー","毒花バレット","Harmonic Rhythm","勿忘我","神秘嘉賓（未公布）","バブルビーム","FBI","Crescendo","MOBELLIA","AI+MAHO","Synchro Soul"],
@@ -561,7 +566,7 @@ const EVENTS = [
   },
   {
     id:"momose-mizu-birthday-1230", title:"百瀬みず初生誕祭 2026「まるで天使」", organizer:"百瀬みず（結局地獄）",
-    date:"2026-12-30", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"百瀬みず\n初生誕祭",
+    date:"2026-12-30", verifiedAt:"2026-12-15", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"百瀬みず\n初生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"早鳥至 12/16", cls:"pill-hot"},
     lineup:["結局地獄","Ks♡ME","Destinee","Tokoyami","FOOLWISH","Synchro Soul","CELESTIA","ピュア恋物語","儚月テレパシー","KOORI","RINKI"],
@@ -578,7 +583,7 @@ const EVENTS = [
   },
   {
     id:"kosaka-mirai-2nd-0107", title:"《The Tryrannical Maidel》狐坂みらい 2周年 LIVE", organizer:"狐坂みらい（Kaleidoscope）",
-    date:"2027-01-07", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"狐坂みらい\n2周年",
+    date:"2027-01-07", verifiedAt:"2026-12-15", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"狐坂みらい\n2周年",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"早鳥至 12/24", cls:"pill-hot"},
     lineup:["Kaleidoscope","King Killer","Karnival","Chotto Crazy","VERIMATE","蜜蜜","小心","いちり","茶鬼"],
@@ -596,7 +601,7 @@ const EVENTS = [
   },
   {
     id:"momoi-pui-birthday-0108", title:"Dawn of Doomsday — 桃井プイ 2027 生誕祭「終末の暁」", organizer:"桃井プイ（白日夢 Hakuchuumu）",
-    date:"2027-01-08", open:"19:45", start:"20:15", thumb:"t-night", thumbText:"桃井プイ\n生誕祭",
+    date:"2027-01-08", verifiedAt:"2026-12-15", open:"19:45", start:"20:15", thumb:"t-night", thumbText:"桃井プイ\n生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"早鳥至 12/21", cls:"pill-hot"},
     lineup:["白日夢 Hakuchuumu","剣持無理（スパークル）","木花開イブ（ピュア恋物語）","Rua（Melty♡Glitch）","Bella","花見なる","東風ゆきは","高橋くみ","ゆずき"],
@@ -614,7 +619,7 @@ const EVENTS = [
   },
   {
     id:"mizore-birthday-0114", title:"霙誕 2027【Indulge】永遠に子供扱いして", organizer:"霙（Initial'Ks）",
-    date:"2027-01-14", open:"19:00", start:"19:30", thumb:"t-sky", thumbText:"霙誕\n2027",
+    date:"2027-01-14", verifiedAt:"2026-12-15", open:"19:00", start:"19:30", thumb:"t-sky", thumbText:"霙誕\n2027",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"早鳥至 12/28", cls:"pill-hot"},
     lineup:["霙","堕天✧スターズ","狂想 Serenade","Ks♡ME","KN♡CK-KNOCK","水見泣く","日咲ひまり","白糖しょうゆ","星宮ひめ","神無月ちゅちゅ","チーズ","三日月あいら","キド","天乃おとね","神呪しおり","まる"],
@@ -632,7 +637,7 @@ const EVENTS = [
   },
   {
     id:"yakoboku-christmas-1224", title:"YAKOBOKU主催「学園祭・クリスマスイブの約束」", organizer:"YAKOBOKU",
-    date:"2026-12-24", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"学園祭\nクリスマスイブ",
+    date:"2026-12-24", verifiedAt:"2026-12-15", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"学園祭\nクリスマスイブ",
     venue:"旺角區（地址電郵通知）", venueNote:"詳細地址於 12 月 23 日晚以電郵通知購票者", venuePublic:false,
     tags:[], status:{text:"VIP 至 12/15", cls:"pill-hot"},
     lineup:["YAKOBOKU","花丸 HANAMARU","Kaleidoscope","M.A.D"],
@@ -648,7 +653,7 @@ const EVENTS = [
   },
   {
     id:"arisukiri-birthday-0116", title:"有栖キリ2026生誕祭「ボロ兎の贈りもの」", organizer:"有栖キリ（YAKOBOKU）",
-    date:"2027-01-16", open:"18:00", start:"18:30", thumb:"t-night", thumbText:"有栖キリ\n生誕祭",
+    date:"2027-01-16", verifiedAt:"2026-12-15", open:"18:00", start:"18:30", thumb:"t-night", thumbText:"有栖キリ\n生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["YAKOBOKU","Twinkle☆Charm","Aconitine Schale","Itamiito","Toxic Enoch","朝日ひな","兎萌さき","水野ゆみ"],
@@ -665,7 +670,7 @@ const EVENTS = [
   },
   {
     id:"frontier-fiesta", title:"FRONTiER FiESTA", organizer:"Frontier Production",
-    date:"2026-12-31", open:"17:30", start:"18:00", thumb:"t-sakura", thumbText:"FRONTiER\nFiESTA",
+    date:"2026-12-31", verifiedAt:"2026-12-15", open:"17:30", start:"18:00", thumb:"t-sakura", thumbText:"FRONTiER\nFiESTA",
     venue:"會員制場地", venueNote:"地址於當日 00:00 後以電郵通知購票者", venuePublic:false,
     tags:["countdown"], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["FBI","MOBELLIA","Synchro Soul","FRONTIER UNITS","神秘嘉賓（未公布）"],
@@ -683,7 +688,7 @@ const EVENTS = [
   },
   {
     id:"popstar-countdown", title:"PoP Star New Year Countdown Party 2027", organizer:"PoP Star Production",
-    date:"2026-12-31", open:"22:00", start:"22:30", thumb:"t-night", thumbText:"COUNTDOWN\nPARTY 2027",
+    date:"2026-12-31", verifiedAt:"2026-12-15", open:"22:00", start:"22:30", thumb:"t-night", thumbText:"COUNTDOWN\nPARTY 2027",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:["countdown"], status:{text:"早鳥至 12/20", cls:"pill-hot"},
     lineup:["Sentimental Kiss","Harmonic Rhythm","Paradise","Diavolo","Étoile Polaire","00ピクセル","Nexit!","栞クローバー Shiori Clover","毒花バレット","MUSUBI","Please Wait あ Moment","おそい犬"],
@@ -699,7 +704,7 @@ const EVENTS = [
   },
   {
     id:"popstar-mini20", title:"PoP Star mini live vol.20", organizer:"PoP Star Production",
-    date:"2027-01-01", open:"18:00", start:"18:30", thumb:"t-sky", thumbText:"mini live\nvol.20",
+    date:"2027-01-01", verifiedAt:"2026-12-15", open:"18:00", start:"18:30", thumb:"t-sky", thumbText:"mini live\nvol.20",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:["countdown"], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["Sentimental Kiss","エレプリ","Re♡Kiss","栞クローバー Shiori Clover","毒花バレット","Paradise","Étoile Polaire","ZEIT","Nexit!","Diavolo","CELESTIA","花丸 HANAMARU","FOR.est","おそい犬","勿忘我","Harmonic Rhythm"],
@@ -715,7 +720,7 @@ const EVENTS = [
   },
   {
     id:"frontier-1213", title:"Girls in The Frontier", organizer:"Frontier Production",
-    date:"2026-12-13", open:"17:45", start:"18:00", thumb:"t-mint", thumbText:"Girls in\nThe Frontier",
+    date:"2026-12-13", verifiedAt:"2026-12-15", open:"17:45", start:"18:00", thumb:"t-mint", thumbText:"Girls in\nThe Frontier",
     venue:"會員制場地", venueNote:"地址於當日以電郵通知", venuePublic:false,
     tags:[], status:{text:"已結束", cls:"pill-past"},
     lineup:["FRONTIER CUTE","Noir Paresse","ピュア恋物語","Hinachi","プリメモ","儚月テレパシー","バブルビーム","FBI","ASTRAMUSE","FRONTIER COOL","結局地獄","LoBeLia","Synchro Soul"],
@@ -731,7 +736,7 @@ const EVENTS = [
   },
   {
     id:"celestia-1206", title:"ETERNAL TESTAMENT：CELESTIA 第二楽章「契約」新體制披露 LIVE", organizer:"CELESTIA",
-    date:"2026-12-06", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"CELESTIA\n新體制披露",
+    date:"2026-12-06", verifiedAt:"2026-12-15", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"CELESTIA\n新體制披露",
     venue:"會員制場地", venueNote:"購票後經電郵通知", venuePublic:false,
     tags:[], status:{text:"已結束", cls:"pill-past"},
     lineup:["CELESTIA","Itamiito","FBI","Synchro Soul","○○チルドレン","りな×スズ","Please Wait あ Moment"],
@@ -787,6 +792,8 @@ const DOW = ["日","月","火","水","木","金","土"];
 const DOW_ZH = ["日","一","二","三","四","五","六"];
 function dObj(s){ const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d);}
 function isPast(ev){ return dObj(ev.date) < TODAY;}
+function verifiedAt(ev){ return ev.verifiedAt || DATA_UPDATED;}
+function verifiedAgeDays(ev){ return Math.round((TODAY - dObj(verifiedAt(ev))) / 864e5);}
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function toast(msg){
 const t = $("#toast"); t.textContent = msg; t.classList.add("show");
@@ -894,6 +901,7 @@ return;
 }
 box.innerHTML = list.map(ev => {
 const d = dObj(ev.date), past = isPast(ev);
+const vAge = verifiedAgeDays(ev), vStale = !past && vAge >= 3;
 return `<article class="event ${past? "past": ""}">
 <div class="dateblock">
 <div class="dow">${DOW[d.getDay()]}曜日</div>
@@ -911,6 +919,7 @@ ${statusPill(ev)}${deadlinePill(ev)}
 <span>🕐 <b>${ev.open}</b> 開場 · <b>${ev.start}</b> 開演</span>
 <span>📍 <b>${esc(ev.venue)}</b></span>
 <span>主辦 ${esc(ev.organizer)}</span>
+<span class="verified${vStale? " stale": ""}" title="本場資料最後核實日期 ${verifiedAt(ev)}">核實於 ${verifiedAt(ev).slice(5)}${vStale? ` · ${vAge} 日未更新`: ""}</span>
 </div>
 <div class="lineup">${ev.lineup.map(n =>
 `<button class="lchip ${[...oshi].some(o => n.toLowerCase().includes(o.toLowerCase()))? "oshi": ""}" data-lineup="${esc(n)}" title="只看 ${esc(n)} 的場次">${esc(n)}</button>`).join("")}
@@ -1017,7 +1026,7 @@ ${ev.bookUrl &&!past? `<a class="btn btn-sakura" href="${ev.bookUrl}" target="_b
 <button class="btn btn-ghost" id="drCal">加入日曆</button>
 <button class="btn btn-ghost" id="drShare">複製分享文</button>
 </div>
-<p class="src">資料來源：<a href="${ev.sourceUrl}" target="_blank" rel="noopener">${esc(ev.sourceName)}</a><br>核實日期 ${DATA_UPDATED}，如有變動以主辦方公布為準。</p>
+<p class="src">資料來源：<a href="${ev.sourceUrl}" target="_blank" rel="noopener">${esc(ev.sourceName)}</a><br>核實日期 ${verifiedAt(ev)}，如有變動以主辦方公布為準。</p>
 </div>`;
 $("#overlay").classList.add("open");
 const dr = $("#drawer"); dr.classList.add("open"); dr.setAttribute("aria-hidden","false");
