@@ -12,6 +12,8 @@ if not m: sys.exit("data block not found")
 js = m.group(0) + "\nconsole.log(JSON.stringify({EVENTS,GROUPS,VENUES,DATA_UPDATED,POSTERS:[...POSTERS]}))"
 data = json.loads(subprocess.check_output(["node", "-e", js], text=True))
 EV, GR, VE, POSTERS = data["EVENTS"], data["GROUPS"], data["VENUES"], set(data["POSTERS"])
+vm = re.search(r"const VIDEOS = \[(.*?)\n\];", src, re.S)
+VIDEOS = json.loads(subprocess.check_output(["node","-e","const VIDEOS=["+vm.group(1)+"];console.log(JSON.stringify(VIDEOS))"], text=True)) if vm else []
 E = lambda s: html.escape(str(s), quote=True)
 def slug(g):
     base = (g.get("ig") or g["name"]).lower()
@@ -31,6 +33,8 @@ img.poster{width:100%;border-radius:18px;margin:16px 0}.list a{display:block;bac
 .mobilenav{display:none}@media(max-width:760px){.nav a:not(.logo){display:none}.mobilenav{display:flex;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);border-top:1px solid var(--line);z-index:9}
 .mobilenav a{flex:1;text-align:center;padding:12px 0 16px;font-size:13px;font-weight:700;color:var(--soft);text-decoration:none}}
 footer{color:var(--soft);font-size:13px;margin-top:36px}
+.vid{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin:14px 0}.vid iframe{width:100%;height:100%;border:0;display:block}
+.vid-badge{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:800;margin-right:8px}
 """
 def page(path, title, desc, body, og_type="website", extra=""):
     url = f"https://chikascene.com{path}"
@@ -83,9 +87,15 @@ for g in GR:
     shows = [ev for ev in EV if any(g["name"].split()[0].lower() in n.lower() or n.lower() in g["name"].lower() for n in ev["lineup"])]
     show_list = "".join(f'<a href="/events/{ev["id"]}/">{E(ev["date"])} · {E(ev["title"])}</a>' for ev in shows)
     ig = f'<a class="btn" href="https://www.instagram.com/{E(g["ig"])}/" target="_blank" rel="noopener">官方 Instagram</a>' if g.get("ig") else ""
+    vids = [v for v in VIDEOS if v.get("group")==g["name"] and v.get("type")=="youtube"]
+    vid_html = ""
+    if vids:
+        items = "".join(f'<p><span class="vid-badge">官方影片</span><b>{E(v["title"])}</b> · <a href="{E(v["official"])}" target="_blank" rel="noopener">前往官方頻道 →</a></p><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/{E(v["id"])}?rel=0" title="{E(g["name"])} {E(v["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>' for v in vids)
+        vid_html = f'<div class="card"><h2>官方影片</h2>{items}</div>'
     body = f"""<h1>{E(g['name'])}</h1><p class="meta">{E(g.get('jp',''))}</p>
 <div class="card"><p>{E(g.get('note',''))}</p><p>{''.join(f'<span class="chip">{E(t)}</span>' for t in g.get('tags',[]))}</p>{ig}
 <a class="btn ghost" href="/groups/">返回團體檔案</a></div>
+{vid_html}
 {'<h2>相關演出</h2><div class="list">'+show_list+'</div>' if shows else ''}"""
     urls.append(page(f"/groups/{s}/", g["name"], g.get("note") or f"{g['name']} 香港地下偶像團體檔案。", body))
 # venue pages
