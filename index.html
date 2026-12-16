@@ -1183,7 +1183,9 @@ const VIDEOS = [
   {group:"Kaleidoscope", title:"2nd Single「盛夏涼風」Live Video", type:"youtube", id:"GQsoTAJENho", official:"https://www.instagram.com/kaleidoscope.info/"}
 ];
 let vidIdx = 0;
-function vidThumb(v){ return v.poster || (v.type==="youtube" ? `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg` : ""); }
+function vidThumb(v){ return v.poster || (v.type==="youtube" ? `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg` : ""); }
+function vidThumbErr(img){ const m=img.src.match(/\/vi\/([^/]+)\/(maxres|sd|hq)default/); if(!m) return; const next={maxres:"sd",sd:"hq"}[m[2]]; if(next) img.src=`https://i.ytimg.com/vi/${m[1]}/${next}default.jpg`; }
+function vidThumbLoad(img){ if(img.naturalWidth<=120) vidThumbErr(img); }
 function renderVideo(play){
   const v = VIDEOS[vidIdx]; if(!v) return;
   const stage = $("#vidStage");
@@ -1193,18 +1195,18 @@ function renderVideo(play){
     stage.innerHTML = `<video src="${esc(v.src)}" poster="${esc(vidThumb(v))}" ${v.hero? "autoplay muted loop playsinline":"controls playsinline"}></video>`;
     if(v.hero) stage.querySelector("video").addEventListener("click", e=>{ e.currentTarget.muted=false; e.currentTarget.controls=true; });
   } else {
-    stage.innerHTML = `<button class="vid-facade" id="vidPlay" aria-label="播放 ${esc(v.group)} ${esc(v.title)}"><img src="${vidThumb(v)}" alt=""><span class="vid-play"><span>▶</span>點擊播放</span></button>`;
+    stage.innerHTML = `<button class="vid-facade" id="vidPlay" aria-label="播放 ${esc(v.group)} ${esc(v.title)}"><img src="${vidThumb(v)}" alt="" onerror="vidThumbErr(this)" onload="vidThumbLoad(this)"><span class="vid-play"><span>▶</span>點擊播放</span></button>`;
     $("#vidPlay").addEventListener("click", ()=>renderVideo(true));
   }
   $("#vidMeta").innerHTML = `<span class="vid-badge">官方影片</span><b>${esc(v.group)}</b><span>${esc(v.title)}</span><a href="${esc(v.official)}" target="_blank" rel="noopener" style="color:var(--sky-deep);font-weight:900">前往官方頻道 →</a>`;
-  $("#vidList").innerHTML = VIDEOS.map((x,i)=>`<button class="vid-card ${i===vidIdx?"on":""}" data-vid="${i}"><img src="${vidThumb(x)}" alt="" loading="lazy"><b>${esc(x.group)}</b><small>${esc(x.title)} · 官方影片</small></button>`).join("");
+  $("#vidList").innerHTML = VIDEOS.map((x,i)=>`<button class="vid-card ${i===vidIdx?"on":""}" data-vid="${i}"><img src="${vidThumb(x)}" alt="" loading="lazy" onerror="vidThumbErr(this)" onload="vidThumbLoad(this)"><b>${esc(x.group)}</b><small>${esc(x.title)} · 官方影片</small></button>`).join("");
 }
 document.addEventListener("click", e=>{ const c=e.target.closest("[data-vid]"); if(c){ vidIdx=+c.dataset.vid; renderVideo(false); } });
 renderVideo(false);
 function groupVideoHtml(name){
   const v = VIDEOS.find(x=>x.group===name); if(!v) return "";
   const inner = v.type==="youtube"
-    ? `<div class="vid-stage"><button class="vid-facade" data-group-vid="${esc(v.id)}" aria-label="播放官方影片"><img src="${vidThumb(v)}" alt=""><span class="vid-play"><span>▶</span>官方影片</span></button></div>`
+    ? `<div class="vid-stage"><button class="vid-facade" data-group-vid="${esc(v.id)}" aria-label="播放官方影片"><img src="${vidThumb(v)}" alt="" onerror="vidThumbErr(this)" onload="vidThumbLoad(this)"><span class="vid-play"><span>▶</span>官方影片</span></button></div>`
     : `<div class="vid-stage"><video src="${esc(v.src)}" poster="${esc(vidThumb(v))}" controls playsinline></video></div>`;
   return `<h4 class="dr-h">官方影片</h4>${inner}<p class="src">${esc(v.group)} ${esc(v.title)} · <a href="${esc(v.official)}" target="_blank" rel="noopener">官方頻道</a></p>`;
 }
