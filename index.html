@@ -222,7 +222,8 @@ section{padding:56px 0 10px}
 .g-next b{color:var(--sky-deep)}
 .g-foot{display:flex;gap:8px;margin-top:auto;padding-top:15px}
 .g-avatar{position:relative;overflow:hidden;flex:none}
-.dr-avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px;border:3px solid rgba(255,255,255,.65);box-shadow:var(--shadow-sm);background:rgba(255,255,255,.22);color:#fff;font-family:"Shippori Mincho",serif;font-size:28px;font-weight:800}
+.dr-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin-bottom:12px;border:3px solid rgba(255,255,255,.65);box-shadow:var(--shadow-sm)}
+.g-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .oshibtn{flex:1;padding:10px;border-radius:999px;border:1px solid var(--line);font-weight:900;font-size:13.5px;
   color:var(--ink-soft);transition:all .18s;background:var(--paper)}
 .oshibtn:hover{border-color:var(--sakura);color:var(--sakura-deep)}
@@ -393,7 +394,7 @@ section[id]{scroll-margin-top:84px}
   <div class="wrap nav">
     <a class="logo" href="#top"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>
     <nav>
-      <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" class="nav-oshi">我推</a><a href="#venues">場地</a><a href="#help">支援</a>
+      <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" class="nav-oshi">我推</a><a href="/venues/">場地</a><a href="#help">支援</a>
     </nav>
     <button class="oshicount" id="oshiCountBtn" title="只看我的推し出演場次">♡ 我的推し <b id="oshiCount">0</b></button>
   </div>
@@ -479,75 +480,18 @@ section[id]{scroll-margin-top:84px}
     <div id="eventList"></div>
   </section>
 
-  <!-- GROUPS -->
-  <section id="groups">
-    <div class="sec-head reveal">
-      <div><div class="jp">グループ</div><h2>團體檔案</h2></div>
-      <p>先收錄一批活躍團體。按 ♡ 把她們加入「我的推し」，之後首頁會優先顯示她們出演的場次。成員檔案在各團體頁內逐團核實中，<a href="/groups/" style="color:var(--sky-deep);font-weight:900">團體檔案頁</a>已上線。</p>
-    </div>
-    <div class="filters" id="groupFilters">
-      <button class="chip on" data-gfilter="all">全部</button>
-      <button class="chip" data-gfilter="oshi">我的推し</button>
-      <button class="chip" data-gfilter="soon">近期有演出</button>
-    </div>
-    <div class="groups" id="groupGrid"></div>
-  </section>
-
-  <!-- VENUES -->
-  <section id="venues">
-    <div class="sec-head reveal">
-      <div><div class="jp">会場</div><h2>場地</h2></div>
-      <p>公開宣傳的場地標示名稱、地區與最近車站，不刊登詳細街道地址；會員制場地不公開地址，我們會明確標示，不會讓你到了現場才發現找不到。</p>
-    </div>
-    <div class="venue-grid">
-      <div class="mapcard reveal">
-        <h3>香港 · ライブ会場マップ</h3>
-        <p>示意地圖。點標記查看場地詳情。</p>
-        <svg viewBox="0 0 560 330" width="100%" height="300" aria-hidden="true" style="margin-top:8px">
-          <defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#dceff6"/><stop offset="1" stop-color="#f6e3ee"/></linearGradient></defs>
-          <rect x="0" y="0" width="560" height="330" rx="20" fill="url(#sea)"/>
-          <path d="M40 210 Q120 150 210 168 T400 150 Q490 138 530 178 L530 330 L40 330 Z" fill="#ffffff" opacity=".85"/>
-          <path d="M70 262 Q180 226 300 244 T520 236 L520 330 L70 330 Z" fill="#eef6f1"/>
-          <path d="M60 292 Q200 262 340 278 T530 272" fill="none" stroke="#bcd9e6" stroke-width="10" stroke-linecap="round" opacity=".7"/>
-          <text x="86" y="196" font-size="13" fill="#93a7b5" font-weight="700" letter-spacing="3">九龍</text>
-          <text x="330" y="206" font-size="13" fill="#93a7b5" font-weight="700" letter-spacing="3">觀塘 · 牛頭角</text>
-          <text x="210" y="312" font-size="13" fill="#93a7b5" font-weight="700" letter-spacing="3">維多利亞港</text>
-          <circle cx="150" cy="120" r="3" fill="#f2a3c0"/><circle cx="470" cy="96" r="3" fill="#7fc8db"/>
-          <circle cx="300" cy="80" r="2.5" fill="#f2a3c0"/><circle cx="96" cy="80" r="2.5" fill="#8fd3bd"/>
-        </svg>
-        <button class="pin sky" style="left:68%;top:52%" data-venue="chamame"><label>CHAMAME 茶豆</label><span class="dot"></span></button>
-        <button class="pin" style="left:34%;top:60%" data-venue="tides"><label>TIDES 黃埔</label><span class="dot"></span></button>
-      </div>
-      <div class="venue-list" id="venueList"></div>
-    </div>
-  </section>
-
   <!-- SUPPORT CENTER -->
-  <section id="help">
-    <div class="sec-head reveal">
+  <section id="help" style="padding:28px 0 8px">
+    <div class="sec-head reveal" style="margin-bottom:14px">
       <div><div class="jp">サポート</div><h2>支援中心</h2></div>
-      <p>預約、票價、內容更正與演出投稿的說明集中在這裡。找不到答案時，先以主辦方最新公布為準。</p>
+      <p>預約與票價以主辦方公布為準；內容更正或演出投稿，電郵 <a href="mailto:hello@chikascene.com" style="color:var(--sky-deep);font-weight:900">hello@chikascene.com</a>。</p>
     </div>
-    <div class="help-grid">
-      <div class="help-card reveal">
-        <h3>如何預約</h3>
-        <p>在演出卡或詳情頁按預約按鈕即可：櫻粉色主按鈕是主辦方預約表單，填妥送出才算完成報名；次按鈕是前往主辦方 Instagram 報名或查詢，依對方公布方式辦理。按鈕顯示「預約已截止」代表已過主辦方公布的截止時間。本站只作編輯整理並連結主辦方，不經手付款與報名內容，預約是否成功以主辦方回覆為準。</p>
-      </div>
-      <div class="help-card reveal">
-        <h3>票價與 1 Drink</h3>
-        <p>卡片票價為入場門票，早鳥、預約、當日價可能不同，以場次詳情標示為準。標示「＋1 Drink」或「另加 1 Drink」的場次，入場時需另購一杯飲品，金額見場次備註（常見為 $20），不包含在門票內。付款方式與退款安排由主辦方決定，本站不代收。</p>
-      </div>
-      <div class="help-card reveal">
-        <h3>內容更正／下架</h3>
-        <p>發現時間、陣容、票價或連結有誤，或團體／場地需要更正、下架內容，請電郵至 <a href="mailto:hello@chikascene.com">hello@chikascene.com</a>，我們會盡快核實處理。</p>
-        <a class="btn" href="mailto:hello@chikascene.com?subject=CHIKA%20SCENE%20%E8%B3%87%E6%96%99%E6%9B%B4%E6%AD%A3&body=%E3%80%90CHIKA%20SCENE%20%E8%B3%87%E6%96%99%E6%9B%B4%E6%AD%A3%E3%80%91%0A%E5%A0%B4%E6%AC%A1%EF%BC%8F%E5%9C%98%E9%AB%94%EF%BC%8F%E5%A0%B4%E5%9C%B0%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E9%8C%AF%E8%AA%A4%E5%85%A7%E5%AE%B9%EF%BC%9A%0A%E6%AD%A3%E7%A2%BA%E5%85%A7%E5%AE%B9%EF%BC%9A%0A%E4%BE%86%E6%BA%90%E9%80%A3%E7%B5%90%EF%BC%9A">電郵更正</a> <button class="btn btn-ghost" data-copy-template="fix">複製更正範本</button>
-      </div>
-      <div class="help-card reveal">
-        <h3>團體／主辦方投稿</h3>
-        <p>歡迎提交演出：日期、開場／開演時間、出演陣容、票價與 Drink、場地名稱與地區、預約連結、公開帖文連結。內容齊全的場次會優先核實收錄。</p>
-        <a class="btn" href="mailto:hello@chikascene.com?subject=CHIKA%20SCENE%20%E6%BC%94%E5%87%BA%E6%8A%95%E7%A8%BF&body=%E3%80%90CHIKA%20SCENE%20%E6%BC%94%E5%87%BA%E6%8A%95%E7%A8%BF%E3%80%91%0A%E6%BC%94%E5%87%BA%E5%90%8D%E7%A8%B1%EF%BC%9A%0A%E6%97%A5%E6%9C%9F%EF%BC%9A%0A%E9%96%8B%E5%A0%B4%EF%BC%8F%E9%96%8B%E6%BC%94%E6%99%82%E9%96%93%EF%BC%9A%0A%E5%87%BA%E6%BC%94%E9%99%A3%E5%AE%B9%EF%BC%9A%0A%E7%A5%A8%E5%83%B9%EF%BC%88%E6%97%A9%E9%B3%A5%EF%BC%8F%E9%A0%90%E7%B4%84%EF%BC%8F%E7%95%B6%E6%97%A5%EF%BC%89%EF%BC%9A%0A1%20Drink%EF%BC%9A%0A%E5%A0%B4%E5%9C%B0%E5%90%8D%E7%A8%B1%E8%88%87%E5%9C%B0%E5%8D%80%EF%BC%9A%0A%E9%A0%90%E7%B4%84%E9%80%A3%E7%B5%90%EF%BC%9A%0A%E5%85%AC%E9%96%8B%E5%B8%96%E6%96%87%E9%80%A3%E7%B5%90%EF%BC%9A">電郵投稿</a> <button class="btn btn-ghost" data-copy-template="submit">複製投稿範本</button>
-      </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn btn-ghost" href="/groups/">團體檔案（49 團）→</a>
+      <a class="btn btn-ghost" href="/events/">全部演出 →</a>
+      <a class="btn btn-ghost" href="/venues/">場地 →</a>
+      <a class="btn" href="mailto:hello@chikascene.com?subject=CHIKA%20SCENE%20%E5%85%A7%E5%AE%B9%E6%9B%B4%E6%AD%A3">電郵更正</a>
+      <a class="btn" href="mailto:hello@chikascene.com?subject=CHIKA%20SCENE%20%E6%BC%94%E5%87%BA%E6%8A%95%E7%A8%BF">電郵投稿</a>
     </div>
   </section>
 </main>
@@ -556,10 +500,10 @@ section[id]{scroll-margin-top:84px}
   <div class="wrap foot">
     <div>
       <a class="logo" href="#top"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>
-      <p style="margin-top:16px">香港地下偶像場景的演出日誌與團體檔案。內容來自主辦方與團體的公開公布，逐場核實後收錄；發現錯誤或想投稿場次，歡迎聯絡我們更正：<a href="mailto:hello@chikascene.com">hello@chikascene.com</a>。</p><p style="margin-top:10px">場地政策：本站不刊登詳細街道地址。公開宣傳的場地只顯示名稱與地區；會員制或未公開場地一律標示「地址電郵通知」，以主辦方通知為準。團體或場地如需更正或下架內容，請聯絡我們，我們會盡快處理。</p><p style="margin-top:10px">預約說明：本站只作編輯整理並連結至主辦方的預約表單或 Instagram，不經手付款與報名內容；預約、付款與入場安排一律以主辦方公布為準。</p>
+      <p style="margin-top:12px">香港地下偶像場景的演出日誌與團體檔案。內容逐場核實後收錄，不刊登詳細街道地址；預約與付款以主辦方公布為準。聯絡：<a href="mailto:hello@chikascene.com">hello@chikascene.com</a></p>
     </div>
     <div class="f-links">
-      <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" class="nav-oshi">我推</a><a href="#venues">場地</a><a href="#help">支援</a>
+      <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" class="nav-oshi">我推</a><a href="/venues/">場地</a><a href="#help">支援</a>
     </div>
   </div>
 </footer>
@@ -568,7 +512,7 @@ section[id]{scroll-margin-top:84px}
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
 <div class="toast" id="toast"></div>
 <nav class="mobilenav">
-  <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" id="navOshi" class="nav-oshi">我推</a><a href="#venues">場地</a>
+  <a href="#events">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="#oshi" id="navOshi" class="nav-oshi">我推</a><a href="/venues/">場地</a>
 </nav>
 <script>
 /* ============ 資料（來源：主辦方公開帖文；每日自動更新只改 DATA_UPDATED 與 EVENTS） ============
@@ -1015,10 +959,12 @@ default: return true;
 }).sort((a,b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
 }
 function renderEvents(){
-const list = filteredEvents();
+const fullList = filteredEvents();
+const slim = eventFilter==="upcoming" && !query && !lineupFilter;
+const list = slim ? fullList.slice(0,4) : fullList;
 const fs = $("#filterStatus");
 if(fs){
-const parts = [`顯示 ${list.length} 場`];
+const parts = [`顯示 ${list.length} / ${fullList.length} 場`];
 if(query) parts.push(`搜尋「${query}」`);
 if(lineupFilter) parts.push(`只看 ${lineupFilter} 出演`);
 fs.innerHTML = `<span>${esc(parts.join(" · "))}</span>` + ((query || lineupFilter)? `<button onclick="resetFilters()">清除篩選</button>`: "");
@@ -1026,8 +972,8 @@ fs.innerHTML = `<span>${esc(parts.join(" · "))}</span>` + ((query || lineupFilt
 const box = $("#eventList");
 if(!list.length){
 box.innerHTML = `<div class="empty"><span class="serif">まだ何もない…</span>
-${eventFilter==="oshi" &&!oshi.size? "你還沒有加入任何推し團體，先到下面「團體檔案」按 ♡ 吧。": "這個條件下暫時沒有場次，換個篩選試試。"}
-<br>${eventFilter==="oshi" &&!oshi.size? `<a class="btn btn-sakura" style="margin-top:14px" href="#groups">去團體檔案加推</a> `: ""}<button class="btn btn-ghost" style="margin-top:14px" onclick="resetFilters()">清除篩選</button></div>`;
+${eventFilter==="oshi" &&!oshi.size? "你還沒有加入任何推し團體，先到「團體檔案」按 ♡ 吧。": "這個條件下暫時沒有場次，換個篩選試試。"}
+<br>${eventFilter==="oshi" &&!oshi.size? `<a class="btn btn-sakura" style="margin-top:14px" href="/groups/">去團體檔案加推</a> `: ""}<button class="btn btn-ghost" style="margin-top:14px" onclick="resetFilters()">清除篩選</button></div>`;
 return;
 }
 box.innerHTML = list.map(ev => {
@@ -1065,7 +1011,7 @@ ${bookButton(ev, past)}
 </div>
 </div>
 </article>`;
-}).join("");
+}).join("") + (slim && fullList.length>list.length ? `<div style="text-align:center;margin-top:22px"><a class="btn btn-sakura" href="/events/">查看全部演出（${fullList.length} 場）→</a></div>` : "");
 }
 function resetFilters(){
 eventFilter = "upcoming"; query = ""; lineupFilter = "";
@@ -1084,6 +1030,7 @@ return evs[0] || null;
 }
 function groupSlug(g){return ((g.ig||g.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""))||"group"}
 function renderGroups(){
+if(!document.querySelector("#groupGrid")) return;
 let list = GROUPS;
 if(groupFilter === "oshi") list = list.filter(g => oshi.has(g.name));
 if(groupFilter === "soon") list = list.filter(g => nextShow(g.name));
@@ -1096,7 +1043,7 @@ box.innerHTML = list.map(g => {
 const nx = nextShow(g.name), on = oshi.has(g.name);
 const nd = nx? dObj(nx.date): null;
 return `<article class="group" style="--gc:${g.color}" data-group-card="${esc(g.name)}" title="查看 ${esc(g.name)} 檔案">
-<div class="g-avatar" role="img" aria-label="${esc(g.name)}">${esc(g.initial)}</div>
+<div class="g-avatar">${esc(g.initial)}${g.ig? `<img src="assets/groups/${g.ig}.jpg" alt="${esc(g.name)} 頭像" loading="lazy" onerror="this.remove()">`: ""}</div>
 <h3>${esc(g.name)}</h3><div class="g-jp">${esc(g.jp)}</div>
 ${g.ig? `<div class="g-ig">@${esc(g.ig)}</div>`: `<div class="g-ig muted">IG 待核實</div>`}
 <div class="g-tags">${g.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>
@@ -1232,7 +1179,7 @@ $("#drawer").innerHTML = `
 <button class="dr-close" id="drClose" aria-label="關閉">✕</button>
 <div class="dr-hero" style="background:${g.color}">
 <div class="dr-hero-in">
-<div class="dr-avatar dr-initial" role="img" aria-label="${esc(g.name)}">${esc(g.initial)}</div>
+${g.ig? `<img class="dr-avatar" src="assets/groups/${g.ig}.jpg" alt="${esc(g.name)} 頭像" onerror="this.remove()">`: ""}
 <span class="pill pill-open">${esc(g.jp)}</span>
 <h3>${esc(g.name)}</h3>
 <p>${g.ig? "@" + esc(g.ig): "Instagram 帳號待核實"}</p>
@@ -1302,7 +1249,7 @@ b.textContent = onNow? "♥ 推し中": "♡ 加入推し";
 b.classList.toggle("on", onNow);
 if(b.classList.contains("btn")){ b.classList.toggle("btn-sakura", onNow); b.classList.toggle("btn-ghost", !onNow); }
 }});
-if(groupFilter === "oshi"){ const y = scrollY; renderGroups(); scrollTo(0, y); }
+
 renderEvents();
 return;
 }
@@ -1399,8 +1346,8 @@ $("#statGroups").innerHTML = GROUPS.length + "<i>團</i>";
 const _du = DATA_UPDATED.split("-");
 $("#statUpdated").textContent = Number(_du[1]) + "/" + Number(_du[2]);
 $("#noteUpdated").textContent = DATA_UPDATED;
-saveOshi(); renderEvents(); renderGroups(); renderVenues();
-$$("#venueList .reveal").forEach(el => io.observe(el));
+saveOshi(); renderEvents();
+
 
 /* support center copy templates */
 const HELP_TEMPLATES = {

@@ -35,6 +35,21 @@ img.poster{width:100%;border-radius:18px;margin:16px 0}.list a{display:block;bac
 footer{color:var(--soft);font-size:13px;margin-top:36px}
 .vid{aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;margin:14px 0}.vid iframe{width:100%;height:100%;border:0;display:block}
 .vid-badge{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:800;margin-right:8px}
+
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.gcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gc,#e2edf2);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.gava{width:56px;height:56px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:900;font-size:20px;position:relative;overflow:hidden;color:var(--soft)}
+.gava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gcard h3{font-size:17px;line-height:1.4}.g-jp{color:var(--soft);font-size:13px}.g-ig{color:var(--sky);font-size:13.5px;font-weight:700}
+.g-tags span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:12.5px}
+.g-next{color:var(--soft);font-size:13.5px;flex:1}
+.g-foot{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.oshibtn{flex:1;padding:10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:900;font-size:13.5px;cursor:pointer;font:inherit}
+.oshibtn.on{background:linear-gradient(120deg,#d14d82,#ef8fb6);color:#fff;border-color:transparent}
+.g-view{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:13.5px;color:var(--ink);text-decoration:none}
+.fchip{padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;font:inherit;margin-right:8px}
+.fchip.on{background:var(--ink);color:#fff}
+@media(max-width:760px){.ggrid{grid-template-columns:1fr}}
 .ig-embed{min-height:420px;display:flex;justify-content:center;margin:14px 0}.ig-embed .instagram-media{max-width:540px!important;width:100%!important;margin:0 auto!important}
 """
 def page(path, title, desc, body, og_type="website", extra=""):
@@ -119,10 +134,40 @@ ev_list = "".join(f'<a href="/events/{ev["id"]}/">{E(ev["date"])} · {E(ev["titl
 page("/events/", "演出列表", "香港地下偶像演出列表：日期、陣容、票價、場地。", f"<h1>演出</h1><div class='list'>{ev_list}</div>")
 ve_list = "".join(f'<a href="/venues/{v["id"]}/">{E(v["name"])}<br><span class="meta">{E(v["area"])}</span></a>' for v in VE)
 page("/venues/", "場地列表", "香港地下偶像演出場地。", f"<h1>場地</h1><div class='list'>{ve_list}</div>")
-gr_list = "".join(f'<a href="/groups/{slug(g)}/" data-search="{E((g["name"]+" "+g.get("jp","")+" "+(g.get("ig") or "")).lower())}">{E(g["name"])}<br><span class="meta">{E(g.get("jp",""))}{" · @"+E(g["ig"]) if g.get("ig") else ""}</span></a>' for g in GR)
-gr_search = """<input id="gsearch" type="search" placeholder="搜尋團體…" autocomplete="off" style="width:100%;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;margin:8px 0 4px;background:#fff;color:var(--ink)">
-<script>document.getElementById('gsearch').addEventListener('input',function(e){var q=e.target.value.trim().toLowerCase();document.querySelectorAll('.list a').forEach(function(a){a.style.display=(!q||a.dataset.search.includes(q))?'':'none'})});</script>"""
-page("/groups/", "團體檔案", f"香港地下偶像團體檔案，共 {len(GR)} 團：官方 Instagram 與簡介，一頁看清。", f"<h1>團體檔案</h1><p class='meta'>共 {len(GR)} 團</p>{gr_search}<div class='list'>{gr_list}</div>")
+import datetime
+today = datetime.date.today().isoformat()
+def next_show(g):
+    key = g["name"].split()[0].lower()
+    evs = [ev for ev in EV if ev["date"] >= today and any(key in n.lower() or n.lower() in g["name"].lower() for n in ev["lineup"])]
+    evs.sort(key=lambda x: (x["date"], x["start"]))
+    return evs[0] if evs else None
+def group_card(g):
+    nx = next_show(g)
+    search = E((g["name"]+" "+g.get("jp","")+" "+(g.get("ig") or "")).lower())
+    ava = f'<div class="gava">{E(g.get("initial",""))}</div>'
+    ig = f'<div class="g-ig">@{E(g["ig"])}</div>' if g.get("ig") else '<div class="g-ig">IG 待核實</div>'
+    tags = "".join(f"<span>{E(t)}</span>" for t in g.get("tags", []))
+    nxt = f'下一場 <b>{E(nx["date"][5:].replace("-","/"))} {E(nx["start"])}</b><br>{E(nx["title"])}' if nx else E(g.get("note",""))
+    shows_btn = f'<a class="g-view" href="/events/{E(nx["id"])}/">場次</a>' if nx else ""
+    return (f'<article class="gcard" style="--gc:{E(g.get("color","#e2edf2"))}" data-search="{search}" data-name="{E(g["name"])}" data-soon="{"1" if nx else ""}">'
+            f'{ava}<h3>{E(g["name"])}</h3><div class="g-jp">{E(g.get("jp",""))}</div>{ig}'
+            f'<div class="g-tags">{tags}</div><p class="g-next">{nxt}</p>'
+            f'<div class="g-foot"><button class="oshibtn" data-oshi="{E(g["name"])}">♡ 加入推し</button>{shows_btn}'
+            f'<a class="g-view" href="/groups/{slug(g)}/">獨立頁</a></div></article>')
+gr_list = "".join(group_card(g) for g in GR)
+gr_search = """<input id="gsearch" type="search" placeholder="搜尋團體…" autocomplete="off" style="width:100%;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;margin:8px 0 12px;background:#fff;color:var(--ink)">
+<div><button class="fchip on" data-gfilter="all">全部</button><button class="fchip" data-gfilter="oshi">我的推し</button><button class="fchip" data-gfilter="soon">近期有演出</button></div>
+<script>
+var oshi=new Set(JSON.parse(localStorage.getItem("chika-oshi")||"[]"));
+function paintOshi(){document.querySelectorAll("[data-oshi]").forEach(function(b){var on=oshi.has(b.dataset.oshi);b.classList.toggle("on",on);b.textContent=on?"♥ 推し中":"♡ 加入推し";});}
+document.querySelectorAll("[data-oshi]").forEach(function(b){b.addEventListener("click",function(){var n=b.dataset.oshi;oshi.has(n)?oshi.delete(n):oshi.add(n);localStorage.setItem("chika-oshi",JSON.stringify([...oshi]));paintOshi();applyFilter();});});
+var gf="all";
+function applyFilter(){var q=document.getElementById("gsearch").value.trim().toLowerCase();document.querySelectorAll(".gcard").forEach(function(c){var ok=(!q||c.dataset.search.includes(q))&&(gf==="all"||(gf==="oshi"&&oshi.has(c.dataset.name))||(gf==="soon"&&c.dataset.soon));c.style.display=ok?"":"none";});}
+document.getElementById("gsearch").addEventListener("input",applyFilter);
+document.querySelectorAll("[data-gfilter]").forEach(function(b){b.addEventListener("click",function(){gf=b.dataset.gfilter;document.querySelectorAll("[data-gfilter]").forEach(function(x){x.classList.toggle("on",x===b)});applyFilter();});});
+paintOshi();
+</script>"""
+page("/groups/", "團體檔案", f"香港地下偶像團體檔案，共 {len(GR)} 團：官方 Instagram 與簡介，一頁看清。", f"<h1>團體檔案</h1><p class='meta'>共 {len(GR)} 團 · 按 ♡ 加入「我的推し」，首頁會優先顯示她們出演的場次。</p>{gr_search}<div class='ggrid'>{gr_list}</div>")
 # sitemap
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
