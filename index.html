@@ -57,7 +57,7 @@ header{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px) saturate(1.4)
 .nav nav a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;border-radius:2px;
   background:linear-gradient(90deg,var(--sky-deep),var(--sakura-deep));transition:width .25s}
 .nav nav a:hover{color:var(--ink)} .nav nav a:hover::after{width:100%}
-.oshicount{display:flex;white-space:nowrap;flex:none;margin-left:auto;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);
+.oshicount{display:flex;white-space:nowrap;flex:none;align-items:center;gap:7px;background:var(--paper);border:1px solid var(--line);
   padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .2s}
 .oshicount:hover{transform:translateY(-1px)}
 .oshicount b{color:var(--sakura-deep)}
@@ -345,7 +345,7 @@ section[id]{scroll-margin-top:84px}
   .nav{gap:12px}
   .logo{font-size:15px;letter-spacing:.08em}
   .logo small{letter-spacing:.12em}
-  .oshicount{padding:7px 12px;font-size:12.5px}
+  .oshicount{padding:7px 12px;font-size:12.5px;margin-left:auto}
   .hero{padding-top:42px}
   .groups{grid-template-columns:1fr}
   .event{grid-template-columns:44px 64px minmax(0,1fr);padding:15px;gap:11px}
@@ -806,7 +806,43 @@ const GROUPS = [
   {name:"Synchro Soul", ig:"synchro_soul.info", jp:"シンクロソウル", initial:"S", color:"linear-gradient(140deg,#8fd3bd,#4a9d80)", tags:["Frontier 旗下"], note:"跨年夜出演 FRONTiER FiESTA。"},
   {name:"FBI", ig:"fbi_idolinfo_", jp:"エフビーアイ", initial:"F", color:"linear-gradient(140deg,#f0d48a,#d9a94e)", tags:["活躍中"], note:"跨年夜出演 FRONTiER FiESTA。"},
   {name:"YAKOBOKU ヤコボク", ig:"yakoboku_info", jp:"ヤコボク", initial:"Y", color:"linear-gradient(140deg,#f6c3d7,#e58bb1)", tags:["スクールアイドル","學園主題"], note:"概念「スクールアイドル、若々しく自由な夜の花が咲く」。"},
-  {name:"Re♡Kiss", ig:"rekiss__official", jp:"リキス", initial:"R", color:"linear-gradient(140deg,#f6c3d7,#e58bb1)", tags:["翻唱為主"], note:"2025 年初成立，成員多來自舞團背景。"}
+  {name:"Re♡Kiss", ig:"rekiss__official", jp:"リキス", initial:"R", color:"linear-gradient(140deg,#f6c3d7,#e58bb1)", tags:["翻唱為主"], note:"2025 年初成立，成員多來自舞團背景。"},
+  {name:"乙女新夢", ig:"otomesyndream", jp:"乙女新夢", initial:"乙", color:"linear-gradient(140deg,#5d7d99,#33506b)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Chotto Crazy", ig:"chottocrazy_r", jp:"Chotto Crazy", initial:"C", color:"linear-gradient(140deg,#f2a3c0,#e26d9c)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"M.A.D", ig:"hk_m.a.d._", jp:"M.A.D", initial:"M", color:"linear-gradient(140deg,#8d7fc4,#5f4f9e)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"ChuRiPPu", ig:"chu.rippu_official", jp:"ChuRiPPu", initial:"C", color:"linear-gradient(140deg,#f6c3d7,#ec8fb4)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Sentimental Kiss", ig:"sentikissu_official", jp:"Sentimental Kiss", initial:"S", color:"linear-gradient(140deg,#a8d8ea,#5aa7c7)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Lumos", ig:"info_lumos", jp:"Lumos", initial:"L", color:"linear-gradient(140deg,#7fc8db,#2e8aa5)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Paradise", ig:"paradise_.info", jp:"Paradise", initial:"P", color:"linear-gradient(140deg,#f3b8a0,#e07a5f)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"エレプリ", ig:"erepuri_info", jp:"エレプリ", initial:"エ", color:"linear-gradient(140deg,#c9d6df,#7d97a8)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Diavolo", ig:"diavolo_info", jp:"Diavolo", initial:"D", color:"linear-gradient(140deg,#e8a2b8,#c25e7e)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"儚月テレパシー", ig:"bouge.pasii_info", jp:"儚月テレパシー", initial:"儚", color:"linear-gradient(140deg,#8fd3bd,#4a9d80)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Hematos Sable", ig:"hematossable_info", jp:"Hematos Sable", initial:"H", color:"linear-gradient(140deg,#f0d48a,#d9a94e)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Étoile Polaire", ig:"eto_pore", jp:"Étoile Polaire", initial:"É", color:"linear-gradient(140deg,#f6c3d7,#e58bb1)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"バブルビーム Bubble Beam", ig:"bubblebeam_info", jp:"バブルビーム", initial:"バ", color:"linear-gradient(140deg,#5d7d99,#33506b)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"夜瑠☆エピファニー", ig:"yoruepi", jp:"夜瑠☆エピファニー", initial:"夜", color:"linear-gradient(140deg,#f2a3c0,#e26d9c)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"〇〇ピクセル", ig:"oopixel_info", jp:"〇〇ピクセル", initial:"〇", color:"linear-gradient(140deg,#8d7fc4,#5f4f9e)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"パラノイア Paranoia", ig:"paranoia.info", jp:"パラノイア", initial:"パ", color:"linear-gradient(140deg,#f6c3d7,#ec8fb4)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Aconitine Schale", ig:"aconitine_schale", jp:"Aconitine Schale", initial:"A", color:"linear-gradient(140deg,#a8d8ea,#5aa7c7)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"月相イリュージョン", ig:"gessou_info", jp:"月相イリュージョン", initial:"月", color:"linear-gradient(140deg,#7fc8db,#2e8aa5)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Lunaris", ig:"lunaris_desu", jp:"Lunaris", initial:"L", color:"linear-gradient(140deg,#f3b8a0,#e07a5f)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Lilia", ig:"lilia_idolinfo", jp:"Lilia", initial:"L", color:"linear-gradient(140deg,#c9d6df,#7d97a8)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Ocha♡Toki", ig:"ochatoki", jp:"Ocha♡Toki", initial:"O", color:"linear-gradient(140deg,#e8a2b8,#c25e7e)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Undefined", ig:"undefined.proj", jp:"Undefined", initial:"U", color:"linear-gradient(140deg,#8fd3bd,#4a9d80)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"ピュア恋物語", ig:"purekoimonokatari.info", jp:"ピュア恋物語", initial:"ピ", color:"linear-gradient(140deg,#f0d48a,#d9a94e)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Maru Z", ig:"maruz_official", jp:"Maru Z", initial:"M", color:"linear-gradient(140deg,#f6c3d7,#e58bb1)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"パクチー同盟", ig:"pakuchi.info", jp:"パクチー同盟", initial:"パ", color:"linear-gradient(140deg,#5d7d99,#33506b)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"AXDICT", ig:"axdict.info", jp:"AXDICT", initial:"A", color:"linear-gradient(140deg,#f2a3c0,#e26d9c)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Denpa AI", ig:"denpa_ai_info", jp:"Denpa AI", initial:"D", color:"linear-gradient(140deg,#8d7fc4,#5f4f9e)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Preci♡us", ig:"precious_info", jp:"Preci♡us", initial:"P", color:"linear-gradient(140deg,#f6c3d7,#ec8fb4)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Peer pure Pear", ig:"pipipi_staff", jp:"Peer pure Pear", initial:"P", color:"linear-gradient(140deg,#a8d8ea,#5aa7c7)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"虹色プリズム", ig:"nijiiro_purizumu", jp:"虹色プリズム", initial:"虹", color:"linear-gradient(140deg,#7fc8db,#2e8aa5)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"WHITE SCORPION", ig:"whsp_official", jp:"WHITE SCORPION", initial:"W", color:"linear-gradient(140deg,#f3b8a0,#e07a5f)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Feather", ig:"feather__info", jp:"Feather", initial:"F", color:"linear-gradient(140deg,#c9d6df,#7d97a8)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Yuzu Bubbly", ig:"yuzububbly_info", jp:"Yuzu Bubbly", initial:"Y", color:"linear-gradient(140deg,#e8a2b8,#c25e7e)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Crescendo", ig:"crescendo_info", jp:"Crescendo", initial:"C", color:"linear-gradient(140deg,#8fd3bd,#4a9d80)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"堕天スターズ", ig:"daten_stars", jp:"堕天スターズ", initial:"堕", color:"linear-gradient(140deg,#f0d48a,#d9a94e)", tags:["活躍中"], note:"香港日系偶像團體。"},
+  {name:"Ametrine", ig:"ametrine_official_", jp:"Ametrine", initial:"A", color:"linear-gradient(140deg,#f6c3d7,#e58bb1)", tags:["活躍中"], note:"香港日系偶像團體。"}
 ];
 
 const VENUES = [
