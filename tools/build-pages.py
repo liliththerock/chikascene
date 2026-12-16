@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Generate static pages from data embedded in index.html.
+Outputs events/<id>/, groups/<slug>/, venues/<id>/, events/, venues/ index,
+and sitemap.xml. Run after daily data update: python3 tools/build-pages.py
+Homepage interaction stays in index.html; generated pages are SEO/share pages.
+"""
+import json, re, subprocess, html, os, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+m = re.search(r"const DATA_UPDATED.*?const VENUES = \[.*?\n\];", src, re.S)
+if not m: sys.exit("data block not found")
+js = m.group(0) + "\nconsole.log(JSON.stringify({EVENTS,GROUPS,VENUES,DATA_UPDATED,POSTERS:[...POSTERS]}))"
+data = json.loads(subprocess.check_output(["node", "-e", js], text=True))
+EV, GR, VE, POSTERS = data["EVENTS"], data["GROUPS"], data["VENUES"], set(data["POSTERS"])
+E = lambda s: html.escape(str(s), quote=True)
+def slug(g):
+    base = (g.get("ig") or g["name"]).lower()
+    return re.sub(r"[^a-z0-9]+", "-", base).strip("-") or "group"
+CSS = """
+:root{--bg:#f6fafc;--paper:#fff;--ink:#21303e;--soft:#5a6d7c;--line:#e2edf2;--sky:#2e8aa5;--sakura:#e26d9c}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 110px}header{position:sticky;top:0;background:rgba(246,250,252,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:9}
+.nav{display:flex;gap:22px;align-items:center;height:62px;max-width:860px;margin:0 auto;padding:0 20px;font-weight:700;font-size:14.5px}
+.nav a{color:var(--soft);text-decoration:none}.nav .logo{color:var(--ink);letter-spacing:.12em;font-weight:900;margin-right:auto}
+h1{font-family:"Shippori Mincho","Noto Serif TC",serif;font-size:clamp(24px,5vw,36px);line-height:1.35;margin:34px 0 10px}
+.meta{color:var(--soft);font-size:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:16px 0}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:3px 4px 3px 0;font-size:13.5px;background:#fff}
+.btn{display:inline-block;background:var(--sakura);color:#fff;font-weight:800;border-radius:999px;padding:11px 26px;text-decoration:none;margin:8px 8px 0 0}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}table{width:100%;border-collapse:collapse}td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+img.poster{width:100%;border-radius:18px;margin:16px 0}.list a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0;color:var(--ink);text-decoration:none}
+.mobilenav{display:none}@media(max-width:760px){.nav a:not(.logo){display:none}.mobilenav{display:flex;position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);border-top:1px solid var(--line);z-index:9}
+.mobilenav a{flex:1;text-align:center;padding:12px 0 16px;font-size:13px;font-weight:700;color:var(--soft);text-decoration:none}}
+footer{color:var(--soft);font-size:13px;margin-top:36px}
+"""
+def page(path, title, desc, body, og_type="website", extra=""):
+    url = f"https://chikascene.com{path}"
+    doc = f"""<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{E(title)} — CHIKA SCENE</title><meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="{E(title)} — CHIKA SCENE"><meta property="og:description" content="{E(desc)}">
+<meta property="og:type" content="{og_type}"><meta property="og:url" content="{url}">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>{CSS}</style>{extra}</head><body>
+<header><div class="nav"><a class="logo" href="/">CHIKA SCENE</a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/#oshi">我推</a><a href="/venues/">場地</a><a href="/#help">支援</a></div></header>
+<main class="wrap">{body}
+<footer>本站只整理資訊並連結主辦方表單／IG，不經手付款與報名資料。資料核實於 {E(data['DATA_UPDATED'])}，以主辦方最新公布為準。</footer></main>
+<nav class="mobilenav"><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/#oshi">我推</a><a href="/venues/">場地</a></nav>
+</body></html>"""
+    out = os.path.join(ROOT, path.strip("/"), "index.html")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w", encoding="utf-8").write(doc)
+    return path
+
+urls = ["/", "/events/", "/groups/", "/idols/", "/venues/", "/support/"]
+# event pages
+for ev in EV:
+    past_note = ""
+    tickets = "".join(f"<tr><td><b>{E(t['name'])}</b></td><td>${E(t['price'])}</td><td>{E(t.get('desc',''))}</td></tr>" for t in ev.get("tickets", []))
+    lineup = "".join(f'<span class="chip">{E(n)}</span>' for n in ev["lineup"])
+    notes = "".join(f"<li>{E(n)}</li>" for n in ev.get("notes", []))
+    book = f'<a class="btn" href="{E(ev["bookUrl"])}" target="_blank" rel="noopener">{E(ev["bookLabel"] or "預約")}</a>' if ev.get("bookUrl") else ""
+    poster = f'<img class="poster" src="/assets/events/{ev["id"]}.jpg" alt="{E(ev["title"])} 宣傳海報">' if ev["id"] in POSTERS else ""
+    ld = {"@context":"https://schema.org","@type":"Event","name":ev["title"],
+          "startDate":f'{ev["date"]}T{ev["start"]}:00+08:00',
+          "location":{"@type":"Place","name":ev["venue"]},
+          "organizer":{"@type":"Organization","name":ev["organizer"]},
+          "offers":{"@type":"Offer","price":ev["priceFrom"],"priceCurrency":"HKD"}}
+    body = f"""<h1>{E(ev['title'])}</h1>
+<p class="meta">{E(ev['date'])} · {E(ev['open'])} 開場 · {E(ev['start'])} 開演<br>
+📍 {E(ev['venue'])}（{E(ev['venueNote'])}）<br>主辦 {E(ev['organizer'])} · 票價由 ${E(ev['priceFrom'])} 起，另加 1 Drink ${E(ev['drink'])}</p>
+{poster}{book}<a class="btn ghost" href="/#events">返回演出列表</a>
+<div class="card"><h2>陣容</h2>{lineup}</div>
+<div class="card"><h2>票種</h2><table>{tickets}</table></div>
+{'<div class="card"><h2>備註</h2><ul>'+notes+'</ul></div>' if notes else ''}
+<p class="meta">來源：<a href="{E(ev.get('sourceUrl',''))}" target="_blank" rel="noopener">{E(ev.get('sourceName','主辦方公布'))}</a> · 核實於 {E(ev.get('verifiedAt', data['DATA_UPDATED']))}</p>"""
+    desc = f"{ev['date']} {ev['venue']}，{ev['open']} 開場。陣容：{'、'.join(ev['lineup'][:4])}。票價由 ${ev['priceFrom']} 起。"
+    urls.append(page(f"/events/{ev['id']}/", ev["title"], desc, body, "event",
+                     f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'))
+# group pages (members stay one level under group: listed here, no separate member pages)
+for g in GR:
+    s = slug(g)
+    shows = [ev for ev in EV if any(g["name"].split()[0].lower() in n.lower() or n.lower() in g["name"].lower() for n in ev["lineup"])]
+    show_list = "".join(f'<a href="/events/{ev["id"]}/">{E(ev["date"])} · {E(ev["title"])}</a>' for ev in shows)
+    ig = f'<a class="btn" href="https://www.instagram.com/{E(g["ig"])}/" target="_blank" rel="noopener">官方 Instagram</a>' if g.get("ig") else ""
+    body = f"""<h1>{E(g['name'])}</h1><p class="meta">{E(g.get('jp',''))}</p>
+<div class="card"><p>{E(g.get('note',''))}</p><p>{''.join(f'<span class="chip">{E(t)}</span>' for t in g.get('tags',[]))}</p>{ig}
+<a class="btn ghost" href="/groups/">返回團體檔案</a></div>
+{'<h2>相關演出</h2><div class="list">'+show_list+'</div>' if shows else ''}"""
+    urls.append(page(f"/groups/{s}/", g["name"], g.get("note") or f"{g['name']} 香港地下偶像團體檔案。", body))
+# venue pages
+for v in VE:
+    shows = [ev for ev in EV if v["name"].split()[0].lower() in ev["venue"].lower()]
+    show_list = "".join(f'<a href="/events/{ev["id"]}/">{E(ev["date"])} · {E(ev["title"])}</a>' for ev in shows)
+    body = f"""<h1>{E(v['name'])}</h1><p class="meta">{E(v['area'])}</p>
+<div class="card"><p>{E(v['desc'])}</p><p>{''.join(f'<span class="chip">{E(t)}</span>' for t in v.get('meta',[]))}</p>
+<a class="btn ghost" href="/venues/">返回場地列表</a></div>
+{'<h2>在此舉行的演出</h2><div class="list">'+show_list+'</div>' if shows else ''}"""
+    urls.append(page(f"/venues/{v['id']}/", v["name"], v["desc"], body))
+# index pages
+ev_list = "".join(f'<a href="/events/{ev["id"]}/">{E(ev["date"])} · {E(ev["title"])}<br><span class="meta">{E(ev["venue"])} · {E(ev["open"])} 開場</span></a>' for ev in sorted(EV, key=lambda x: x["date"]))
+page("/events/", "演出列表", "香港地下偶像演出列表：日期、陣容、票價、場地。", f"<h1>演出</h1><div class='list'>{ev_list}</div>")
+ve_list = "".join(f'<a href="/venues/{v["id"]}/">{E(v["name"])}<br><span class="meta">{E(v["area"])}</span></a>' for v in VE)
+page("/venues/", "場地列表", "香港地下偶像演出場地。", f"<h1>場地</h1><div class='list'>{ve_list}</div>")
+# sitemap
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for u in urls:
+    pr = "1.0" if u == "/" else "0.8" if u.count("/") <= 2 else "0.7"
+    sm.append(f"  <url><loc>https://chikascene.com{u}</loc><changefreq>daily</changefreq><priority>{pr}</priority></url>")
+sm.append("</urlset>")
+open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
+print(f"generated {len(urls)} urls: {len(EV)} events, {len(GR)} groups, {len(VE)} venues")

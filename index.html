@@ -10,6 +10,7 @@
 <meta property="og:description" content="地下の星、香港で光る。演出時間、陣容、票價、場地，一眼看清。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://chikascene.com/">
+<link rel="canonical" href="https://chikascene.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -994,6 +995,7 @@ ${statusPill(ev)}${deadlinePill(ev)}
 <div class="price">票價由<b> $${ev.priceFrom}</b> 起<span class="drink">另加 1 Drink $${ev.drink}</span></div>
 <div class="ev-btns">
 <button class="btn btn-ghost" data-open-event="${ev.id}">詳情</button>
+<a class="btn btn-ghost" href="/events/${ev.id}/">獨立頁</a>
 ${bookButton(ev, past)}
 </div>
 </div>
