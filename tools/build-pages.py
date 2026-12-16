@@ -44,7 +44,7 @@ def page(path, title, desc, body, og_type="website", extra=""):
 <style>{CSS}</style>{extra}</head><body>
 <header><div class="nav"><a class="logo" href="/">CHIKA SCENE</a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/#oshi">我推</a><a href="/venues/">場地</a><a href="/#help">支援</a></div></header>
 <main class="wrap">{body}
-<footer>本站只整理資訊並連結主辦方表單／IG，不經手付款與報名資料。資料核實於 {E(data['DATA_UPDATED'])}，以主辦方最新公布為準。</footer></main>
+<footer>本站只作編輯整理並連結主辦方表單／IG，不經手付款與報名內容。最後核實於 {E(data['DATA_UPDATED'])}，以主辦方最新公布為準。</footer></main>
 <nav class="mobilenav"><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/#oshi">我推</a><a href="/venues/">場地</a></nav>
 </body></html>"""
     out = os.path.join(ROOT, path.strip("/"), "index.html")
