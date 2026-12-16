@@ -232,6 +232,7 @@ section{padding:56px 0 10px}
 .g-view{padding:10px 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);
   font-weight:900;font-size:13.5px;color:var(--ink-soft);transition:all .18s}
 .g-view:hover{border-color:var(--sky);color:var(--sky-deep)}
+a.g-view{display:inline-flex;align-items:center;text-decoration:none}
 
 /* venues */
 .venue-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;margin-top:26px;align-items:stretch}
@@ -1082,6 +1083,7 @@ ev.lineup.some(n => n.toLowerCase().includes(key) || groupName.toLowerCase().inc
 .sort((a,b) => a.date.localeCompare(b.date));
 return evs[0] || null;
 }
+function groupSlug(g){return ((g.ig||g.name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""))||"group"}
 function renderGroups(){
 let list = GROUPS;
 if(groupFilter === "oshi") list = list.filter(g => oshi.has(g.name));
@@ -1105,6 +1107,7 @@ ${g.ig? `<div class="g-ig">@${esc(g.ig)}</div>`: `<div class="g-ig muted">IG 待
 <div class="g-foot">
 <button class="oshibtn ${on? "on": ""}" data-oshi="${esc(g.name)}">${on? "♥ 推し中": "♡ 加入推し"}</button>
 <button class="g-view" data-view-group="${esc(g.name)}">場次</button>
+<a class="g-view" href="/groups/${groupSlug(g)}/" title="${esc(g.name)} 獨立頁">獨立頁</a>
 </div>
 </article>`;
 }).join("");
