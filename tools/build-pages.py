@@ -129,7 +129,7 @@ for g in GR:
     ig_html = ""
     if g.get("ig"):
         ig_url = f'https://www.instagram.com/{E(g["ig"])}/'
-        ig_html = f'''<div class="card"><h2>Instagram 最新帖文</h2><p class="meta">@{E(g["ig"])} · 官方 Instagram 嵌入</p><div class="ig-embed" data-ig-embed><blockquote class="instagram-media" data-instgrm-permalink="{ig_url}" data-instgrm-version="14"><a href="{ig_url}" target="_blank" rel="noopener">在 Instagram 查看 @{E(g["ig"])}</a></blockquote></div><a class="btn ghost" href="{ig_url}" target="_blank" rel="noopener">前往 Instagram</a></div>
+        ig_html = f'''<div class="card"><h2>Instagram 最新帖文</h2><p class="meta">@{E(g["ig"])} · 官方 Instagram 嵌入</p><div class="ig-embed" data-ig-embed><blockquote class="instagram-media" data-instgrm-permalink="{ig_url}" data-instgrm-version="14"><a href="{ig_url}" target="_blank" rel="noopener">在 Instagram 查看 @{E(g["ig"])}</a></blockquote></div></div>
 <script>(function(){{var box=document.querySelector('[data-ig-embed]');if(!box)return;function load(){{if(window.instgrm&&window.instgrm.Embeds){{window.instgrm.Embeds.process();return;}}var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=function(){{if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process();}};document.body.appendChild(s);}}if('IntersectionObserver' in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{io.disconnect();load();}}}});}},{{rootMargin:'600px 0px'}});io.observe(box);}}else{{load();}}}})();</script>'''
     _mem = MEMBERS_BY_IG.get(g.get("ig"), [])
     members_html = ""
