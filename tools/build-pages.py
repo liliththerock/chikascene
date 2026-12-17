@@ -9,9 +9,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
 m = re.search(r"const DATA_UPDATED.*?const VENUES = \[.*?\n\];", src, re.S)
 if not m: sys.exit("data block not found")
-js = m.group(0) + "\nconsole.log(JSON.stringify({EVENTS,GROUPS,VENUES,DATA_UPDATED,POSTERS:[...POSTERS]}))"
+js = m.group(0) + "\nconsole.log(JSON.stringify({EVENTS,GROUPS,VENUES,DATA_UPDATED}))"
 data = json.loads(subprocess.check_output(["node", "-e", js], text=True))
-EV, GR, VE, POSTERS = data["EVENTS"], data["GROUPS"], data["VENUES"], set(data["POSTERS"])
+EV, GR, VE = data["EVENTS"], data["GROUPS"], data["VENUES"]
 vm = re.search(r"const VIDEOS = \[(.*?)\n\];", src, re.S)
 VIDEOS = json.loads(subprocess.check_output(["node","-e","const VIDEOS=["+vm.group(1)+"];console.log(JSON.stringify(VIDEOS))"], text=True)) if vm else []
 E = lambda s: html.escape(str(s), quote=True)
@@ -80,7 +80,12 @@ for ev in EV:
     lineup = "".join(f'<span class="chip">{E(n)}</span>' for n in ev["lineup"])
     notes = "".join(f"<li>{E(n)}</li>" for n in ev.get("notes", []))
     book = f'<a class="btn" href="{E(ev["bookUrl"])}" target="_blank" rel="noopener">{E(ev["bookLabel"] or "預約")}</a>' if ev.get("bookUrl") else ""
-    poster = f'<img class="poster" src="/assets/events/{ev["id"]}.jpg" alt="{E(ev["title"])} 宣傳海報">' if ev["id"] in POSTERS else ""
+    # 海報不存站上：嵌主辦方官方 IG 帖文；無帖文連結用設計佔位加來源標註
+    src_url = ev.get("sourceUrl","")
+    if re.match(r"^https://www\.instagram\.com/(p|reel)/[A-Za-z0-9_-]+/?$", src_url):
+        poster = f'''<div class="ig-embed" data-ig-embed><blockquote class="instagram-media" data-instgrm-permalink="{E(src_url)}" data-instgrm-version="14"><a href="{E(src_url)}" target="_blank" rel="noopener">在 Instagram 查看主辦方官方帖文海報</a></blockquote></div><p class="meta">海報由主辦方官方 Instagram 帖文嵌入即時載入，本站不儲存海報圖檔。</p><script>(function(){{var box=document.querySelector("[data-ig-embed]");if(!box)return;function load(){{if(window.instgrm&&window.instgrm.Embeds){{window.instgrm.Embeds.process();return;}}var s=document.createElement("script");s.async=true;s.src="https://www.instagram.com/embed.js";s.onload=function(){{if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process();}};document.body.appendChild(s);}}if("IntersectionObserver" in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{io.disconnect();load();}}}});}},{{rootMargin:"600px 0px"}});io.observe(box);}}else{{load();}}}})();</script>'''
+    else:
+        poster = f'<div class="card" style="text-align:center;font-weight:900;font-size:24px;line-height:1.5">{E(ev.get("thumbText","")).replace(chr(10),"<br>")}</div><p class="meta">官方帖文連結待核實，海報不作站內儲存；來源：{E(ev.get("sourceName","主辦方公布"))}</p>'
     ld = {"@context":"https://schema.org","@type":"Event","name":ev["title"],
           "startDate":f'{ev["date"]}T{ev["start"]}:00+08:00',
           "location":{"@type":"Place","name":ev["venue"]},

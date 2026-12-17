@@ -167,6 +167,7 @@ section{padding:56px 0 10px}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dr-poster{background:#141c26;text-align:center}
 .dr-poster img{max-width:100%;max-height:560px;object-fit:contain;display:block;margin:0 auto}
+.dr-poster-ph{min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:26px;line-height:1.5;padding:28px}
 .thumb span{font-family:"Shippori Mincho",serif;font-weight:800;color:rgba(255,255,255,.96);
   font-size:19px;line-height:1.3;text-shadow:0 2px 14px rgba(33,48,62,.35);position:relative;z-index:2}
 .thumb::after{content:"✦";position:absolute;top:10px;right:13px;color:rgba(255,255,255,.85);font-size:15px}
@@ -520,7 +521,7 @@ section[id]{scroll-margin-top:84px}
    未舉行場次 3 日或以上未再核實會轉色提示。每日更新只把當日真正逐場核實過的場次 verifiedAt 改為當日，
    不要整批一起改，否則過期場次會被掩蓋；新場次上架時填上架核實日。缺 verifiedAt 時以 DATA_UPDATED 兜底。 */
 const DATA_UPDATED = "2026-12-15";
-const POSTERS = new Set(["karnival-debut-1221","kyousou-2nd-1222","frontier-1227","momose-mizu-birthday-1230","kosaka-mirai-2nd-0107","momoi-pui-birthday-0108","mizore-birthday-0114","yakoboku-christmas-1224","arisukiri-birthday-0116","frontier-fiesta","popstar-countdown","popstar-mini20","celestia-1206"]);
+/* 海報不存站上：詳情抽屜嵌主辦方官方 IG 帖文，卡片用設計佔位（2026-12-18 CEO 定案，商業化前避侵權） */
 const EVENTS = [
   {
     id:"karnival-debut-1221", title:"カーニバル初披露演出拼盤LIVE Vol.1「浴衣と花火、はじまりの夜」", organizer:"Karnival",
@@ -985,7 +986,7 @@ return `<article class="event ${past? "past": ""}">
 <div class="day">${d.getDate()}</div>
 <div class="ym">${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}（週${DOW_ZH[d.getDay()]}）</div>
 </div>
-${POSTERS.has(ev.id)? `<div class="thumb"><img src="assets/events/${ev.id}.jpg" alt="${esc(ev.title)} 宣傳海報" loading="lazy"></div>`: `<div class="thumb ${ev.thumb}"><span>${esc(ev.thumbText).replace(/\n/g,"<br>")}</span></div>`}
+<div class="thumb ${ev.thumb}"><span>${esc(ev.thumbText).replace(/\n/g,"<br>")}</span></div>
 <div class="ev-main">
 <div class="ev-top">
 ${statusPill(ev)}${deadlinePill(ev)}
@@ -1075,7 +1076,7 @@ const ev = EVENTS.find(e => e.id === id); if(!ev) return;
 const d = dObj(ev.date), past = isPast(ev);
 $("#drawer").innerHTML = `
 <button class="dr-close" id="drClose" aria-label="關閉">✕</button>
-${POSTERS.has(ev.id)? `<div class="dr-poster"><img src="assets/events/${ev.id}.jpg" alt="${esc(ev.title)} 宣傳海報"></div>`: ""}
+${igPostUrl(ev)? `<div class="dr-poster ig-embed-wrap" id="igPostEmbed"></div><p class="src" style="padding:8px 18px 0">海報由主辦方官方 Instagram 帖文嵌入即時載入，本站不儲存海報圖檔。</p>`: `<div class="dr-poster dr-poster-ph ${ev.thumb}"><span>${esc(ev.thumbText).replace(/\n/g,"<br>")}</span></div><p class="src" style="padding:8px 18px 0">官方帖文連結待核實，海報不作站內儲存；來源：${esc(ev.sourceName||"主辦方公布")}</p>`}
 <div class="dr-hero ${ev.thumb}">
 <span class="pill">${esc(ev.status.text)}</span>
 <h3>${esc(ev.title)}</h3>
@@ -1113,6 +1114,7 @@ $("#overlay").classList.add("open");
 const dr = $("#drawer"); dr.classList.add("open"); dr.setAttribute("aria-hidden","false");
 
 $("#drClose").onclick = closeDrawer;
+loadIgPost(ev);
 $("#drCal").onclick = () => downloadICS(ev);
 $("#drShare").onclick = () => {
 const text = `${d.getMonth()+1}/${d.getDate()}（週${DOW_ZH[d.getDay()]}）${ev.open} 開場 / ${ev.start} 開演 @ ${ev.venue}，票價 $${ev.priceFrom} 起（另加 1 Drink $${ev.drink}）。陣容：${ev.lineup.join(" / ")} — via CHIKA SCENE`;
@@ -1160,6 +1162,21 @@ document.addEventListener("click", e=>{ const b=e.target.closest("[data-group-vi
 
 /* ============ 團體檔案抽屜 + Instagram 官方嵌入 ============ */
 let igScriptState = "none";
+function igPostUrl(ev){ const m=/^https:\/\/www\.instagram\.com\/(p|reel)\/[A-Za-z0-9_-]+\/?$/.test(ev.sourceUrl||""); return m? ev.sourceUrl: ""; }
+function loadIgPost(ev){
+const box = $("#igPostEmbed"); if(!box) return;
+const url = igPostUrl(ev); if(!url) return;
+box.innerHTML = `<blockquote class="instagram-media" data-instgrm-permalink="${url}" data-instgrm-version="14"><a class="ig-fallback" href="${url}" target="_blank" rel="noopener">正在載入主辦方官方帖文海報…<br>如未顯示，點此直接前往</a></blockquote>`;
+const process = () => { if(window.instgrm && window.instgrm.Embeds) window.instgrm.Embeds.process(); };
+if(igScriptState === "loaded"){ process(); return; }
+if(igScriptState === "loading"){ document.querySelector('script[src*="instagram.com/embed.js"]').addEventListener("load", process); return; }
+igScriptState = "loading";
+const sc = document.createElement("script");
+sc.async = true; sc.src = "https://www.instagram.com/embed.js";
+sc.onload = () => { igScriptState = "loaded"; process(); };
+document.body.appendChild(sc);
+}
+
 function loadIgEmbed(handle){
 const box = $("#igEmbed"); if(!box) return;
 box.innerHTML = `<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/${handle}/" data-instgrm-version="14"><a class="ig-fallback" href="https://www.instagram.com/${handle}/" target="_blank" rel="noopener">正在載入 @${handle} 的 Instagram…<br>如未顯示，點此直接前往</a></blockquote>`;
