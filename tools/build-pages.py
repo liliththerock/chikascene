@@ -311,19 +311,20 @@ def group_card(g):
             f'<a class="g-view" href="/groups/{slug(g)}/">獨立頁</a></div></article>')
 gr_list = "".join(group_card(g) for g in GR)
 gr_search = """<input id="gsearch" type="search" placeholder="搜尋團體…" autocomplete="off" style="width:100%;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;margin:8px 0 12px;background:#fff;color:var(--ink)">
-<div><button class="fchip on" data-gfilter="all">全部</button><button class="fchip" data-gfilter="idol">Idols</button><button class="fchip" data-gfilter="dance">翻唱舞團</button><button class="fchip" data-gfilter="oshi">我的推し</button><button class="fchip" data-gfilter="soon">近期有演出</button></div><p class="meta" id="gcount" style="margin-top:10px"></p><div id="gempty" class="card" style="display:none;text-align:center">這個條件下暫時沒有團體，換個篩選或搜尋試試。</div>
-<script>
+<div><button class="fchip on" data-gfilter="all">全部</button><button class="fchip" data-gfilter="idol">Idols</button><button class="fchip" data-gfilter="dance">翻唱舞團</button><button class="fchip" data-gfilter="oshi">我的推し</button><button class="fchip" data-gfilter="soon">近期有演出</button></div><p class="meta" id="gcount" style="margin-top:10px"></p><div id="gempty" class="card" style="display:none;text-align:center">這個條件下暫時沒有團體，換個篩選或搜尋試試。</div>"""
+# script 必須在團卡 DOM 之後，否則 data-oshi 按鈕綁不到事件（CEO 2026-12-18 回報按鈕沒反應）
+gr_script = """<script>
 var oshi=new Set(JSON.parse(localStorage.getItem("chika-oshi")||"[]"));
 function paintOshi(){document.querySelectorAll("[data-oshi]").forEach(function(b){var on=oshi.has(b.dataset.oshi);b.classList.toggle("on",on);b.textContent=on?"♥ 推し中":"♡ 加入推し";});}
-document.querySelectorAll("[data-oshi]").forEach(function(b){b.addEventListener("click",function(){var n=b.dataset.oshi;oshi.has(n)?oshi.delete(n):oshi.add(n);localStorage.setItem("chika-oshi",JSON.stringify([...oshi]));paintOshi();document.addEventListener("DOMContentLoaded",applyFilter);});});
+document.querySelectorAll("[data-oshi]").forEach(function(b){b.addEventListener("click",function(){var n=b.dataset.oshi;oshi.has(n)?oshi.delete(n):oshi.add(n);localStorage.setItem("chika-oshi",JSON.stringify([...oshi]));paintOshi();applyFilter();});});
 var gf="all";
 var shown=30;
 function applyFilter(){var q=document.getElementById("gsearch").value.trim().toLowerCase();var n=0,vis=0;document.querySelectorAll(".gcard").forEach(function(c){var ok=(!q||c.dataset.search.includes(q))&&(gf==="all"||(gf==="oshi"&&oshi.has(c.dataset.name))||(gf==="soon"&&c.dataset.soon)||(gf==="dance"&&c.dataset.cat==="dance")||(gf==="idol"&&c.dataset.cat==="idol"));if(ok){n++;if(vis<shown){c.style.display="";vis++;}else c.style.display="none";}else c.style.display="none";});document.getElementById("gcount").textContent="顯示 "+vis+" / "+n+" 團";document.getElementById("gempty").style.display=n?"none":"block";var lm=document.getElementById("gmore");if(lm)lm.style.display=n>vis?"":"none";}
 document.getElementById("gsearch").addEventListener("input",function(){shown=30;applyFilter();});
 document.querySelectorAll("[data-gfilter]").forEach(function(b){b.addEventListener("click",function(){gf=b.dataset.gfilter;shown=30;document.querySelectorAll("[data-gfilter]").forEach(function(x){x.classList.toggle("on",x===b)});applyFilter();});});
-paintOshi();document.addEventListener("DOMContentLoaded",applyFilter);
+paintOshi();applyFilter();
 </script>"""
-page("/groups/", "團體檔案", f"香港地下偶像團體檔案，共 {len(GR)} 團：官方 Instagram 與簡介，一頁看清。", f"<h1>團體檔案</h1><p class='meta'>共 {len(GR)} 團 · 按 ♡ 加入「我的推し」，首頁會優先顯示她們出演的場次。</p>{gr_search}<div class='ggrid'>{gr_list}</div><div style=\"text-align:center;margin-top:22px\"><button class=\"fchip\" id=\"gmore\" onclick=\"shown+=30;applyFilter()\">載入更多團體</button></div>")
+page("/groups/", "團體檔案", f"香港地下偶像團體檔案，共 {len(GR)} 團：官方 Instagram 與簡介，一頁看清。", f"<h1>團體檔案</h1><p class='meta'>共 {len(GR)} 團 · 按 ♡ 加入「我的推し」，首頁會優先顯示她們出演的場次。</p>{gr_search}<div class='ggrid'>{gr_list}</div><div style=\"text-align:center;margin-top:22px\"><button class=\"fchip\" id=\"gmore\" onclick=\"shown+=30;applyFilter()\">載入更多團體</button></div>{gr_script}")
 # sitemap
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
