@@ -45,16 +45,19 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 .vid-badge{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:800;margin-right:8px}
 
 .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
-.gcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gc,#e2edf2);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
-.gava{width:56px;height:56px;border-radius:50%;background:var(--gc,var(--bg));display:grid;place-items:center;font-weight:900;font-size:20px;position:relative;overflow:hidden;color:#fff}
+/* 團卡合併版（CEO 2026-12-18 批准）：白底＋粉彩漸層彩色框＋hover 動效，主按鈕粉藍漸層 */
+.gcard{border:2.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f2a3c0,#a8d8ea 52%,#a8e6cf) border-box;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 10px rgba(46,138,165,.07);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,background .28s ease;will-change:transform}
+@media(hover:hover) and (pointer:fine){.gcard:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(226,109,156,.20),0 6px 16px rgba(46,138,165,.16);background:linear-gradient(#fff,#fff) padding-box,linear-gradient(315deg,#e26d9c,#5fb4d6 52%,#4fc9a8) border-box}.gcard:hover .gava{transform:scale(1.06) rotate(-3deg)}.oshibtn:hover{filter:brightness(1.06)}.g-view:hover{background:#c9e2f4}}
+@media(prefers-reduced-motion:reduce){.gcard,.gava,.oshibtn,.g-view{transition:none}.gcard:hover{transform:none}}
+.gava{width:56px;height:56px;border-radius:50%;background:var(--gc,var(--bg));display:grid;place-items:center;font-weight:900;font-size:20px;position:relative;overflow:hidden;color:#fff;transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .gava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.gcard h3{font-size:17px;line-height:1.4}.g-jp{color:var(--soft);font-size:13px}.g-ig{color:var(--sky);font-size:13.5px;font-weight:700}
-.g-tags span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:12.5px}
+.gcard h3{font-size:17px;line-height:1.4}.g-jp{color:var(--soft);font-size:13px}.g-ig{font-size:13.5px;font-weight:700}.g-ig a{color:#b04a7d;text-decoration:underline}
+.g-tags span{display:inline-block;border-radius:999px;padding:4px 13px;margin:2px 4px 2px 0;font-size:12.5px;background:linear-gradient(135deg,#fde8f1,#e3f0fb)}
 .g-next{color:var(--soft);font-size:13.5px;flex:1}
 .g-foot{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.oshibtn{flex:1;white-space:nowrap;padding:9px 6px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:900;font-size:13.5px;cursor:pointer;font-family:inherit}
+.oshibtn{flex:1;white-space:nowrap;padding:11px 6px;border-radius:999px;border:1px solid transparent;background:linear-gradient(135deg,#e26d9c,#2e8aa5);color:#fff;font-weight:900;font-size:13.5px;cursor:pointer;font-family:inherit;transition:filter .2s ease}
 .oshibtn.on{background:linear-gradient(120deg,#d14d82,#ef8fb6);color:#fff;border-color:transparent}
-.g-view{white-space:nowrap;padding:9px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:13.5px;color:var(--ink);text-decoration:none}
+.g-view{white-space:nowrap;padding:11px 13px;border-radius:999px;border:1px solid transparent;background:#d9eaf6;font-weight:800;font-size:13.5px;color:#2b5a78;text-decoration:none;transition:background .2s ease}
 .fchip{padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;font:inherit;margin-right:8px}
 .fchip.on{background:var(--ink);color:#fff}
 @media(max-width:760px){.ggrid{grid-template-columns:1fr}}
