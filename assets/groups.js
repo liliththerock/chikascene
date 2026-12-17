@@ -157,7 +157,7 @@
       "</div>" +
       '<div class="actions">' +
       (m.ig ? '<a class="btn btn-primary" href="https://www.instagram.com/' + esc(m.ig) + '/" target="_blank" rel="noopener">前往 Instagram ↗</a>' : "") +
-      (g ? '<a class="btn btn-ghost" href="/groups/#/' + esc(g.slug) + '">' + esc(g.short) + " 團體檔案</a>" : "") +
+      (g ? '<a class="btn btn-ghost" href="/groups/' + esc((g.ig||g.slug).toLowerCase().replace(/[^a-z0-9]+/g,'-')) + '/">' + esc(g.short) + " 團體檔案</a>" : "") +
       "</div>" +
       (m.ig
         ? '<h3 class="md-h">Instagram 最新帖文</h3><div class="md-ig-wrap" id="memberIgEmbed"></div>' +
@@ -245,7 +245,7 @@
     var g = groupBySlug(m.group);
     document.title = m.name + " — CHIKA SCENE 成員檔案";
     app.innerHTML =
-      (g ? '<a class="back" href="/groups/#/' + esc(g.slug) + '">← ' + esc(g.short) + '</a>'
+      (g ? '<a class="back" href="/groups/' + esc((g.ig||g.slug).toLowerCase().replace(/[^a-z0-9]+/g,'-')) + '/">← ' + esc(g.short) + '</a>'
          : '<a class="back" href="/groups/">← 全部團體</a>') +
       '<div class="hero-card" style="--gc:' + esc(m.grad) + '"><div class="hero-flex">' +
       memberAva(m, "ava-lg") +
@@ -255,7 +255,7 @@
       (m.quote ? '<p class="quote">' + esc(m.quote) + "</p>" : "") +
       '<div class="actions">' +
       (m.ig ? '<a class="btn btn-primary" href="https://www.instagram.com/' + esc(m.ig) + '/" target="_blank" rel="noopener">Instagram ↗</a>' : "") +
-      (g ? '<a class="btn btn-ghost" href="/groups/#/' + esc(g.slug) + '">' + esc(g.short) + " 團體檔案</a>" : "") +
+      (g ? '<a class="btn btn-ghost" href="/groups/' + esc((g.ig||g.slug).toLowerCase().replace(/[^a-z0-9]+/g,'-')) + '/">' + esc(g.short) + " 團體檔案</a>" : "") +
       "</div></div></div>" +
       '<div class="meta">' +
       "<div><span>所屬團體</span><b>" + esc(g ? g.name : m.group) + "</b></div>" +
