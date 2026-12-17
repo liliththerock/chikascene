@@ -14,6 +14,14 @@ data = json.loads(subprocess.check_output(["node", "-e", js], text=True))
 EV, GR, VE = data["EVENTS"], data["GROUPS"], data["VENUES"]
 vm = re.search(r"const VIDEOS = \[(.*?)\n\];", src, re.S)
 VIDEOS = json.loads(subprocess.check_output(["node","-e","const VIDEOS=["+vm.group(1)+"];console.log(JSON.stringify(VIDEOS))"], text=True)) if vm else []
+MEMBERS_BY_IG = {}
+_gd = os.path.join(ROOT, "assets", "groups-data.js")
+if os.path.exists(_gd):
+    _js = "var window={};" + open(_gd, encoding="utf-8").read() + "\nconsole.log(JSON.stringify({G:window.CHIKA_GROUPS||[],M:window.CHIKA_MEMBERS||[]}))"
+    _d = json.loads(subprocess.check_output(["node", "-e", _js], text=True))
+    _slug2ig = {g.get("slug"): g.get("ig") for g in _d["G"]}
+    for _m in _d["M"]:
+        MEMBERS_BY_IG.setdefault(_slug2ig.get(_m.get("group")), []).append(_m)
 E = lambda s: html.escape(str(s), quote=True)
 def slug(g):
     base = (g.get("ig") or g["name"]).lower()
@@ -38,7 +46,7 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 
 .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
 .gcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gc,#e2edf2);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
-.gava{width:56px;height:56px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:900;font-size:20px;position:relative;overflow:hidden;color:var(--soft)}
+.gava{width:56px;height:56px;border-radius:50%;background:var(--gc,var(--bg));display:grid;place-items:center;font-weight:900;font-size:20px;position:relative;overflow:hidden;color:#fff}
 .gava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gcard h3{font-size:17px;line-height:1.4}.g-jp{color:var(--soft);font-size:13px}.g-ig{color:var(--sky);font-size:13.5px;font-weight:700}
 .g-tags span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px 4px 2px 0;font-size:12.5px}
@@ -118,9 +126,21 @@ for g in GR:
         ig_url = f'https://www.instagram.com/{E(g["ig"])}/'
         ig_html = f'''<div class="card"><h2>Instagram 最新帖文</h2><p class="meta">@{E(g["ig"])} · 官方 Instagram 嵌入</p><div class="ig-embed" data-ig-embed><blockquote class="instagram-media" data-instgrm-permalink="{ig_url}" data-instgrm-version="14"><a href="{ig_url}" target="_blank" rel="noopener">在 Instagram 查看 @{E(g["ig"])}</a></blockquote></div><a class="btn ghost" href="{ig_url}" target="_blank" rel="noopener">前往 Instagram</a></div>
 <script>(function(){{var box=document.querySelector('[data-ig-embed]');if(!box)return;function load(){{if(window.instgrm&&window.instgrm.Embeds){{window.instgrm.Embeds.process();return;}}var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=function(){{if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process();}};document.body.appendChild(s);}}if('IntersectionObserver' in window){{var io=new IntersectionObserver(function(es){{es.forEach(function(e){{if(e.isIntersecting){{io.disconnect();load();}}}});}},{{rootMargin:'600px 0px'}});io.observe(box);}}else{{load();}}}})();</script>'''
+    _mem = MEMBERS_BY_IG.get(g.get("ig"), [])
+    members_html = ""
+    if _mem:
+        _items = "".join(
+            f'<div style="display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)">'
+            f'<div style="width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:22px;background:{E(m.get("grad","var(--bg)"))}">{E(m.get("emoji",""))}</div>'
+            f'<div><b>{E(m.get("name",""))}</b> <span class="meta">{E(m.get("romaji",""))}</span><br>'
+            f'<span class="meta">{" · ".join(E(x) for x in [m.get("colorName",""), m.get("grade",""), m.get("club",""), ("生日 "+m["birthday"]) if m.get("birthday") else ""] if x)}</span>'
+            + (f'<br><a href="https://www.instagram.com/{E(m["ig"])}/" target="_blank" rel="noopener">@{E(m["ig"])}</a>' if m.get("ig") else "")
+            + "</div></div>" for m in _mem)
+        members_html = f'<div class="card"><h2>成員名單</h2><p class="meta">已核實 {len(_mem)} 位成員。</p>{_items}</div>'
     body = f"""<h1>{E(g['name'])}</h1><p class="meta">{E(g.get('jp',''))}</p>
 <div class="card"><p>{E(g.get('note',''))}</p><p>{''.join(f'<span class="chip">{E(t)}</span>' for t in g.get('tags',[]))}</p>{ig}
 <a class="btn ghost" href="/groups/">返回團體檔案</a></div>
+{members_html}
 {vid_html}
 {ig_html}
 {'<h2>相關演出</h2><div class="list">'+show_list+'</div>' if shows else ''}"""
