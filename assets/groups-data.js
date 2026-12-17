@@ -1,5 +1,5 @@
 /* CHIKA SCENE 團體／成員唯讀資料（來源：團體官方公開帳號；成員核實日期 2026-12-18，阮梅收集）
-   成員名單逐團核實中：部分團體名單未齊、成員 IG／出道時間／履歷待逐團開團體主頁補核，不編造。 */
+   成員名單逐團核實中：第 1 批（MONOCHROME／Kaleidoscope／CELESTIA／YAKOBOKU，阮梅 2026-12-18 官方核實）已更新應援色、生日與成員 IG；加入日期官方未公布者不顯示，其餘團體待逐批補核，不編造。 */
 window.CHIKA_GROUPS = [
   {
     "slug": "yakoboku",
@@ -806,7 +806,7 @@ window.CHIKA_MEMBERS = [
   {
     "slug": "kawashima-sakura",
     "group": "yakoboku",
-    "name": "川島 さくら",
+    "name": "川島 桜",
     "romaji": "Kawashima Sakura",
     "emoji": "🌸",
     "color": "#6fc3a5",
@@ -856,7 +856,7 @@ window.CHIKA_MEMBERS = [
     "emoji": "白",
     "initial": "白",
     "color": "#5d7d99",
-    "colorName": "白色",
+    "colorName": "白",
     "grad": "linear-gradient(140deg,#5d7d99,#33506b)",
     "birthday": "",
     "club": "",
@@ -873,14 +873,14 @@ window.CHIKA_MEMBERS = [
     "emoji": "ひ",
     "initial": "ひ",
     "color": "#5d7d99",
-    "colorName": "淡紫色",
+    "colorName": "紫",
     "grad": "linear-gradient(140deg,#5d7d99,#33506b)",
     "birthday": "",
     "club": "",
     "grade": "",
     "quote": "",
     "ig": "mono_hinako",
-    "note": "淡紫色擔當；亦兼任薄明 HAKUMEI 成員"
+    "note": "紫色擔當；兼任薄明 HAKUMEI 成員"
   }
   ,{
     "slug": "mono-yura",
@@ -890,14 +890,14 @@ window.CHIKA_MEMBERS = [
     "emoji": "優",
     "initial": "優",
     "color": "#5d7d99",
-    "colorName": "淺粉紅",
+    "colorName": "粉",
     "grad": "linear-gradient(140deg,#5d7d99,#33506b)",
-    "birthday": "",
+    "birthday": "11 月 15 日",
     "club": "",
     "grade": "",
     "quote": "",
     "ig": "mono_yura",
-    "note": "淺粉紅擔當"
+    "note": "粉色擔當"
   }
   ,{
     "slug": "mono-fufu",
@@ -907,14 +907,14 @@ window.CHIKA_MEMBERS = [
     "emoji": "ふ",
     "initial": "ふ",
     "color": "#5d7d99",
-    "colorName": "粉藍色",
+    "colorName": "水藍",
     "grad": "linear-gradient(140deg,#5d7d99,#33506b)",
     "birthday": "",
     "club": "",
     "grade": "",
     "quote": "",
     "ig": "mono_fufu",
-    "note": "粉藍色擔當"
+    "note": "水藍色擔當"
   }
   ,{
     "slug": "mono-nanase-770",
@@ -924,7 +924,7 @@ window.CHIKA_MEMBERS = [
     "emoji": "な",
     "initial": "な",
     "color": "#5d7d99",
-    "colorName": "綠色",
+    "colorName": "綠",
     "grad": "linear-gradient(140deg,#5d7d99,#33506b)",
     "birthday": "",
     "club": "",
@@ -941,31 +941,31 @@ window.CHIKA_MEMBERS = [
     "emoji": "白",
     "initial": "白",
     "color": "#f2a3c0",
-    "colorName": "紫色",
+    "colorName": "紫",
     "grad": "linear-gradient(140deg,#f2a3c0,#e26d9c)",
     "birthday": "",
     "club": "",
     "grade": "",
     "quote": "",
     "ig": "mizore_owo",
-    "note": "紫色擔當；亦以 SOLO 活動（@daten_stars 相關）"
+    "note": "紫色擔當；亦以 SOLO 活動（@daten_stars 相關）；現行體制名單待官方成員介紹帖確認"
   }
   ,{
     "slug": "mai2---na",
     "group": "kaleidoscope",
-    "name": "奈鬼羅米米／マイマイ MaiMai",
+    "name": "奈鬼羅マイマイ MaiMai",
     "romaji": "",
     "emoji": "奈",
     "initial": "奈",
     "color": "#f2a3c0",
-    "colorName": "綠色",
+    "colorName": "淺蔥色",
     "grad": "linear-gradient(140deg,#f2a3c0,#e26d9c)",
     "birthday": "",
     "club": "",
     "grade": "",
     "quote": "",
     "ig": "mai2._.na",
-    "note": "綠色擔當；vlog 稱「米米」"
+    "note": "淺蔥色擔當"
   }
   ,{
     "slug": "-sayu-kaleidoscope",
@@ -992,14 +992,14 @@ window.CHIKA_MEMBERS = [
     "emoji": "瑠",
     "initial": "瑠",
     "color": "#f2a3c0",
-    "colorName": "白色",
+    "colorName": "白",
     "grad": "linear-gradient(140deg,#f2a3c0,#e26d9c)",
     "birthday": "",
     "club": "",
     "grade": "",
     "quote": "",
-    "ig": "banira.sasazuka",
-    "note": "白色擔當；vlog 稱「香草」"
+    "ig": "_banira.kaleidoscope",
+    "note": "白色擔當"
   }
   ,{
     "slug": "kaleidoscope-info-m5",
@@ -1009,14 +1009,14 @@ window.CHIKA_MEMBERS = [
     "emoji": "音",
     "initial": "音",
     "color": "#f2a3c0",
-    "colorName": "粉色",
+    "colorName": "粉",
     "grad": "linear-gradient(140deg,#f2a3c0,#e26d9c)",
     "birthday": "",
     "club": "",
     "grade": "",
     "quote": "",
     "ig": "",
-    "note": "粉色擔當；vlog「夢夢」@Iwtsing 與本名對應待核實，不列入"
+    "note": "粉色擔當；成員 IG 待官方核實；現行體制名單待官方成員介紹帖確認"
   }
   ,{
     "slug": "mirai-i-",
@@ -1026,14 +1026,31 @@ window.CHIKA_MEMBERS = [
     "emoji": "狐",
     "initial": "狐",
     "color": "#f2a3c0",
-    "colorName": "橙色",
+    "colorName": "橙",
     "grad": "linear-gradient(140deg,#f2a3c0,#e26d9c)",
     "birthday": "",
     "club": "",
     "grade": "",
     "quote": "",
-    "ig": "mirai.i_",
-    "note": "橙色擔當；另有 @mirai.i_kaleidoscope"
+    "ig": "",
+    "note": "橙色擔當；成員 IG 待官方核實"
+  }
+  ,{
+    "slug": "amu-kaleidoscope",
+    "group": "kaleidoscope",
+    "name": "月咲あむ Amu",
+    "romaji": "",
+    "emoji": "月",
+    "initial": "月",
+    "color": "#f2a3c0",
+    "colorName": "淺紫",
+    "grad": "linear-gradient(140deg,#f2a3c0,#e26d9c)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "amu.kaleidoscope",
+    "note": "淺紫色擔當；8 代新成員（官方 8 代公式寫真帖 2026-11-17）"
   }
   ,{
     "slug": "hanamaru-ai",
@@ -4879,15 +4896,15 @@ window.CHIKA_MEMBERS = [
   }
   ,{
     "slug": "momosaki-celestia",
-    "group": "celestia-info",
-    "name": "聖咲 モモキ",
+    "group": "celestia",
+    "name": "聖咲モモキ",
     "romaji": "",
     "emoji": "聖",
     "initial": "聖",
-    "color": "#8d7fc4",
-    "colorName": "",
+    "color": "#99CFFF",
+    "colorName": "天使の涙（水）",
     "grad": "linear-gradient(140deg,#8d7fc4,#5f4f9e)",
-    "birthday": "",
+    "birthday": "4 月 14 日",
     "club": "",
     "grade": "",
     "quote": "",
@@ -4896,15 +4913,15 @@ window.CHIKA_MEMBERS = [
   }
   ,{
     "slug": "nonno-celestia",
-    "group": "celestia-info",
-    "name": "苔花 のんの",
+    "group": "celestia",
+    "name": "苔花のんの",
     "romaji": "",
     "emoji": "苔",
     "initial": "苔",
-    "color": "#8d7fc4",
-    "colorName": "",
+    "color": "#FFFFFF",
+    "colorName": "白",
     "grad": "linear-gradient(140deg,#8d7fc4,#5f4f9e)",
-    "birthday": "",
+    "birthday": "9 月 10 日",
     "club": "",
     "grade": "",
     "quote": "",
@@ -4913,15 +4930,15 @@ window.CHIKA_MEMBERS = [
   }
   ,{
     "slug": "m1o-celestia",
-    "group": "celestia-info",
-    "name": "姫川 みお",
+    "group": "celestia",
+    "name": "姫川みお",
     "romaji": "",
     "emoji": "姫",
     "initial": "姫",
-    "color": "#8d7fc4",
-    "colorName": "",
+    "color": "#FF1493",
+    "colorName": "薔薇",
     "grad": "linear-gradient(140deg,#8d7fc4,#5f4f9e)",
-    "birthday": "",
+    "birthday": "5 月 27 日",
     "club": "",
     "grade": "",
     "quote": "",
@@ -4930,15 +4947,15 @@ window.CHIKA_MEMBERS = [
   }
   ,{
     "slug": "raku-celestia",
-    "group": "celestia-info",
-    "name": "姫狩 らく",
+    "group": "celestia",
+    "name": "姫狩らく",
     "romaji": "",
     "emoji": "姫",
     "initial": "姫",
-    "color": "#8d7fc4",
-    "colorName": "",
+    "color": "#FF99C4",
+    "colorName": "苺ミルク",
     "grad": "linear-gradient(140deg,#8d7fc4,#5f4f9e)",
-    "birthday": "",
+    "birthday": "3 月 2 日",
     "club": "",
     "grade": "",
     "quote": "",
@@ -4947,7 +4964,7 @@ window.CHIKA_MEMBERS = [
   }
   ,{
     "slug": "mirai---fbi",
-    "group": "fbi-idolinfo",
+    "group": "fbi",
     "name": "月神未來 Mirai",
     "romaji": "",
     "emoji": "月",
@@ -4964,7 +4981,7 @@ window.CHIKA_MEMBERS = [
   }
   ,{
     "slug": "416-fbi",
-    "group": "fbi-idolinfo",
+    "group": "fbi",
     "name": "兔咲星瑠 せいる",
     "romaji": "",
     "emoji": "兔",
@@ -4981,7 +4998,7 @@ window.CHIKA_MEMBERS = [
   }
   ,{
     "slug": "ching---fbi",
-    "group": "fbi-idolinfo",
+    "group": "fbi",
     "name": "啊晴 はるみ",
     "romaji": "",
     "emoji": "啊",
