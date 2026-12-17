@@ -422,8 +422,8 @@ section[id]{scroll-margin-top:84px}
         </div>
         <div class="stats">
           <div class="stat"><b id="statEvents">–</b><span>近期演出</span></div>
-          <div class="stat"><b id="statGroups">–</b><span>收錄團體</span></div>
-          <div class="stat"><b id="statDance">–</b><span>收錄翻唱舞團</span></div>
+          <div class="stat"><b id="statGroups">–</b><span>Idol 團體</span></div>
+          <div class="stat"><b id="statDance">–</b><span>翻唱團體</span></div>
           <div class="stat"><b id="statUpdated">12/18</b><span>最後核實</span></div>
         </div>
       </div>
@@ -1425,7 +1425,7 @@ $$(".reveal").forEach(el => io.observe(el));
 
 /* ============ 初始化 ============ */
 $("#statEvents").innerHTML = EVENTS.filter(ev =>!isPast(ev)).length + "<i>場</i>";
-$("#statGroups").innerHTML = GROUPS.length + "<i>團</i>";
+$("#statGroups").innerHTML = GROUPS.filter(g=>!g.tags.includes("翻唱舞團")).length + "<i>團</i>";
 $("#statDance").innerHTML = GROUPS.filter(g=>g.tags.includes("翻唱舞團")).length + "<i>團</i>";
 const _du = DATA_UPDATED.split("-");
 $("#statUpdated").textContent = Number(_du[1]) + "/" + Number(_du[2]);
