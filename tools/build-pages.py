@@ -58,9 +58,10 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 .fchip{padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;font:inherit;margin-right:8px}
 .fchip.on{background:var(--ink);color:#fff}
 @media(max-width:760px){.ggrid{grid-template-columns:1fr}}
+.nav .logo{display:flex;align-items:center;gap:11px}.logo-mark{width:34px;height:34px;border-radius:50%;flex:none;position:relative;background:conic-gradient(from 210deg,#7fc8db,#f2a3c0,#8fd3bd,#7fc8db);box-shadow:0 8px 24px -12px rgba(46,110,140,.25)}.logo-mark::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}.logo small{display:block;font-size:9px;letter-spacing:.2em;white-space:nowrap;color:#93a7b5;font-weight:700}
 .ig-embed{min-height:120px;display:flex;justify-content:center;margin:14px 0}.ig-embed .instagram-media{max-width:540px!important;width:100%!important;margin:0 auto!important}
 """
-def page(path, title, desc, body, og_type="website", extra="", logo=False):
+def page(path, title, desc, body, og_type="website", extra="", logo=True):
     url = f"https://chikascene.com{path}"
     doc = f"""<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
