@@ -433,17 +433,17 @@ section[id]{scroll-margin-top:84px}
           <span class="sparkle" style="top:30%;left:44%;font-size:14px;animation-delay:.7s">✦</span>
           <span class="sparkle" style="top:12%;left:66%;font-size:16px;animation-delay:1.3s">✦</span>
           <div class="poster-inner">
-            <span class="poster-tag">跨年焦點 ✦ COUNTDOWN</span>
-            <div class="poster-vert">年越しライブ</div>
-            <h2>PoP Star<br>New Year Countdown<br>Party 2027</h2>
-            <p class="p-meta"><b>12月31日（四）22:00 開場 / 22:30 開演</b><br>CHAMAME 茶豆 · 牛頭角<br>早鳥 $220（12/20 前）· 普通 $250 · 當日 $300，另加 1 Drink $20</p>
+            <span class="poster-tag">生誕祭焦點 ✦ BIRTHDAY LIVE</span>
+            <div class="poster-vert">ボロ兎の贈りもの</div>
+            <h2>有栖キリ2026生誕祭<br>「ボロ兎の贈りもの」</h2>
+            <p class="p-meta"><b>1月16日（六）18:00 開場 / 18:30 開演</b><br>CHAMAME 茶豆 · 牛頭角<br>女性 $170 · 普通 $200 · VIP $520，另加 1 Drink $20</p>
             <div class="countdown" id="countdown">
               <div class="cd"><b data-cd="d">–</b><span>DAYS</span></div>
               <div class="cd"><b data-cd="h">–</b><span>HOURS</span></div>
               <div class="cd"><b data-cd="m">–</b><span>MINS</span></div>
               <div class="cd"><b data-cd="s">–</b><span>SECS</span></div>
             </div>
-            <button class="btn btn-sakura" data-open-event="popstar-countdown">查看陣容與票價 →</button>
+            <button class="btn btn-sakura" data-open-event="arisukiri-birthday-0116">查看陣容與票價 →</button>
           </div>
         </div>
       </div>
@@ -1406,7 +1406,7 @@ renderEvents();
 
 /* ============ 倒數 / 跑馬燈 / 進場動畫 ============ */
 function tickCountdown(){
-const target = new Date("2026-12-31T22:30:00+08:00");
+const target = new Date("2027-01-16T18:30:00+08:00");
 let diff = Math.max(0, target - new Date());
 const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24,
 m = Math.floor(diff / 6e4) % 60, s = Math.floor(diff / 1e3) % 60;
