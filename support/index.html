@@ -23,13 +23,13 @@
 .stick.used{opacity:.55}
 .stick b{font-size:20px}
 .stick span{display:block;color:var(--ink-soft);font-size:13.5px;line-height:1.8;margin-top:4px}
-.vote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-.vote-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+.vote-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.vote-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--paper);display:flex;flex-direction:column;gap:4px}
 .vote-card.voted{border-color:var(--sakura);background:#fdf3f7}
-.vote-card .ava{width:48px;height:48px;font-size:20px;margin-bottom:6px}
-.vote-card h3{font-size:16px;font-weight:900;line-height:1.45}
-.vote-card p{font-size:13px;color:var(--ink-soft);line-height:1.75}
-.stick-btn{margin-top:auto;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:14px;padding:11px 18px;border-radius:999px;background:linear-gradient(120deg,var(--sakura-deep),#ef8fb6);color:#fff}
+.vote-card .ava{width:40px;height:40px;font-size:18px;margin-bottom:4px}
+.vote-card h3{font-size:15px;font-weight:900;line-height:1.4}
+.vote-card p{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+.stick-btn{margin-top:auto;border:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:13.5px;padding:9px 14px;white-space:nowrap;border-radius:999px;background:linear-gradient(120deg,var(--sakura-deep),#ef8fb6);color:#fff}
 .stick-btn.sky{background:linear-gradient(120deg,var(--sky-deep),#3aa7c4)}
 .stick-btn:disabled{background:#dbe7ee;color:var(--ink-faint);cursor:not-allowed}
 .demo-note{font-size:13px;font-weight:700;color:#9a6b1e;background:#fdf3e3;border:1px solid #f3e2bd;border-radius:14px;padding:12px 16px;line-height:1.85;margin-top:14px}
@@ -42,10 +42,14 @@
 .rank-row .num{margin-left:auto;color:var(--ink-faint);font-weight:700;font-size:13px}
 .record{font-size:14px;color:var(--ink-soft);line-height:2}
 .reset{margin-top:18px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--ink-faint);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.fchip-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.fchip{padding:9px 18px;border-radius:999px;border:1.5px solid #f0c9da;background:linear-gradient(140deg,#fde8f1,#e3f0fb 60%,#e2f5ee);color:#7a4460;font-weight:800;cursor:pointer;font-family:inherit;font-size:14.5px;transition:filter .2s ease,box-shadow .2s ease}
+.fchip:hover{filter:brightness(1.03)}
+.fchip.on{background:linear-gradient(135deg,#e26d9c,#2e8aa5);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(226,109,156,.28)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:13px 22px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:900px){.vote-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.vote-grid,.sticks,.rank-cols{grid-template-columns:1fr}.panel{padding:24px 18px}}
+@media(max-width:900px){.vote-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.vote-grid{grid-template-columns:repeat(2,1fr);gap:10px}.sticks,.rank-cols{grid-template-columns:1fr}.panel{padding:20px 14px}.vote-card{padding:12px;border-radius:14px}.vote-card .ava{width:36px;height:36px;font-size:16px;margin-bottom:2px}.vote-card h3{font-size:14px}.vote-card p{font-size:12px}.stick-btn{font-size:13px;padding:8px 10px}footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -68,6 +72,7 @@
 <section>
 <h2 class="sec">投團棒</h2>
 <p class="sub">選一個團體投出今日的團棒。團體名單來自團體官方公開帳號的核實資料。</p>
+<div class="fchip-row"><button class="fchip on" type="button" data-sfilter="all">全部</button><button class="fchip" type="button" data-sfilter="oshi">我推</button></div>
 <div class="vote-grid" id="groupGrid"></div>
 </section>
 
@@ -117,6 +122,8 @@ function load(){
   return s;
 }
 var S = load();
+var sfilter = "all";
+function oshiNames(){try{var a=JSON.parse(localStorage.getItem("chika-oshi")||"[]");return Array.isArray(a)?a:[];}catch(e){return [];}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function beacon(path){
   try{
@@ -143,13 +150,14 @@ function render(){
   document.getElementById("todayNote").textContent =
     (gUsed && iUsed) ? "今日 2 支應援棒已用完，明天香港時間午夜自動補滿。" :
     "今日還剩 "+((gUsed?0:1)+(iUsed?0:1))+" 支，香港時間午夜重置。";
-  document.getElementById("groupGrid").innerHTML = groups.length ? groups.map(function(g){
+  var glist = sfilter==="oshi" ? groups.filter(function(g){var o=oshiNames();return o.indexOf(g.name)>=0||o.indexOf(g.short)>=0;}) : groups;
+  document.getElementById("groupGrid").innerHTML = glist.length ? glist.map(function(g){
     var voted = S.groupVote === g.slug;
     return '<div class="vote-card'+(voted?" voted":"")+'">'+
       '<span class="ava" style="background:'+esc(g.color||"var(--sky)")+'">'+esc(g.initial||"✦")+'</span>'+
       '<h3>'+esc(g.short||g.name)+'</h3><p>'+esc(g.jp||"")+'</p>'+
       '<button class="stick-btn" type="button" data-vote-group="'+esc(g.slug)+'" '+(gUsed?"disabled":"")+' aria-pressed="'+voted+'">'+(voted?"今日已投":"投團棒")+'</button></div>';
-  }).join("") : '<div class="empty">團體資料載入中或暫時未能載入，請稍後再試。</div>';
+  }).join("") : (sfilter==="oshi" ? '<div class="empty">還沒有加入我推的團體，先到<a href="/groups/">團體檔案</a>按 ♡ 加入推し，再回來投團棒。</div>' : '<div class="empty">團體資料載入中或暫時未能載入，請稍後再試。</div>');
   document.getElementById("idolGrid").innerHTML = members.length ? members.map(function(m){
     var voted = S.idolVote === m.slug;
     var g = groupBySlug(m.group);
@@ -170,6 +178,8 @@ function render(){
   }).join("") : "還沒有應援紀錄，投出今日第一支應援棒吧。";
 }
 document.addEventListener("click",function(e){
+  var fb = e.target.closest("[data-sfilter]");
+  if(fb){sfilter=fb.getAttribute("data-sfilter");document.querySelectorAll("[data-sfilter]").forEach(function(x){x.classList.toggle("on",x===fb);});render();return;}
   var gb = e.target.closest("[data-vote-group]");
   if(gb && !S.groupVote){
     var slug = gb.getAttribute("data-vote-group");

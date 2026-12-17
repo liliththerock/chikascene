@@ -58,8 +58,9 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 .oshibtn{flex:1 1 auto;min-width:0;white-space:nowrap;padding:10px 4px;border-radius:999px;border:1px solid transparent;background:linear-gradient(135deg,#e26d9c,#2e8aa5);color:#fff;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;transition:filter .2s ease}
 .oshibtn.on{background:linear-gradient(120deg,#d14d82,#ef8fb6);color:#fff;border-color:transparent}
 .g-view{flex:none;white-space:nowrap;padding:10px 10px;border-radius:999px;border:1px solid transparent;background:#d9eaf6;font-weight:800;font-size:13px;color:#2b5a78;text-decoration:none;transition:background .2s ease}
-.fchip{padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;font:inherit;margin-right:8px}
-.fchip.on{background:var(--ink);color:#fff}
+.fchip{padding:9px 18px;border-radius:999px;border:1.5px solid #f0c9da;background:linear-gradient(140deg,#fde8f1,#e3f0fb 60%,#e2f5ee);color:#7a4460;font-weight:800;cursor:pointer;font-family:inherit;font-size:14.5px;margin:0;transition:filter .2s ease,box-shadow .2s ease}
+.fchip:hover{filter:brightness(1.03)}
+.fchip.on{background:linear-gradient(135deg,#e26d9c,#2e8aa5);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(226,109,156,.28)}
 @media(max-width:760px){.ggrid{grid-template-columns:1fr}}
 .nav .logo{display:flex;align-items:center;gap:11px}.logo-mark{width:34px;height:34px;border-radius:50%;flex:none;position:relative;background:conic-gradient(from 210deg,#7fc8db,#f2a3c0,#8fd3bd,#7fc8db);box-shadow:0 8px 24px -12px rgba(46,110,140,.25)}.logo-mark::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}.logo small{display:block;font-size:9px;letter-spacing:.2em;white-space:nowrap;color:#93a7b5;font-weight:700}
 .ig-embed{min-height:120px;display:flex;justify-content:center;margin:14px 0}.ig-embed .instagram-media{max-width:540px!important;width:100%!important;margin:0 auto!important}
@@ -312,7 +313,7 @@ def group_card(g):
             f'<a class="g-view" href="/groups/{slug(g)}/">獨立頁</a></div></article>')
 gr_list = "".join(group_card(g) for g in GR)
 gr_search = """<input id="gsearch" type="search" placeholder="搜尋團體…" autocomplete="off" style="width:100%;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;margin:8px 0 12px;background:#fff;color:var(--ink)">
-<div><button class="fchip on" data-gfilter="all">全部</button><button class="fchip" data-gfilter="idol">Idols</button><button class="fchip" data-gfilter="dance">翻唱舞團</button><button class="fchip" data-gfilter="oshi">我的推し</button><button class="fchip" data-gfilter="soon">近期有演出</button></div><p class="meta" id="gcount" style="margin-top:10px"></p><div id="gempty" class="card" style="display:none;text-align:center">這個條件下暫時沒有團體，換個篩選或搜尋試試。</div>"""
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"><button class="fchip on" data-gfilter="all">全部</button><button class="fchip" data-gfilter="idol">Idols</button><button class="fchip" data-gfilter="dance">翻唱舞團</button><button class="fchip" data-gfilter="oshi">我的推し</button><button class="fchip" data-gfilter="soon">近期有演出</button></div><p class="meta" id="gcount" style="margin-top:10px"></p><div id="gempty" class="card" style="display:none;text-align:center">這個條件下暫時沒有團體，換個篩選或搜尋試試。</div>"""
 # script 必須在團卡 DOM 之後，否則 data-oshi 按鈕綁不到事件（CEO 2026-12-18 回報按鈕沒反應）
 gr_script = """<script>
 var oshi=new Set(JSON.parse(localStorage.getItem("chika-oshi")||"[]"));
