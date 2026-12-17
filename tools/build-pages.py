@@ -54,10 +54,10 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 .gcard h3{font-size:17px;line-height:1.4}.g-jp{color:var(--soft);font-size:13px}.g-ig{font-size:13.5px;font-weight:700}.g-ig a{color:#b04a7d;text-decoration:underline}
 .g-tags span{display:inline-block;border-radius:999px;padding:4px 13px;margin:2px 4px 2px 0;font-size:12.5px;background:linear-gradient(135deg,#fde8f1,#e3f0fb)}
 .g-next{color:var(--soft);font-size:13.5px;flex:1}
-.g-foot{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.oshibtn{flex:1;white-space:nowrap;padding:11px 6px;border-radius:999px;border:1px solid transparent;background:linear-gradient(135deg,#e26d9c,#2e8aa5);color:#fff;font-weight:900;font-size:13.5px;cursor:pointer;font-family:inherit;transition:filter .2s ease}
+.g-foot{display:flex;gap:7px;margin-top:10px;flex-wrap:nowrap}
+.oshibtn{flex:1 1 auto;min-width:0;white-space:nowrap;padding:10px 4px;border-radius:999px;border:1px solid transparent;background:linear-gradient(135deg,#e26d9c,#2e8aa5);color:#fff;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;transition:filter .2s ease}
 .oshibtn.on{background:linear-gradient(120deg,#d14d82,#ef8fb6);color:#fff;border-color:transparent}
-.g-view{white-space:nowrap;padding:11px 13px;border-radius:999px;border:1px solid transparent;background:#d9eaf6;font-weight:800;font-size:13.5px;color:#2b5a78;text-decoration:none;transition:background .2s ease}
+.g-view{flex:none;white-space:nowrap;padding:10px 10px;border-radius:999px;border:1px solid transparent;background:#d9eaf6;font-weight:800;font-size:13px;color:#2b5a78;text-decoration:none;transition:background .2s ease}
 .fchip{padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;font:inherit;margin-right:8px}
 .fchip.on{background:var(--ink);color:#fff}
 @media(max-width:760px){.ggrid{grid-template-columns:1fr}}
