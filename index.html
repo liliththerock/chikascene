@@ -521,7 +521,8 @@ section[id]{scroll-margin-top:84px}
    未舉行場次 3 日或以上未再核實會轉色提示。每日更新只把當日真正逐場核實過的場次 verifiedAt 改為當日，
    不要整批一起改，否則過期場次會被掩蓋；新場次上架時填上架核實日。缺 verifiedAt 時以 DATA_UPDATED 兜底。 */
 const DATA_UPDATED = "2026-12-18";
-/* 海報不存站上：詳情抽屜嵌主辦方官方 IG 帖文，卡片用設計佔位（2026-12-18 CEO 定案，商業化前避侵權） */
+const POSTERS = new Set(["karnival-debut-1221","kyousou-2nd-1222","frontier-1227","momose-mizu-birthday-1230","kosaka-mirai-2nd-0107","momoi-pui-birthday-0108","mizore-birthday-0114","yakoboku-christmas-1224","arisukiri-birthday-0116","frontier-fiesta","popstar-countdown","popstar-mini20","celestia-1206"]);
+/* 首頁卡用已抓取海報圖（assets/events/，2026-12-18 CEO 定案沿用）；詳情抽屜保持嵌主辦方官方 IG 帖文 */
 const EVENTS = [
   {
     id:"karnival-debut-1221", title:"カーニバル初披露演出拼盤LIVE Vol.1「浴衣と花火、はじまりの夜」", organizer:"Karnival",
@@ -1022,7 +1023,7 @@ return `<article class="event ${past? "past": ""}">
 <div class="day">${d.getDate()}</div>
 <div class="ym">${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}（週${DOW_ZH[d.getDay()]}）</div>
 </div>
-<div class="thumb ${ev.thumb}"><span>${esc(ev.thumbText).replace(/\n/g,"<br>")}</span></div>
+${POSTERS.has(ev.id)? `<div class="thumb"><img src="assets/events/${ev.id}.jpg" alt="${esc(ev.title)} 宣傳海報" loading="lazy"></div>`: `<div class="thumb ${ev.thumb}"><span>${esc(ev.thumbText).replace(/\n/g,"<br>")}</span></div>`}
 <div class="ev-main">
 <div class="ev-top">
 ${statusPill(ev)}${deadlinePill(ev)}
