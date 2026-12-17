@@ -4877,4 +4877,123 @@ window.CHIKA_MEMBERS = [
     "ig": "",
     "note": "自述「常駐 cafe：Kaizoku House 二期生」；個人連結頁 https://lnk.bio/kwaikwai_maid.coser（該頁未列 IG handle）"
   }
+  ,{
+    "slug": "momosaki-celestia",
+    "group": "celestia-info",
+    "name": "聖咲 モモキ",
+    "romaji": "",
+    "emoji": "聖",
+    "initial": "聖",
+    "color": "#8d7fc4",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#8d7fc4,#5f4f9e)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "momosaki_celestia",
+    "note": "2026-12-06 新體制披露；官方全體アー写帖 2026-12-09"
+  }
+  ,{
+    "slug": "nonno-celestia",
+    "group": "celestia-info",
+    "name": "苔花 のんの",
+    "romaji": "",
+    "emoji": "苔",
+    "initial": "苔",
+    "color": "#8d7fc4",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#8d7fc4,#5f4f9e)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "nonno_celestia",
+    "note": "2026-12-06 新體制披露；官方全體アー写帖 2026-12-09"
+  }
+  ,{
+    "slug": "m1o-celestia",
+    "group": "celestia-info",
+    "name": "姫川 みお",
+    "romaji": "",
+    "emoji": "姫",
+    "initial": "姫",
+    "color": "#8d7fc4",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#8d7fc4,#5f4f9e)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "m1o_celestia",
+    "note": "2026-12-06 新體制披露；官方全體アー写帖 2026-12-09"
+  }
+  ,{
+    "slug": "raku-celestia",
+    "group": "celestia-info",
+    "name": "姫狩 らく",
+    "romaji": "",
+    "emoji": "姫",
+    "initial": "姫",
+    "color": "#8d7fc4",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#8d7fc4,#5f4f9e)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "raku_celestia",
+    "note": "2026-12-06 新體制披露；官方全體アー写帖 2026-12-09"
+  }
+  ,{
+    "slug": "mirai---fbi",
+    "group": "fbi-idolinfo",
+    "name": "月神未來 Mirai",
+    "romaji": "",
+    "emoji": "月",
+    "initial": "月",
+    "color": "#f0d48a",
+    "colorName": "紫色",
+    "grad": "linear-gradient(140deg,#f0d48a,#d9a94e)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "mirai._.fbi",
+    "note": "2026-11-28 新體制初披露；團體 bio 列名"
+  }
+  ,{
+    "slug": "416-fbi",
+    "group": "fbi-idolinfo",
+    "name": "兔咲星瑠 せいる",
+    "romaji": "",
+    "emoji": "兔",
+    "initial": "兔",
+    "color": "#f0d48a",
+    "colorName": "粉紅色",
+    "grad": "linear-gradient(140deg,#f0d48a,#d9a94e)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "416_fbi",
+    "note": "生日 6月18日；2026-03-01 新成員介紹帖"
+  }
+  ,{
+    "slug": "ching---fbi",
+    "group": "fbi-idolinfo",
+    "name": "啊晴 はるみ",
+    "romaji": "",
+    "emoji": "啊",
+    "initial": "啊",
+    "color": "#f0d48a",
+    "colorName": "黃色",
+    "grad": "linear-gradient(140deg,#f0d48a,#d9a94e)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "ching._.fbi",
+    "note": "生日 10月10日；智力擔當；團體 bio 列名"
+  }
 ];
