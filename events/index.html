@@ -24,21 +24,22 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 .vid-badge{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:800;margin-right:8px}
 
 .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
-/* 團卡合併版（CEO 2026-12-18 批准）：白底＋粉彩漸層彩色框＋hover 動效，主按鈕粉藍漸層 */
-.gcard{border:2.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f2a3c0,#a8d8ea 52%,#a8e6cf) border-box;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 10px rgba(46,138,165,.07);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,background .28s ease;will-change:transform}
-@media(hover:hover) and (pointer:fine){.gcard:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(226,109,156,.20),0 6px 16px rgba(46,138,165,.16);background:linear-gradient(#fff,#fff) padding-box,linear-gradient(315deg,#e26d9c,#5fb4d6 52%,#4fc9a8) border-box}.gcard:hover .gava{transform:scale(1.06) rotate(-3deg)}.oshibtn:hover{filter:brightness(1.06)}.g-view:hover{background:#c9e2f4}}
+/* 團卡方案 C（CEO 2026-12-18）：粉彩漸層底（全卡同一漸層）＋hover 動效，主按鈕粉藍漸層 */
+.gcard{border:1px solid rgba(33,48,62,.06);background:linear-gradient(140deg,#fde8f1,#e3f0fb 55%,#e2f5ee);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 10px rgba(46,138,165,.07);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,background .28s ease;will-change:transform}
+@media(hover:hover) and (pointer:fine){.gcard:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(226,109,156,.20),0 6px 16px rgba(46,138,165,.16);background:linear-gradient(140deg,#fbdce9,#d3e7f8 55%,#d2f0e2)}.gcard:hover .gava{transform:scale(1.06) rotate(-3deg)}.oshibtn:hover{filter:brightness(1.06)}.g-view:hover{background:#c9e2f4}}
 @media(prefers-reduced-motion:reduce){.gcard,.gava,.oshibtn,.g-view{transition:none}.gcard:hover{transform:none}}
 .gava{width:56px;height:56px;border-radius:50%;background:var(--gc,var(--bg));display:grid;place-items:center;font-weight:900;font-size:20px;position:relative;overflow:hidden;color:#fff;transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .gava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gcard h3{font-size:17px;line-height:1.4}.g-jp{color:var(--soft);font-size:13px}.g-ig{font-size:13.5px;font-weight:700}.g-ig a{color:#b04a7d;text-decoration:underline}
-.g-tags span{display:inline-block;border-radius:999px;padding:4px 13px;margin:2px 4px 2px 0;font-size:12.5px;background:linear-gradient(135deg,#fde8f1,#e3f0fb)}
+.g-tags span{display:inline-block;border-radius:999px;padding:4px 13px;margin:2px 4px 2px 0;font-size:12.5px;background:rgba(255,255,255,.65)}
 .g-next{color:var(--soft);font-size:13.5px;flex:1}
-.g-foot{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.oshibtn{flex:1;white-space:nowrap;padding:11px 6px;border-radius:999px;border:1px solid transparent;background:linear-gradient(135deg,#e26d9c,#2e8aa5);color:#fff;font-weight:900;font-size:13.5px;cursor:pointer;font-family:inherit;transition:filter .2s ease}
+.g-foot{display:flex;gap:7px;margin-top:10px;flex-wrap:nowrap}
+.oshibtn{flex:1 1 auto;min-width:0;white-space:nowrap;padding:10px 4px;border-radius:999px;border:1px solid transparent;background:linear-gradient(135deg,#e26d9c,#2e8aa5);color:#fff;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;transition:filter .2s ease}
 .oshibtn.on{background:linear-gradient(120deg,#d14d82,#ef8fb6);color:#fff;border-color:transparent}
-.g-view{white-space:nowrap;padding:11px 13px;border-radius:999px;border:1px solid transparent;background:#d9eaf6;font-weight:800;font-size:13.5px;color:#2b5a78;text-decoration:none;transition:background .2s ease}
-.fchip{padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;cursor:pointer;font:inherit;margin-right:8px}
-.fchip.on{background:var(--ink);color:#fff}
+.g-view{flex:none;white-space:nowrap;padding:10px 10px;border-radius:999px;border:1px solid transparent;background:#d9eaf6;font-weight:800;font-size:13px;color:#2b5a78;text-decoration:none;transition:background .2s ease}
+.fchip{padding:9px 18px;border-radius:999px;border:1.5px solid #f0c9da;background:linear-gradient(140deg,#fde8f1,#e3f0fb 60%,#e2f5ee);color:#7a4460;font-weight:800;cursor:pointer;font-family:inherit;font-size:14.5px;margin:0;transition:filter .2s ease,box-shadow .2s ease}
+.fchip:hover{filter:brightness(1.03)}
+.fchip.on{background:linear-gradient(135deg,#e26d9c,#2e8aa5);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(226,109,156,.28)}
 @media(max-width:760px){.ggrid{grid-template-columns:1fr}}
 .nav .logo{display:flex;align-items:center;gap:11px}.logo-mark{width:34px;height:34px;border-radius:50%;flex:none;position:relative;background:conic-gradient(from 210deg,#7fc8db,#f2a3c0,#8fd3bd,#7fc8db);box-shadow:0 8px 24px -12px rgba(46,110,140,.25)}.logo-mark::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}.logo small{display:block;font-size:9px;letter-spacing:.2em;white-space:nowrap;color:#93a7b5;font-weight:700}
 .ig-embed{min-height:120px;display:flex;justify-content:center;margin:14px 0}.ig-embed .instagram-media{max-width:540px!important;width:100%!important;margin:0 auto!important}
@@ -111,7 +112,7 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 </article><article class="event">
 <div class="dateblock"><div class="dow">火曜日</div><div class="day">22</div><div class="ym">2026.12（週二）</div></div>
 <div class="thumb"><img src="/assets/events/kyousou-2nd-1222.jpg" alt="【The RHAPSODY : II】狂想セレナーデ 二周年 ONE MAN LIVE 宣傳海報" loading="lazy"></div>
-<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-deadline">預售截止倒數：剩 4 日 2 小時（12/21 23:59）</span><span class="pill pill-open">場地公開</span></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-deadline">預售截止倒數：剩 4 日 1 小時（12/21 23:59）</span><span class="pill pill-open">場地公開</span></div>
 <h3>【The RHAPSODY : II】狂想セレナーデ 二周年 ONE MAN LIVE</h3>
 <div class="ev-meta"><span>🕐 <b>19:00</b> 開場 · <b>19:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 狂想 Serenade（Initial&#x27;Ks）</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
 <div class="lineup"><span class="lchip">狂想 Serenade</span><span class="lchip">Itamiito（O.A.）</span></div></div>
@@ -120,7 +121,7 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 </article><article class="event">
 <div class="dateblock"><div class="dow">木曜日</div><div class="day">24</div><div class="ym">2026.12（週四）</div></div>
 <div class="thumb"><img src="/assets/events/yakoboku-christmas-1224.jpg" alt="YAKOBOKU主催「学園祭・クリスマスイブの約束」 宣傳海報" loading="lazy"></div>
-<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-deadline">預售截止倒數：剩 6 日 2 小時（12/23 23:59）</span><span class="pill pill-mail">地址電郵通知</span></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-deadline">預售截止倒數：剩 6 日 1 小時（12/23 23:59）</span><span class="pill pill-mail">地址電郵通知</span></div>
 <h3>YAKOBOKU主催「学園祭・クリスマスイブの約束」</h3>
 <div class="ev-meta"><span>🕐 <b>18:30</b> 開場 · <b>19:00</b> 開演</span><span>📍 <b>旺角區（地址電郵通知）</b></span><span>主辦 YAKOBOKU</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
 <div class="lineup"><span class="lchip">YAKOBOKU</span><span class="lchip">花丸 HANAMARU</span><span class="lchip">Kaleidoscope</span><span class="lchip">M.A.D</span></div></div>
@@ -136,15 +137,6 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 <div class="ev-side"><div class="price">票價由<b> $140</b> 起<span class="drink">另加 1 Drink $20</span></div>
 <div class="ev-btns"><a class="btn btn-ghost" href="/events/frontier-1227/">詳情</a><a class="btn btn-ghost" href="/events/frontier-1227/">獨立頁</a><span><a class="btn btn-ghost" href="https://www.instagram.com/girls_in__the_frontier/" target="_blank" rel="noopener">到主辦方 IG 報名</a><div class="book-note">將前往主辦方頁面完成報名</div></span></div></div>
 </article><article class="event">
-<div class="dateblock"><div class="dow">水曜日</div><div class="day">30</div><div class="ym">2026.12（週三）</div></div>
-<div class="thumb"><img src="/assets/events/momose-mizu-birthday-1230.jpg" alt="百瀬みず初生誕祭 2026「まるで天使」 宣傳海報" loading="lazy"></div>
-<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-deadline">預售截止倒數：剩 12 日 2 小時（12/29 23:59）</span><span class="pill pill-open">場地公開</span></div>
-<h3>百瀬みず初生誕祭 2026「まるで天使」</h3>
-<div class="ev-meta"><span>🕐 <b>19:00</b> 開場 · <b>19:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 百瀬みず（結局地獄）</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
-<div class="lineup"><span class="lchip">結局地獄</span><span class="lchip">Ks♡ME</span><span class="lchip">Destinee</span><span class="lchip">Tokoyami</span><span class="lchip">FOOLWISH</span><span class="lchip">Synchro Soul</span><span class="lchip">CELESTIA</span><span class="lchip">ピュア恋物語</span><span class="lchip">儚月テレパシー</span><span class="lchip">KOORI</span><span class="lchip">RINKI</span></div></div>
-<div class="ev-side"><div class="price">票價由<b> $220</b> 起<span class="drink">另加 1 Drink $20</span></div>
-<div class="ev-btns"><a class="btn btn-ghost" href="/events/momose-mizu-birthday-1230/">詳情</a><a class="btn btn-ghost" href="/events/momose-mizu-birthday-1230/">獨立頁</a><span><a class="btn btn-sakura" href="https://forms.gle/wAdRjBVe8LaAf7ev5" target="_blank" rel="noopener">立即預約</a></span></div></div>
-</article><article class="event">
 <div class="dateblock"><div class="dow">木曜日</div><div class="day">31</div><div class="ym">2026.12（週四）</div></div>
 <div class="thumb"><img src="/assets/events/frontier-fiesta.jpg" alt="FRONTiER FiESTA 宣傳海報" loading="lazy"></div>
 <div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-mail">地址電郵通知</span></div>
@@ -156,7 +148,7 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 </article><article class="event">
 <div class="dateblock"><div class="dow">木曜日</div><div class="day">31</div><div class="ym">2026.12（週四）</div></div>
 <div class="thumb"><img src="/assets/events/popstar-countdown.jpg" alt="PoP Star New Year Countdown Party 2027 宣傳海報" loading="lazy"></div>
-<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/20</span><span class="pill pill-deadline">早鳥截止倒數：剩 3 日 2 小時（12/20 23:59）</span><span class="pill pill-open">場地公開</span></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/20</span><span class="pill pill-deadline">早鳥截止倒數：剩 3 日 1 小時（12/20 23:59）</span><span class="pill pill-open">場地公開</span></div>
 <h3>PoP Star New Year Countdown Party 2027</h3>
 <div class="ev-meta"><span>🕐 <b>22:00</b> 開場 · <b>22:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 PoP Star Production</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
 <div class="lineup"><span class="lchip">Sentimental Kiss</span><span class="lchip">Harmonic Rhythm</span><span class="lchip">Paradise</span><span class="lchip">Diavolo</span><span class="lchip">Étoile Polaire</span><span class="lchip">00ピクセル</span><span class="lchip">Nexit!</span><span class="lchip">栞クローバー Shiori Clover</span><span class="lchip">毒花バレット</span><span class="lchip">MUSUBI</span><span class="lchip">Please Wait あ Moment</span><span class="lchip">おそい犬</span></div></div>
@@ -174,7 +166,7 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 </article><article class="event">
 <div class="dateblock"><div class="dow">木曜日</div><div class="day">7</div><div class="ym">2027.01（週四）</div></div>
 <div class="thumb"><img src="/assets/events/kosaka-mirai-2nd-0107.jpg" alt="《The Tryrannical Maidel》狐坂みらい 2周年 LIVE 宣傳海報" loading="lazy"></div>
-<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/24</span><span class="pill pill-deadline">早鳥截止倒數：剩 7 日 2 小時（12/24 23:59）</span><span class="pill pill-open">場地公開</span></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/24</span><span class="pill pill-deadline">早鳥截止倒數：剩 7 日 1 小時（12/24 23:59）</span><span class="pill pill-open">場地公開</span></div>
 <h3>《The Tryrannical Maidel》狐坂みらい 2周年 LIVE</h3>
 <div class="ev-meta"><span>🕐 <b>19:00</b> 開場 · <b>19:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 狐坂みらい（Kaleidoscope）</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
 <div class="lineup"><span class="lchip">Kaleidoscope</span><span class="lchip">King Killer</span><span class="lchip">Karnival</span><span class="lchip">Chotto Crazy</span><span class="lchip">VERIMATE</span><span class="lchip">蜜蜜</span><span class="lchip">小心</span><span class="lchip">いちり</span><span class="lchip">茶鬼</span></div></div>
@@ -183,7 +175,7 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 </article><article class="event">
 <div class="dateblock"><div class="dow">金曜日</div><div class="day">8</div><div class="ym">2027.01（週五）</div></div>
 <div class="thumb"><img src="/assets/events/momoi-pui-birthday-0108.jpg" alt="Dawn of Doomsday — 桃井プイ 2027 生誕祭「終末の暁」 宣傳海報" loading="lazy"></div>
-<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/21</span><span class="pill pill-deadline">早鳥截止倒數：剩 4 日 2 小時（12/21 23:59）</span><span class="pill pill-open">場地公開</span></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/21</span><span class="pill pill-deadline">早鳥截止倒數：剩 4 日 1 小時（12/21 23:59）</span><span class="pill pill-open">場地公開</span></div>
 <h3>Dawn of Doomsday — 桃井プイ 2027 生誕祭「終末の暁」</h3>
 <div class="ev-meta"><span>🕐 <b>19:45</b> 開場 · <b>20:15</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 桃井プイ（白日夢 Hakuchuumu）</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
 <div class="lineup"><span class="lchip">白日夢 Hakuchuumu</span><span class="lchip">剣持無理（スパークル）</span><span class="lchip">木花開イブ（ピュア恋物語）</span><span class="lchip">Rua（Melty♡Glitch）</span><span class="lchip">Bella</span><span class="lchip">花見なる</span><span class="lchip">東風ゆきは</span><span class="lchip">高橋くみ</span><span class="lchip">ゆずき</span></div></div>
@@ -192,7 +184,7 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 </article><article class="event">
 <div class="dateblock"><div class="dow">木曜日</div><div class="day">14</div><div class="ym">2027.01（週四）</div></div>
 <div class="thumb"><img src="/assets/events/mizore-birthday-0114.jpg" alt="霙誕 2027【Indulge】永遠に子供扱いして 宣傳海報" loading="lazy"></div>
-<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/28</span><span class="pill pill-deadline">早鳥截止倒數：剩 11 日 2 小時（12/28 23:29）</span><span class="pill pill-open">場地公開</span></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/28</span><span class="pill pill-deadline">早鳥截止倒數：剩 11 日 0 小時（12/28 23:29）</span><span class="pill pill-open">場地公開</span></div>
 <h3>霙誕 2027【Indulge】永遠に子供扱いして</h3>
 <div class="ev-meta"><span>🕐 <b>19:00</b> 開場 · <b>19:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 霙（Initial&#x27;Ks）</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
 <div class="lineup"><span class="lchip">霙</span><span class="lchip">堕天✧スターズ</span><span class="lchip">狂想 Serenade</span><span class="lchip">Ks♡ME</span><span class="lchip">KN♡CK-KNOCK</span><span class="lchip">水見泣く</span><span class="lchip">日咲ひまり</span><span class="lchip">白糖しょうゆ</span><span class="lchip">星宮ひめ</span><span class="lchip">神無月ちゅちゅ</span><span class="lchip">チーズ</span><span class="lchip">三日月あいら</span><span class="lchip">キド</span><span class="lchip">天乃おとね</span><span class="lchip">神呪しおり</span><span class="lchip">まる</span></div></div>
