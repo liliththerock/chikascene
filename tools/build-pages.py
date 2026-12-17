@@ -23,7 +23,10 @@ CSS = """
 *{margin:0;padding:0;box-sizing:border-box}body{font-family:"Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px 110px}header{position:sticky;top:0;background:rgba(246,250,252,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:9}
 .nav{display:flex;gap:22px;align-items:center;height:62px;max-width:860px;margin:0 auto;padding:0 20px;font-weight:700;font-size:14.5px}
-.nav a{color:var(--soft);text-decoration:none}.nav .logo{color:var(--ink);letter-spacing:.12em;font-weight:900;margin-right:auto}
+.nav a{color:var(--soft);text-decoration:none}.nav .logo{color:var(--ink);letter-spacing:.12em;font-weight:900;margin-right:auto}.nav .logo{display:flex;align-items:center;gap:11px;font-size:17px}
+.logo-mark{width:34px;height:34px;border-radius:50%;flex:none;position:relative;background:conic-gradient(from 210deg,#7fc8db,#f2a3c0,#8fd3bd,#7fc8db);box-shadow:0 8px 24px -12px rgba(46,110,140,.25)}
+.logo-mark::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}
+.logo small{display:block;font-size:9px;letter-spacing:.2em;white-space:nowrap;color:#93a7b5;font-weight:700;line-height:1.4}
 h1{font-family:"Shippori Mincho","Noto Serif TC",serif;font-size:clamp(24px,5vw,36px);line-height:1.35;margin:34px 0 10px}
 .meta{color:var(--soft);font-size:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:16px 0}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:3px 4px 3px 0;font-size:13.5px;background:#fff}
@@ -62,7 +65,7 @@ def page(path, title, desc, body, og_type="website", extra=""):
 <meta property="og:type" content="{og_type}"><meta property="og:url" content="{url}">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style>{extra}</head><body>
-<header><div class="nav"><a class="logo" href="/">CHIKA SCENE</a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/#oshi">我推</a><a href="/venues/">場地</a><a href="/#help">支援</a></div></header>
+<header><div class="nav"><a class="logo" href="/"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/#oshi">我推</a><a href="/venues/">場地</a><a href="/#help">支援</a></div></header>
 <main class="wrap">{body}
 <footer>本站只作編輯整理並連結主辦方表單／IG，不經手付款與報名內容。最後核實於 {E(data['DATA_UPDATED'])}，以主辦方最新公布為準。</footer></main>
 <nav class="mobilenav"><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/#oshi">我推</a><a href="/venues/">場地</a></nav>
