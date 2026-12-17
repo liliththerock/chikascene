@@ -313,7 +313,7 @@ def group_card(g):
             f'<a class="g-view" href="/groups/{slug(g)}/">獨立頁</a></div></article>')
 gr_list = "".join(group_card(g) for g in GR)
 gr_search = """<input id="gsearch" type="search" placeholder="搜尋團體…" autocomplete="off" style="width:100%;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:15px;margin:8px 0 12px;background:#fff;color:var(--ink)">
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"><button class="fchip on" data-gfilter="all">全部</button><button class="fchip" data-gfilter="idol">Idols</button><button class="fchip" data-gfilter="dance">翻唱舞團</button><button class="fchip" data-gfilter="oshi">我的推し</button><button class="fchip" data-gfilter="soon">近期有演出</button></div><p class="meta" id="gcount" style="margin-top:10px"></p><div id="gempty" class="card" style="display:none;text-align:center">這個條件下暫時沒有團體，換個篩選或搜尋試試。</div>"""
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"><button class="fchip on" data-gfilter="all">全部</button><button class="fchip" data-gfilter="oshi">我的推し</button><button class="fchip" data-gfilter="idol">Idols</button><button class="fchip" data-gfilter="dance">翻唱舞團</button><button class="fchip" data-gfilter="soon">近期有演出</button></div><p class="meta" id="gcount" style="margin-top:10px"></p><div id="gempty" class="card" style="display:none;text-align:center">這個條件下暫時沒有團體，換個篩選或搜尋試試。</div>"""
 # script 必須在團卡 DOM 之後，否則 data-oshi 按鈕綁不到事件（CEO 2026-12-18 回報按鈕沒反應）
 gr_script = """<script>
 var oshi=new Set(JSON.parse(localStorage.getItem("chika-oshi")||"[]"));
