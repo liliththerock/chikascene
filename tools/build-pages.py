@@ -138,9 +138,10 @@ for g in GR:
             f'<div style="width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:22px;background:{E(m.get("grad","var(--bg)"))}">{E(m.get("emoji",""))}</div>'
             f'<div><b>{E(m.get("name",""))}</b> <span class="meta">{E(m.get("romaji",""))}</span><br>'
             f'<span class="meta">{" · ".join(E(x) for x in [m.get("colorName",""), m.get("grade",""), m.get("club",""), ("生日 "+m["birthday"]) if m.get("birthday") else ""] if x)}</span>'
+            + (f'<br><span class="meta">{E(m["note"])}</span>' if m.get("note") else "")
             + (f'<br><a href="https://www.instagram.com/{E(m["ig"])}/" target="_blank" rel="noopener">@{E(m["ig"])}</a>' if m.get("ig") else "")
             + "</div></div>" for m in _mem)
-        members_html = f'<div class="card"><h2>成員名單</h2><p class="meta">已核實 {len(_mem)} 位成員。</p>{_items}</div>'
+        members_html = f'<div class="card"><h2>成員名單</h2><p class="meta">已核實 {len(_mem)} 位成員。名單核實中，成員 IG、出道時間與履歷逐團補核。</p>{_items}</div>'
     _ava = f'<div class="gava" style="--gc:{E(g.get("color","#e2edf2"))};width:72px;height:72px;margin-top:28px">{E(g.get("initial",""))}' + (f'<img src="{E(g["avatar"])}" alt="{E(g["name"])} 頭像" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if g.get("avatar") else "") + '</div>'
     body = f"""{_ava}<h1>{E(g['name'])}</h1><p class="meta">{E(g.get('jp',''))}</p>
 <div class="card"><p>{E(g.get('note',''))}</p><p>{''.join(f'<span class="chip">{E(t)}</span>' for t in g.get('tags',[]))}</p>{ig}

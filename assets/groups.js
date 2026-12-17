@@ -82,8 +82,8 @@
     var g = groupBySlug(m.group);
     return '<a class="card" style="--gc:' + esc(m.grad) + '" href="/idols/#/' + esc(m.slug) + '" data-member="' + esc(m.slug) + '">' +
       memberAva(m) + "<h2>" + esc(m.name) + '</h2><div class="jp2">' + esc(m.romaji) + "</div>" +
-      igLine(m.ig) + tagsHtml([g ? g.short : m.group, "應援色 " + m.colorName]) +
-      '<p class="note">' + esc(m.grade) + "・" + esc(m.club) + "</p>" +
+      igLine(m.ig) + tagsHtml([g ? g.short : m.group].concat(m.colorName ? ["應援色 " + m.colorName] : [])) +
+      '<p class="note">' + esc([m.grade, m.club, m.note].filter(Boolean).join("・")) + "</p>" +
       '<span class="go">查看成員檔案與 IG →</span></a>';
   }
 
@@ -149,7 +149,7 @@
       (m.quote ? '<p class="quote">' + esc(m.quote) + "</p>" : "") +
       '<div class="meta md-meta">' +
       "<div><span>所屬團體</span><b>" + esc(g ? g.name : m.group) + "</b></div>" +
-      '<div><span>應援色</span><b><i class="md-dot" style="background:' + esc(m.color) + '"></i>' + esc(m.colorName) + "</b></div>" +
+      (m.colorName ? '<div><span>應援色</span><b><i class="md-dot" style="background:' + esc(m.color) + '"></i>' + esc(m.colorName) + "</b></div>" : "") +
       (m.birthday ? "<div><span>生日</span><b>" + esc(m.birthday) + "</b></div>" : "") +
       (m.grade ? "<div><span>學年</span><b>" + esc(m.grade) + "</b></div>" : "") +
       (m.club ? "<div><span>部活</span><b>" + esc(m.club) + "</b></div>" : "") +
@@ -189,7 +189,7 @@
       '<div class="jp">グループ</div><h1>團體檔案</h1>' +
       '<p class="sub">香港地下偶像團體檔案，點入查看簡介與成員。成員檔案逐團向官方帳號核實後上架，未核實的團體會標示「核實中」。</p>' +
       searchBar("搜尋團體名字或 IG…") +
-      '<p class="count">收錄 ' + list.length + " 團・資料核實日期 2026-12-15</p>" +
+      '<p class="count">收錄 ' + list.length + " 團・資料核實日期 2026-12-18</p>" +
       (list.length ? '<div class="grid">' + list.map(groupCard).join("") + "</div>"
                    : '<div class="empty">找不到符合的團體，換個關鍵字試試。</div>');
     bindSearch(renderGroups);
@@ -230,9 +230,9 @@
     document.title = "成員檔案 — CHIKA SCENE 香港地下偶像演出資訊";
     app.innerHTML =
       '<div class="jp">メンバー</div><h1>成員檔案</h1>' +
-      '<p class="sub">已核實的成員檔案。目前完成 YAKOBOKU 六位成員，其餘團體逐團核實中，確認後陸續上架。</p>' +
+      '<p class="sub">已核實的成員檔案。名單逐團核實中，部分團體名單未齊，成員 IG、出道時間與履歷待逐團開團體主頁補核。</p>' +
       searchBar("搜尋成員名字、羅馬字或 IG…") +
-      '<p class="count">已核實 ' + list.length + " 位成員・資料核實日期 2026-12-15</p>" +
+      '<p class="count">已核實 ' + list.length + " 位成員・資料核實日期 2026-12-18</p>" +
       (list.length ? '<div class="grid">' + list.map(memberCard).join("") + "</div>"
                    : '<div class="empty">找不到符合的成員，換個關鍵字試試。</div>');
     bindSearch(renderIdols);
@@ -259,10 +259,10 @@
       "</div></div></div>" +
       '<div class="meta">' +
       "<div><span>所屬團體</span><b>" + esc(g ? g.name : m.group) + "</b></div>" +
-      "<div><span>應援色</span><b>" + esc(m.colorName) + "</b></div>" +
-      "<div><span>生日</span><b>" + esc(m.birthday) + "</b></div>" +
-      "<div><span>學年</span><b>" + esc(m.grade) + "</b></div>" +
-      "<div><span>部活</span><b>" + esc(m.club) + "</b></div>" +
+      (m.colorName ? "<div><span>應援色</span><b>" + esc(m.colorName) + "</b></div>" : "") +
+      (m.birthday ? "<div><span>生日</span><b>" + esc(m.birthday) + "</b></div>" : "") +
+      (m.grade ? "<div><span>學年</span><b>" + esc(m.grade) + "</b></div>" : "") +
+      (m.club ? "<div><span>部活</span><b>" + esc(m.club) + "</b></div>" : "") +
       (m.note ? "<div><span>備註</span><b>" + esc(m.note) + "</b></div>" : "") +
       "</div></div>";
     window.scrollTo(0, 0);
