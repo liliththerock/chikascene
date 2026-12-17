@@ -45,14 +45,14 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 .vid-badge{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;font-size:12.5px;font-weight:800;margin-right:8px}
 
 .ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
-/* 團卡合併版（CEO 2026-12-18 批准）：白底＋粉彩漸層彩色框＋hover 動效，主按鈕粉藍漸層 */
-.gcard{border:2.5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#f2a3c0,#a8d8ea 52%,#a8e6cf) border-box;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 10px rgba(46,138,165,.07);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,background .28s ease;will-change:transform}
-@media(hover:hover) and (pointer:fine){.gcard:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(226,109,156,.20),0 6px 16px rgba(46,138,165,.16);background:linear-gradient(#fff,#fff) padding-box,linear-gradient(315deg,#e26d9c,#5fb4d6 52%,#4fc9a8) border-box}.gcard:hover .gava{transform:scale(1.06) rotate(-3deg)}.oshibtn:hover{filter:brightness(1.06)}.g-view:hover{background:#c9e2f4}}
+/* 團卡方案 C（CEO 2026-12-18）：粉彩漸層底（全卡同一漸層）＋hover 動效，主按鈕粉藍漸層 */
+.gcard{border:1px solid rgba(33,48,62,.06);background:linear-gradient(140deg,#fde8f1,#e3f0fb 55%,#e2f5ee);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 10px rgba(46,138,165,.07);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,background .28s ease;will-change:transform}
+@media(hover:hover) and (pointer:fine){.gcard:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(226,109,156,.20),0 6px 16px rgba(46,138,165,.16);background:linear-gradient(140deg,#fbdce9,#d3e7f8 55%,#d2f0e2)}.gcard:hover .gava{transform:scale(1.06) rotate(-3deg)}.oshibtn:hover{filter:brightness(1.06)}.g-view:hover{background:#c9e2f4}}
 @media(prefers-reduced-motion:reduce){.gcard,.gava,.oshibtn,.g-view{transition:none}.gcard:hover{transform:none}}
 .gava{width:56px;height:56px;border-radius:50%;background:var(--gc,var(--bg));display:grid;place-items:center;font-weight:900;font-size:20px;position:relative;overflow:hidden;color:#fff;transition:transform .28s cubic-bezier(.22,1,.36,1)}
 .gava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gcard h3{font-size:17px;line-height:1.4}.g-jp{color:var(--soft);font-size:13px}.g-ig{font-size:13.5px;font-weight:700}.g-ig a{color:#b04a7d;text-decoration:underline}
-.g-tags span{display:inline-block;border-radius:999px;padding:4px 13px;margin:2px 4px 2px 0;font-size:12.5px;background:linear-gradient(135deg,#fde8f1,#e3f0fb)}
+.g-tags span{display:inline-block;border-radius:999px;padding:4px 13px;margin:2px 4px 2px 0;font-size:12.5px;background:rgba(255,255,255,.65)}
 .g-next{color:var(--soft);font-size:13.5px;flex:1}
 .g-foot{display:flex;gap:7px;margin-top:10px;flex-wrap:nowrap}
 .oshibtn{flex:1 1 auto;min-width:0;white-space:nowrap;padding:10px 4px;border-radius:999px;border:1px solid transparent;background:linear-gradient(135deg,#e26d9c,#2e8aa5);color:#fff;font-weight:900;font-size:13px;cursor:pointer;font-family:inherit;transition:filter .2s ease}
@@ -324,7 +324,7 @@ document.getElementById("gsearch").addEventListener("input",function(){shown=30;
 document.querySelectorAll("[data-gfilter]").forEach(function(b){b.addEventListener("click",function(){gf=b.dataset.gfilter;shown=30;document.querySelectorAll("[data-gfilter]").forEach(function(x){x.classList.toggle("on",x===b)});applyFilter();});});
 paintOshi();applyFilter();
 </script>"""
-page("/groups/", "團體檔案", f"香港地下偶像團體檔案，共 {len(GR)} 團：官方 Instagram 與簡介，一頁看清。", f"<h1>團體檔案</h1><p class='meta'>共 {len(GR)} 團 · 按 ♡ 加入「我的推し」，首頁會優先顯示她們出演的場次。</p>{gr_search}<div class='ggrid'>{gr_list}</div><div style=\"text-align:center;margin-top:22px\"><button class=\"fchip\" id=\"gmore\" onclick=\"shown+=30;applyFilter()\">載入更多團體</button></div>{gr_script}")
+page("/groups/", "團體檔案", f"香港地下偶像團體檔案，共 {len(GR)} 團：官方 Instagram 與簡介，一頁看清。", f"<h1>團體檔案</h1><p class='meta'>共 {len(GR)} 團 · 按 ♡ 加入「我的推し」，首頁會優先顯示她們出演的場次。</p>{gr_search}<div class='ggrid'>{gr_list}</div><div style=\"text-align:center;margin-top:22px\"><button class=\"fchip\" id=\"gmore\" onclick=\"shown+=30;applyFilter()\">載入更多團體</button></div>{gr_script}", extra="<style>/* 團體頁寬度與首頁一致（CEO 2026-12-18）：1180px */.wrap{max-width:1180px;padding:0 24px 110px}.nav{max-width:1180px}</style>")
 # sitemap
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u in urls:
