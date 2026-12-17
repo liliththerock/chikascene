@@ -38,9 +38,190 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 .fchip.on{background:var(--ink);color:#fff}
 @media(max-width:760px){.ggrid{grid-template-columns:1fr}}
 .ig-embed{min-height:120px;display:flex;justify-content:center;margin:14px 0}.ig-embed .instagram-media{max-width:540px!important;width:100%!important;margin:0 auto!important}
-</style></head><body>
-<header><div class="nav"><a class="logo" href="/">CHIKA SCENE</a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/idols/">成員</a><a href="/support/">應援</a><a href="/#oshi">我推</a><a href="/venues/">場地</a><a href="/#help">支援</a></div></header>
-<main class="wrap"><h1>演出</h1><div class='list'><a href="/events/karnival-debut-1221/">2026-12-21 · カーニバル初披露演出拼盤LIVE Vol.1「浴衣と花火、はじまりの夜」<br><span class="meta">CHAMAME 茶豆 · 19:00 開場</span></a><a href="/events/kyousou-2nd-1222/">2026-12-22 · 【The RHAPSODY : II】狂想セレナーデ 二周年 ONE MAN LIVE<br><span class="meta">CHAMAME 茶豆 · 19:00 開場</span></a><a href="/events/yakoboku-christmas-1224/">2026-12-24 · YAKOBOKU主催「学園祭・クリスマスイブの約束」<br><span class="meta">旺角區（地址電郵通知） · 18:30 開場</span></a><a href="/events/frontier-1227/">2026-12-27 · Girls in The Frontier（日部・夜部）<br><span class="meta">會員制場地 · 13:45 開場</span></a><a href="/events/momose-mizu-birthday-1230/">2026-12-30 · 百瀬みず初生誕祭 2026「まるで天使」<br><span class="meta">CHAMAME 茶豆 · 19:00 開場</span></a><a href="/events/frontier-fiesta/">2026-12-31 · FRONTiER FiESTA<br><span class="meta">會員制場地 · 17:30 開場</span></a><a href="/events/popstar-countdown/">2026-12-31 · PoP Star New Year Countdown Party 2027<br><span class="meta">CHAMAME 茶豆 · 22:00 開場</span></a><a href="/events/popstar-mini20/">2027-01-01 · PoP Star mini live vol.20<br><span class="meta">CHAMAME 茶豆 · 18:00 開場</span></a><a href="/events/kosaka-mirai-2nd-0107/">2027-01-07 · 《The Tryrannical Maidel》狐坂みらい 2周年 LIVE<br><span class="meta">CHAMAME 茶豆 · 19:00 開場</span></a><a href="/events/momoi-pui-birthday-0108/">2027-01-08 · Dawn of Doomsday — 桃井プイ 2027 生誕祭「終末の暁」<br><span class="meta">CHAMAME 茶豆 · 19:45 開場</span></a><a href="/events/mizore-birthday-0114/">2027-01-14 · 霙誕 2027【Indulge】永遠に子供扱いして<br><span class="meta">CHAMAME 茶豆 · 19:00 開場</span></a><a href="/events/arisukiri-birthday-0116/">2027-01-16 · 有栖キリ2026生誕祭「ボロ兎の贈りもの」<br><span class="meta">CHAMAME 茶豆 · 18:00 開場</span></a><a href="/events/frontier-1213/">2026-12-13 · Girls in The Frontier<br><span class="meta">會員制場地 · 17:45 開場</span></a><a href="/events/celestia-1206/">2026-12-06 · ETERNAL TESTAMENT：CELESTIA 第二楽章「契約」新體制披露 LIVE<br><span class="meta">會員制場地 · 19:00 開場</span></a></div>
+</style><style>/* 演出列表頁：與首頁活動卡同格式（CSS 取自 index.html 首頁原樣，只套用 /events/） */
+:root{--ink-soft:#5a6d7c;--ink-faint:#93a7b5;--sky:#7fc8db;--sky-deep:#2e8aa5;--sakura:#f2a3c0;--sakura-deep:#e26d9c;--mint:#8fd3bd;--cream:#fdf6ec;--shadow:0 18px 45px -18px rgba(46,110,140,.28);--shadow-sm:0 8px 24px -12px rgba(46,110,140,.25);--radius:22px}
+.wrap{max-width:1180px}.nav{max-width:1180px;height:66px}
+.nav .logo{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.14em;font-size:17px;color:var(--ink)}
+.logo-mark{width:34px;height:34px;border-radius:50%;flex:none;position:relative;background:conic-gradient(from 210deg,var(--sky),var(--sakura),var(--mint),var(--sky));box-shadow:var(--shadow-sm)}
+.logo-mark::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}
+.logo small{display:block;font-size:9px;letter-spacing:.2em;white-space:nowrap;color:var(--ink-faint);font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:14.5px;padding:12px 24px;border-radius:999px;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap;margin:0}
+.btn:active{transform:scale(.97)}
+.btn-sakura{background:linear-gradient(120deg,var(--sakura-deep),#ef8fb6);color:#fff;box-shadow:0 12px 26px -10px rgba(226,109,156,.6)}
+.btn-sakura:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--sky);transform:translateY(-1px)}
+.btn-closed{background:#e9e4e8;color:var(--ink-faint);cursor:not-allowed;box-shadow:none}
+.book-note{font-size:11.5px;color:var(--ink-faint);text-align:center;margin-top:6px}
+.event{display:grid;grid-template-columns:96px 150px 1fr auto;gap:24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin-bottom:16px;box-shadow:var(--shadow-sm);transition:transform .22s,box-shadow .22s,border-color .22s;position:relative;overflow:hidden}
+.event::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--sky),var(--sakura));opacity:0;transition:opacity .22s}
+.event:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cfe6ef}
+.event:hover::before{opacity:1}
+.event.past{opacity:.62;filter:saturate(.55)}
+.dateblock{text-align:center;border-right:1px solid var(--line);padding-right:22px}
+.dateblock .dow{font-family:"Shippori Mincho",serif;font-size:15px;color:var(--sakura-deep);font-weight:800;letter-spacing:.2em}
+.dateblock .day{font-family:"Shippori Mincho",serif;font-size:46px;font-weight:800;line-height:1.05}
+.dateblock .ym{font-size:12px;color:var(--ink-faint);font-weight:700;letter-spacing:.12em}
+.thumb{height:200px;border-radius:16px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb span{font-family:"Shippori Mincho",serif;font-weight:800;color:rgba(255,255,255,.96);font-size:19px;line-height:1.3;text-shadow:0 2px 14px rgba(33,48,62,.35);position:relative;z-index:2}
+.thumb::after{content:"✦";position:absolute;top:10px;right:13px;color:rgba(255,255,255,.85);font-size:15px}
+.t-sky{background:linear-gradient(150deg,#8fd0e4,#4d9dbd 60%,#357d9c)}
+.t-sakura{background:linear-gradient(150deg,#f6c3d7,#ec8fb4 60%,#d96b97)}
+.t-mint{background:linear-gradient(150deg,#b5e4d2,#6fc3a5 60%,#4a9d80)}
+.t-night{background:linear-gradient(150deg,#5d7d99,#33506b 60%,#21384f)}
+.t-cream{background:linear-gradient(150deg,#f3dfba,#e0b96e 60%,#c29442)}
+.ev-main{min-width:0}
+.ev-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:7px}
+.pill{font-size:11px;font-weight:900;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
+.pill-hot{background:#fdeef4;color:var(--sakura-deep)}
+.pill-open{background:#e7f6f0;color:#2c8a68}
+.pill-mail{background:#eef4fb;color:var(--sky-deep)}
+.pill-past{background:#eef1f4;color:var(--ink-faint)}
+.pill-deadline{background:var(--cream);color:#a07c2c;box-shadow:inset 0 0 0 1px #f0e2c8}
+.pill-deadline.urgent{background:var(--sakura-deep);color:#fff;box-shadow:none}
+.ev-main h3{font-size:21px;font-weight:900;line-height:1.4;overflow-wrap:anywhere}
+.ev-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:9px;font-size:13.5px;color:var(--ink-soft);font-weight:500}
+.ev-meta b{color:var(--ink)}
+.ev-meta .verified{font-size:12px;color:var(--ink-faint);font-weight:700;letter-spacing:.04em}
+.ev-meta .verified.stale{color:#a07c2c;background:var(--cream);border-radius:999px;padding:2px 9px;box-shadow:inset 0 0 0 1px #f0e2c8}
+.lineup{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.lchip{font-size:12.5px;font-weight:700;background:var(--bg);border:1px solid var(--line);padding:5px 12px;border-radius:999px;color:var(--ink-soft)}
+.ev-side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.price{font-size:12px;color:var(--ink-faint);font-weight:700;letter-spacing:.06em}
+.price b{font-family:"Shippori Mincho",serif;font-size:27px;color:var(--ink);font-weight:800}
+.price .drink{display:block;margin-top:2px}
+.ev-btns{display:flex;gap:9px}
+@media(max-width:1020px){.event{grid-template-columns:82px 96px minmax(0,1fr);grid-template-rows:auto auto}.thumb{height:128px;padding:10px}.thumb span{font-size:15px}.ev-side{grid-column:3;flex-direction:row;align-items:center;justify-content:space-between;text-align:left}.dateblock{grid-row:span 2}}
+@media(max-width:640px){.nav{gap:12px}.nav .logo{font-size:15px;letter-spacing:.08em}.logo small{letter-spacing:.12em}.event{grid-template-columns:44px 64px minmax(0,1fr);padding:15px;gap:11px}.ev-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;width:100%}.price{white-space:nowrap}.price .drink{display:inline;margin-left:6px}.ev-btns{flex:none}.ev-btns .btn{white-space:nowrap;padding:11px 17px}.thumb{height:104px;border-radius:12px;padding:8px}.thumb span{font-size:13px}.dateblock{padding-right:10px;white-space:nowrap}.dateblock .day{font-size:32px}.dateblock .ym{font-size:11px}.ev-main h3{font-size:18px}}</style></head><body>
+<header><div class="nav"><a class="logo" href="/"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/idols/">成員</a><a href="/support/">應援</a><a href="/#oshi">我推</a><a href="/venues/">場地</a><a href="/#help">支援</a></div></header>
+<main class="wrap"><h1>演出</h1><article class="event">
+<div class="dateblock"><div class="dow">月曜日</div><div class="day">21</div><div class="ym">2026.12（週一）</div></div>
+<div class="thumb"><img src="/assets/events/karnival-debut-1221.jpg" alt="カーニバル初披露演出拼盤LIVE Vol.1「浴衣と花火、はじまりの夜」 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-open">場地公開</span></div>
+<h3>カーニバル初披露演出拼盤LIVE Vol.1「浴衣と花火、はじまりの夜」</h3>
+<div class="ev-meta"><span>🕐 <b>19:00</b> 開場 · <b>19:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 Karnival</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">Karnival</span><span class="lchip">Kaleidoscope</span><span class="lchip">薄明 HAKUMEI</span><span class="lchip">ZEIT</span><span class="lchip">華音 Kanon</span><span class="lchip">ラブマニア</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $250</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/karnival-debut-1221/">詳情</a><a class="btn btn-ghost" href="/events/karnival-debut-1221/">獨立頁</a><span><a class="btn btn-sakura" href="https://forms.gle/sGCWwteFBJx1X1JbA" target="_blank" rel="noopener">立即預約</a></span></div></div>
+</article><article class="event">
+<div class="dateblock"><div class="dow">火曜日</div><div class="day">22</div><div class="ym">2026.12（週二）</div></div>
+<div class="thumb"><img src="/assets/events/kyousou-2nd-1222.jpg" alt="【The RHAPSODY : II】狂想セレナーデ 二周年 ONE MAN LIVE 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-deadline">預售截止倒數：剩 4 日 3 小時（12/21 23:59）</span><span class="pill pill-open">場地公開</span></div>
+<h3>【The RHAPSODY : II】狂想セレナーデ 二周年 ONE MAN LIVE</h3>
+<div class="ev-meta"><span>🕐 <b>19:00</b> 開場 · <b>19:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 狂想 Serenade（Initial&#x27;Ks）</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">狂想 Serenade</span><span class="lchip">Itamiito（O.A.）</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $200</b> 起<span class="drink">另加 1 Drink $0</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/kyousou-2nd-1222/">詳情</a><a class="btn btn-ghost" href="/events/kyousou-2nd-1222/">獨立頁</a><span><a class="btn btn-sakura" href="https://forms.gle/XVTJDYXLWhtL5Soo6" target="_blank" rel="noopener">立即預約</a></span></div></div>
+</article><article class="event">
+<div class="dateblock"><div class="dow">木曜日</div><div class="day">24</div><div class="ym">2026.12（週四）</div></div>
+<div class="thumb"><img src="/assets/events/yakoboku-christmas-1224.jpg" alt="YAKOBOKU主催「学園祭・クリスマスイブの約束」 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-deadline">預售截止倒數：剩 6 日 3 小時（12/23 23:59）</span><span class="pill pill-mail">地址電郵通知</span></div>
+<h3>YAKOBOKU主催「学園祭・クリスマスイブの約束」</h3>
+<div class="ev-meta"><span>🕐 <b>18:30</b> 開場 · <b>19:00</b> 開演</span><span>📍 <b>旺角區（地址電郵通知）</b></span><span>主辦 YAKOBOKU</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">YAKOBOKU</span><span class="lchip">花丸 HANAMARU</span><span class="lchip">Kaleidoscope</span><span class="lchip">M.A.D</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $200</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/yakoboku-christmas-1224/">詳情</a><a class="btn btn-ghost" href="/events/yakoboku-christmas-1224/">獨立頁</a><span><a class="btn btn-sakura" href="https://forms.gle/7C653QYT6rsiZKFJ8" target="_blank" rel="noopener">立即預約</a></span></div></div>
+</article><article class="event">
+<div class="dateblock"><div class="dow">日曜日</div><div class="day">27</div><div class="ym">2026.12（週日）</div></div>
+<div class="thumb"><img src="/assets/events/frontier-1227.jpg" alt="Girls in The Frontier（日部・夜部） 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-mail">地址電郵通知</span></div>
+<h3>Girls in The Frontier（日部・夜部）</h3>
+<div class="ev-meta"><span>🕐 <b>13:45</b> 開場 · <b>14:00</b> 開演</span><span>📍 <b>會員制場地</b></span><span>主辦 Frontier Production</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">FRONTIER CUTE</span><span class="lchip">LoBeLia</span><span class="lchip">プリメモ</span><span class="lchip">Destinee</span><span class="lchip">FRONTIER COOL</span><span class="lchip">FOOLWISH</span><span class="lchip">儚月テレパシー</span><span class="lchip">毒花バレット</span><span class="lchip">Harmonic Rhythm</span><span class="lchip">勿忘我</span><span class="lchip">神秘嘉賓（未公布）</span><span class="lchip">バブルビーム</span><span class="lchip">FBI</span><span class="lchip">Crescendo</span><span class="lchip">MOBELLIA</span><span class="lchip">AI+MAHO</span><span class="lchip">Synchro Soul</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $140</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/frontier-1227/">詳情</a><a class="btn btn-ghost" href="/events/frontier-1227/">獨立頁</a><span><a class="btn btn-ghost" href="https://www.instagram.com/girls_in__the_frontier/" target="_blank" rel="noopener">到主辦方 IG 報名</a><div class="book-note">將前往主辦方頁面完成報名</div></span></div></div>
+</article><article class="event">
+<div class="dateblock"><div class="dow">水曜日</div><div class="day">30</div><div class="ym">2026.12（週三）</div></div>
+<div class="thumb"><img src="/assets/events/momose-mizu-birthday-1230.jpg" alt="百瀬みず初生誕祭 2026「まるで天使」 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-deadline">預售截止倒數：剩 12 日 3 小時（12/29 23:59）</span><span class="pill pill-open">場地公開</span></div>
+<h3>百瀬みず初生誕祭 2026「まるで天使」</h3>
+<div class="ev-meta"><span>🕐 <b>19:00</b> 開場 · <b>19:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 百瀬みず（結局地獄）</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">結局地獄</span><span class="lchip">Ks♡ME</span><span class="lchip">Destinee</span><span class="lchip">Tokoyami</span><span class="lchip">FOOLWISH</span><span class="lchip">Synchro Soul</span><span class="lchip">CELESTIA</span><span class="lchip">ピュア恋物語</span><span class="lchip">儚月テレパシー</span><span class="lchip">KOORI</span><span class="lchip">RINKI</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $220</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/momose-mizu-birthday-1230/">詳情</a><a class="btn btn-ghost" href="/events/momose-mizu-birthday-1230/">獨立頁</a><span><a class="btn btn-sakura" href="https://forms.gle/wAdRjBVe8LaAf7ev5" target="_blank" rel="noopener">立即預約</a></span></div></div>
+</article><article class="event">
+<div class="dateblock"><div class="dow">木曜日</div><div class="day">31</div><div class="ym">2026.12（週四）</div></div>
+<div class="thumb"><img src="/assets/events/frontier-fiesta.jpg" alt="FRONTiER FiESTA 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-mail">地址電郵通知</span></div>
+<h3>FRONTiER FiESTA</h3>
+<div class="ev-meta"><span>🕐 <b>17:30</b> 開場 · <b>18:00</b> 開演</span><span>📍 <b>會員制場地</b></span><span>主辦 Frontier Production</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">FBI</span><span class="lchip">MOBELLIA</span><span class="lchip">Synchro Soul</span><span class="lchip">FRONTIER UNITS</span><span class="lchip">神秘嘉賓（未公布）</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $150</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/frontier-fiesta/">詳情</a><a class="btn btn-ghost" href="/events/frontier-fiesta/">獨立頁</a><span><a class="btn btn-ghost" href="https://www.instagram.com/girls_in__the_frontier/" target="_blank" rel="noopener">到主辦方 IG 報名</a><div class="book-note">將前往主辦方頁面完成報名</div></span></div></div>
+</article><article class="event">
+<div class="dateblock"><div class="dow">木曜日</div><div class="day">31</div><div class="ym">2026.12（週四）</div></div>
+<div class="thumb"><img src="/assets/events/popstar-countdown.jpg" alt="PoP Star New Year Countdown Party 2027 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/20</span><span class="pill pill-deadline">早鳥截止倒數：剩 3 日 3 小時（12/20 23:59）</span><span class="pill pill-open">場地公開</span></div>
+<h3>PoP Star New Year Countdown Party 2027</h3>
+<div class="ev-meta"><span>🕐 <b>22:00</b> 開場 · <b>22:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 PoP Star Production</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">Sentimental Kiss</span><span class="lchip">Harmonic Rhythm</span><span class="lchip">Paradise</span><span class="lchip">Diavolo</span><span class="lchip">Étoile Polaire</span><span class="lchip">00ピクセル</span><span class="lchip">Nexit!</span><span class="lchip">栞クローバー Shiori Clover</span><span class="lchip">毒花バレット</span><span class="lchip">MUSUBI</span><span class="lchip">Please Wait あ Moment</span><span class="lchip">おそい犬</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $220</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/popstar-countdown/">詳情</a><a class="btn btn-ghost" href="/events/popstar-countdown/">獨立頁</a><span><a class="btn btn-sakura" href="https://forms.gle/YH6Cser2b5DHXoA7A" target="_blank" rel="noopener">立即預約</a></span></div></div>
+</article><article class="event">
+<div class="dateblock"><div class="dow">金曜日</div><div class="day">1</div><div class="ym">2027.01（週五）</div></div>
+<div class="thumb"><img src="/assets/events/popstar-mini20.jpg" alt="PoP Star mini live vol.20 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-open">場地公開</span></div>
+<h3>PoP Star mini live vol.20</h3>
+<div class="ev-meta"><span>🕐 <b>18:00</b> 開場 · <b>18:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 PoP Star Production</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">Sentimental Kiss</span><span class="lchip">エレプリ</span><span class="lchip">Re♡Kiss</span><span class="lchip">栞クローバー Shiori Clover</span><span class="lchip">毒花バレット</span><span class="lchip">Paradise</span><span class="lchip">Étoile Polaire</span><span class="lchip">ZEIT</span><span class="lchip">Nexit!</span><span class="lchip">Diavolo</span><span class="lchip">CELESTIA</span><span class="lchip">花丸 HANAMARU</span><span class="lchip">FOR.est</span><span class="lchip">おそい犬</span><span class="lchip">勿忘我</span><span class="lchip">Harmonic Rhythm</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $280</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/popstar-mini20/">詳情</a><a class="btn btn-ghost" href="/events/popstar-mini20/">獨立頁</a><span><a class="btn btn-sakura" href="https://forms.gle/m3eP1UH3Zc2118DG6" target="_blank" rel="noopener">立即預約</a></span></div></div>
+</article><article class="event">
+<div class="dateblock"><div class="dow">木曜日</div><div class="day">7</div><div class="ym">2027.01（週四）</div></div>
+<div class="thumb"><img src="/assets/events/kosaka-mirai-2nd-0107.jpg" alt="《The Tryrannical Maidel》狐坂みらい 2周年 LIVE 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/24</span><span class="pill pill-deadline">早鳥截止倒數：剩 7 日 3 小時（12/24 23:59）</span><span class="pill pill-open">場地公開</span></div>
+<h3>《The Tryrannical Maidel》狐坂みらい 2周年 LIVE</h3>
+<div class="ev-meta"><span>🕐 <b>19:00</b> 開場 · <b>19:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 狐坂みらい（Kaleidoscope）</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">Kaleidoscope</span><span class="lchip">King Killer</span><span class="lchip">Karnival</span><span class="lchip">Chotto Crazy</span><span class="lchip">VERIMATE</span><span class="lchip">蜜蜜</span><span class="lchip">小心</span><span class="lchip">いちり</span><span class="lchip">茶鬼</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $200</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/kosaka-mirai-2nd-0107/">詳情</a><a class="btn btn-ghost" href="/events/kosaka-mirai-2nd-0107/">獨立頁</a><span><a class="btn btn-sakura" href="https://forms.gle/YLVM3hjP4f9UG2YC6" target="_blank" rel="noopener">立即預約</a></span></div></div>
+</article><article class="event">
+<div class="dateblock"><div class="dow">金曜日</div><div class="day">8</div><div class="ym">2027.01（週五）</div></div>
+<div class="thumb"><img src="/assets/events/momoi-pui-birthday-0108.jpg" alt="Dawn of Doomsday — 桃井プイ 2027 生誕祭「終末の暁」 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/21</span><span class="pill pill-deadline">早鳥截止倒數：剩 4 日 3 小時（12/21 23:59）</span><span class="pill pill-open">場地公開</span></div>
+<h3>Dawn of Doomsday — 桃井プイ 2027 生誕祭「終末の暁」</h3>
+<div class="ev-meta"><span>🕐 <b>19:45</b> 開場 · <b>20:15</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 桃井プイ（白日夢 Hakuchuumu）</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">白日夢 Hakuchuumu</span><span class="lchip">剣持無理（スパークル）</span><span class="lchip">木花開イブ（ピュア恋物語）</span><span class="lchip">Rua（Melty♡Glitch）</span><span class="lchip">Bella</span><span class="lchip">花見なる</span><span class="lchip">東風ゆきは</span><span class="lchip">高橋くみ</span><span class="lchip">ゆずき</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $150</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/momoi-pui-birthday-0108/">詳情</a><a class="btn btn-ghost" href="/events/momoi-pui-birthday-0108/">獨立頁</a><span><a class="btn btn-sakura" href="https://forms.gle/v6ajdXpZGpMZhZYV6" target="_blank" rel="noopener">立即預約</a></span></div></div>
+</article><article class="event">
+<div class="dateblock"><div class="dow">木曜日</div><div class="day">14</div><div class="ym">2027.01（週四）</div></div>
+<div class="thumb"><img src="/assets/events/mizore-birthday-0114.jpg" alt="霙誕 2027【Indulge】永遠に子供扱いして 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-hot">早鳥至 12/28</span><span class="pill pill-deadline">早鳥截止倒數：剩 11 日 2 小時（12/28 23:29）</span><span class="pill pill-open">場地公開</span></div>
+<h3>霙誕 2027【Indulge】永遠に子供扱いして</h3>
+<div class="ev-meta"><span>🕐 <b>19:00</b> 開場 · <b>19:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 霙（Initial&#x27;Ks）</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">霙</span><span class="lchip">堕天✧スターズ</span><span class="lchip">狂想 Serenade</span><span class="lchip">Ks♡ME</span><span class="lchip">KN♡CK-KNOCK</span><span class="lchip">水見泣く</span><span class="lchip">日咲ひまり</span><span class="lchip">白糖しょうゆ</span><span class="lchip">星宮ひめ</span><span class="lchip">神無月ちゅちゅ</span><span class="lchip">チーズ</span><span class="lchip">三日月あいら</span><span class="lchip">キド</span><span class="lchip">天乃おとね</span><span class="lchip">神呪しおり</span><span class="lchip">まる</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $220</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/mizore-birthday-0114/">詳情</a><a class="btn btn-ghost" href="/events/mizore-birthday-0114/">獨立頁</a><span><a class="btn btn-ghost" href="https://www.instagram.com/mizore_owo_staff/" target="_blank" rel="noopener">到主辦方 IG 查詢</a><div class="book-note">將前往主辦方頁面完成報名</div></span></div></div>
+</article><article class="event">
+<div class="dateblock"><div class="dow">土曜日</div><div class="day">16</div><div class="ym">2027.01（週六）</div></div>
+<div class="thumb"><img src="/assets/events/arisukiri-birthday-0116.jpg" alt="有栖キリ2026生誕祭「ボロ兎の贈りもの」 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-open">預約開放中</span><span class="pill pill-open">場地公開</span></div>
+<h3>有栖キリ2026生誕祭「ボロ兎の贈りもの」</h3>
+<div class="ev-meta"><span>🕐 <b>18:00</b> 開場 · <b>18:30</b> 開演</span><span>📍 <b>CHAMAME 茶豆</b></span><span>主辦 有栖キリ（YAKOBOKU）</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">YAKOBOKU</span><span class="lchip">Twinkle☆Charm</span><span class="lchip">Aconitine Schale</span><span class="lchip">Itamiito</span><span class="lchip">Toxic Enoch</span><span class="lchip">朝日ひな</span><span class="lchip">兎萌さき</span><span class="lchip">水野ゆみ</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $170</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/arisukiri-birthday-0116/">詳情</a><a class="btn btn-ghost" href="/events/arisukiri-birthday-0116/">獨立頁</a><span><a class="btn btn-sakura" href="https://forms.gle/Jzv3aEJGWxYFuasb8" target="_blank" rel="noopener">立即預約</a></span></div></div>
+</article><article class="event past">
+<div class="dateblock"><div class="dow">日曜日</div><div class="day">13</div><div class="ym">2026.12（週日）</div></div>
+<div class="thumb t-mint"><span>Girls in<br>The Frontier</span></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-past">已結束</span><span class="pill pill-mail">地址電郵通知</span></div>
+<h3>Girls in The Frontier</h3>
+<div class="ev-meta"><span>🕐 <b>17:45</b> 開場 · <b>18:00</b> 開演</span><span>📍 <b>會員制場地</b></span><span>主辦 Frontier Production</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">FRONTIER CUTE</span><span class="lchip">Noir Paresse</span><span class="lchip">ピュア恋物語</span><span class="lchip">Hinachi</span><span class="lchip">プリメモ</span><span class="lchip">儚月テレパシー</span><span class="lchip">バブルビーム</span><span class="lchip">FBI</span><span class="lchip">ASTRAMUSE</span><span class="lchip">FRONTIER COOL</span><span class="lchip">結局地獄</span><span class="lchip">LoBeLia</span><span class="lchip">Synchro Soul</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $160</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/frontier-1213/">詳情</a><a class="btn btn-ghost" href="/events/frontier-1213/">獨立頁</a></div></div>
+</article><article class="event past">
+<div class="dateblock"><div class="dow">日曜日</div><div class="day">6</div><div class="ym">2026.12（週日）</div></div>
+<div class="thumb"><img src="/assets/events/celestia-1206.jpg" alt="ETERNAL TESTAMENT：CELESTIA 第二楽章「契約」新體制披露 LIVE 宣傳海報" loading="lazy"></div>
+<div class="ev-main"><div class="ev-top"><span class="pill pill-past">已結束</span><span class="pill pill-mail">地址電郵通知</span></div>
+<h3>ETERNAL TESTAMENT：CELESTIA 第二楽章「契約」新體制披露 LIVE</h3>
+<div class="ev-meta"><span>🕐 <b>19:00</b> 開場 · <b>19:30</b> 開演</span><span>📍 <b>會員制場地</b></span><span>主辦 CELESTIA</span><span class="verified" title="本場資料最後核實日期 2026-12-15">核實於 12-15</span></div>
+<div class="lineup"><span class="lchip">CELESTIA</span><span class="lchip">Itamiito</span><span class="lchip">FBI</span><span class="lchip">Synchro Soul</span><span class="lchip">○○チルドレン</span><span class="lchip">りな×スズ</span><span class="lchip">Please Wait あ Moment</span></div></div>
+<div class="ev-side"><div class="price">票價由<b> $220</b> 起<span class="drink">另加 1 Drink $20</span></div>
+<div class="ev-btns"><a class="btn btn-ghost" href="/events/celestia-1206/">詳情</a><a class="btn btn-ghost" href="/events/celestia-1206/">獨立頁</a></div></div>
+</article>
 <footer>本站只作編輯整理並連結主辦方表單／IG，不經手付款與報名內容。最後核實於 2026-12-18，以主辦方最新公布為準。</footer></main>
 <nav class="mobilenav"><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/idols/">成員</a><a href="/support/">應援</a><a href="/#oshi">我推</a><a href="/venues/">場地</a></nav>
 </body></html>
