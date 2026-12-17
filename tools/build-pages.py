@@ -64,11 +64,9 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 @media(max-width:760px){.ggrid{grid-template-columns:1fr}}
 .nav .logo{display:flex;align-items:center;gap:11px}.logo-mark{width:34px;height:34px;border-radius:50%;flex:none;position:relative;background:conic-gradient(from 210deg,#7fc8db,#f2a3c0,#8fd3bd,#7fc8db);box-shadow:0 8px 24px -12px rgba(46,110,140,.25)}.logo-mark::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px}.logo small{display:block;font-size:9px;letter-spacing:.2em;white-space:nowrap;color:#93a7b5;font-weight:700}
 .ig-embed{min-height:120px;display:flex;justify-content:center;margin:14px 0}.ig-embed .instagram-media{max-width:540px!important;width:100%!important;margin:0 auto!important}
-.mem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:14px}
-.mem-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:linear-gradient(140deg,#fde8f1,#e3f0fb 55%,#e2f5ee)}
-.mem-card .ig-embed{margin:10px 0 0;min-height:120px;align-items:center}
-.mem-card .ig-embed a{font-weight:700;color:#b04a7d}
-@media(max-width:760px){.mem-grid{grid-template-columns:1fr}}
+/* 成員名單（CEO 2026-12-18）：直接嵌入成員 IG 官方頁面，不自製卡片包裝，只留姓名標示 */
+.mem-name{font-weight:900;font-size:17px;margin:22px 0 6px}
+.mem-ig{margin:0 0 10px}.mem-ig .instagram-media{max-width:540px!important;width:100%!important;margin:0 auto!important}
 """
 def page(path, title, desc, body, og_type="website", extra="", logo=True):
     url = f"https://chikascene.com{path}"
@@ -139,26 +137,15 @@ for g in GR:
     _mem = MEMBERS_BY_IG.get(g.get("ig"), [])
     members_html = ""
     if _mem:
-        # CEO 2026-12-18：成員名單直接用 IG 卡片（官方嵌入）；有成員 IG 顯示 IG 卡片，無 IG 保留名單行
-        def _mem_meta(m):
-            return " · ".join(E(x) for x in [m.get("colorName",""), m.get("grade",""), m.get("club",""), ("生日 "+m["birthday"]) if m.get("birthday") else ""] if x)
-        _cards = "".join(
-            f'<div class="mem-card"><b>{E(m.get("name",""))}</b> <span class="meta">{E(m.get("romaji",""))}</span><br>'
-            f'<span class="meta">{_mem_meta(m)}</span>'
-            + (f'<br><span class="meta">{E(m["note"])}</span>' if m.get("note") else "")
-            + f'<div class="ig-embed" data-mem-ig="{E(m["ig"])}"><a href="https://www.instagram.com/{E(m["ig"])}/" target="_blank" rel="noopener">在 Instagram 查看 @{E(m["ig"])}</a></div></div>'
-            for m in _mem if m.get("ig"))
-        _rows = "".join(
-            f'<div style="display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)">'
-            f'<div style="width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:22px;background:{E(m.get("grad","var(--bg)"))}">{E(m.get("emoji",""))}</div>'
-            f'<div><b>{E(m.get("name",""))}</b> <span class="meta">{E(m.get("romaji",""))}</span><br>'
-            f'<span class="meta">{_mem_meta(m)}</span>'
-            + (f'<br><span class="meta">{E(m["note"])}</span>' if m.get("note") else "")
-            + "</div></div>" for m in _mem if not m.get("ig"))
+        # CEO 2026-12-18：直接嵌入成員 IG 官方頁面本身，不自製卡片包裝，只留姓名標示；無 IG 只留姓名
+        _items = "".join(
+            f'<p class="mem-name">{E(m.get("name",""))}</p>'
+            + (f'<div class="mem-ig" data-mem-ig><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/{E(m["ig"])}/" data-instgrm-version="14"><a href="https://www.instagram.com/{E(m["ig"])}/" target="_blank" rel="noopener">@{E(m["ig"])}</a></blockquote></div>' if m.get("ig") else "")
+            for m in _mem)
         _script = ""
-        if _cards:
-            _script = """<script>(function(){var boxes=document.querySelectorAll('[data-mem-ig]');if(!boxes.length)return;function process(){if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process();}function ensure(cb){if(window.instgrm&&window.instgrm.Embeds){cb();return;}if(window.__igEmbedLoading){window.__igEmbedQueue.push(cb);return;}window.__igEmbedLoading=true;window.__igEmbedQueue=[cb];var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=function(){window.__igEmbedQueue.forEach(function(f){f();});window.__igEmbedQueue=[];};document.body.appendChild(s);}function load(box){if(box.dataset.loaded)return;box.dataset.loaded='1';var h=box.getAttribute('data-mem-ig');var b=document.createElement('blockquote');b.className='instagram-media';b.setAttribute('data-instgrm-permalink','https://www.instagram.com/'+h+'/');b.setAttribute('data-instgrm-version','14');b.innerHTML='<a href="https://www.instagram.com/'+h+'/" target="_blank" rel="noopener">在 Instagram 查看 @'+h+'</a>';box.innerHTML='';box.appendChild(b);ensure(process);}if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);load(e.target);}});},{rootMargin:'600px 0px'});boxes.forEach(function(b){io.observe(b);});}else{boxes.forEach(load);}})();</script>"""
-        members_html = f'<div class="card"><h2>成員名單</h2><p class="meta">已核實 {len(_mem)} 位成員。名單核實中，成員 IG、出道時間與履歷逐團補核。</p>' + (f'<div class="mem-grid">{_cards}</div>' if _cards else "") + _rows + f'</div>{_script}'
+        if any(m.get("ig") for m in _mem):
+            _script = """<script>(function(){var boxes=document.querySelectorAll('[data-mem-ig]');if(!boxes.length)return;function process(){if(window.instgrm&&window.instgrm.Embeds)window.instgrm.Embeds.process();}function ensure(){if(window.instgrm&&window.instgrm.Embeds){process();return;}if(window.__igEmbedLoading)return;window.__igEmbedLoading=true;var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';s.onload=process;document.body.appendChild(s);}if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);ensure();}});},{rootMargin:'600px 0px'});boxes.forEach(function(b){io.observe(b);});}else{ensure();}})();</script>"""
+        members_html = f'<h2 style="margin-top:28px">成員名單</h2><p class="meta">已核實 {len(_mem)} 位成員，成員 Instagram 官方頁面直接嵌入。</p>' + _items + _script
     _ava = f'<div class="gava" style="--gc:{E(g.get("color","#e2edf2"))};width:72px;height:72px;margin-top:28px">{E(g.get("initial",""))}' + (f'<img src="{E(g["avatar"])}" alt="{E(g["name"])} 頭像" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if g.get("avatar") else "") + '</div>'
     body = f"""{_ava}<h1>{E(g['name'])}</h1><p class="meta">{E(g.get('jp',''))}</p>
 <div class="card"><p>{E(g.get('note',''))}</p><p>{''.join(f'<span class="chip">{E(t)}</span>' for t in g.get('tags',[]))}</p>{ig}
