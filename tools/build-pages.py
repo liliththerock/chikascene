@@ -67,9 +67,17 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 /* 成員名單（CEO 2026-12-18）：直接嵌入成員 IG 官方頁面，不自製卡片包裝，只留姓名標示 */
 .mem-name{font-weight:900;font-size:17px;margin:22px 0 6px}
 .mem-ig{margin:0 0 10px}.mem-ig .instagram-media{max-width:540px!important;width:100%!important;margin:0 auto!important}
+/* 獨立頁返回上一頁（CEO 2026-12-18）：logo 下左上角，只加此 icon */
+.backrow{margin:16px 0 -14px}.backbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 8px 24px -12px rgba(46,110,140,.25)}.backbtn:active{transform:scale(.96)}
 """
 def page(path, title, desc, body, og_type="website", extra="", logo=True):
     url = f"https://chikascene.com{path}"
+    # 獨立詳情頁（/events/<id>/、/groups/<slug>/、/venues/<id>/）才加返回；列表頁不加
+    _seg = [p for p in path.split("/") if p]
+    back = ('<div class="backrow"><button class="backbtn" type="button" aria-label="返回上一頁" '
+            'onclick="if(history.length>1){history.back()}else{location.href=\'/' + _seg[0] + '/\'}">'
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>'
+            '</button></div>') if len(_seg) >= 2 else ""
     doc = f"""<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{E(title)} — CHIKA SCENE</title><meta name="description" content="{E(desc)}">
@@ -79,7 +87,7 @@ def page(path, title, desc, body, og_type="website", extra="", logo=True):
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style>{extra}</head><body>
 <header><div class="nav">{'<a class="logo" href="/"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>' if logo else '<a class="logo" href="/">CHIKA SCENE</a>'}<a href="/events/">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="/#oshi">我推</a><a href="/venues/">場地</a><a href="/#help">支援</a></div></header>
-<main class="wrap">{body}
+<main class="wrap">{back}{body}
 <footer>本站只作編輯整理並連結主辦方表單／IG，不經手付款與報名內容。最後核實於 {E(data['DATA_UPDATED'])}，以主辦方最新公布為準。</footer></main>
 <nav class="mobilenav"><a href="/">主頁</a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="/#help">支援</a></nav>
 </body></html>"""
