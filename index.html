@@ -356,15 +356,15 @@ section[id]{scroll-margin-top:84px}
   .oshicount{padding:7px 12px;font-size:12.5px;margin-left:auto}
   .hero{padding-top:42px}
   .groups{grid-template-columns:1fr}
-  .event{grid-template-columns:44px 64px minmax(0,1fr);padding:15px;gap:11px}
-  .ev-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;width:100%}
+  .event{grid-template-columns:86px minmax(0,1fr);grid-template-areas:'date thumb' 'main main' 'side side';padding:16px;gap:12px 14px;align-items:start}.dateblock{grid-area:date}.thumb{grid-area:thumb}.ev-main{grid-area:main}.ev-side{grid-area:side}
+  .ev-side{grid-column:1/-1;flex-direction:column;align-items:stretch;gap:10px;width:100%}
   .price{white-space:nowrap}
   .price .drink{display:inline;margin-left:6px}
-  .ev-btns{flex:none}
+  .ev-btns{flex-wrap:wrap}.ev-btns .btn{flex:1;text-align:center}
   .ev-btns .btn{white-space:nowrap}
-  .thumb{height:104px;border-radius:12px;padding:8px}
+  .thumb{height:118px;border-radius:12px;padding:8px}
   .thumb span{font-size:13px}
-  .dateblock{padding-right:10px;white-space:nowrap}.dateblock .day{font-size:32px}.dateblock .ym{font-size:11px}
+  .dateblock{padding-right:8px;white-space:nowrap}.dateblock .day{font-size:32px}.dateblock .ym{font-size:10.5px;letter-spacing:.04em}
   .ev-main h3{font-size:18px}
   .ev-btns .btn{padding:11px 17px}
   .stats{gap:24px}
