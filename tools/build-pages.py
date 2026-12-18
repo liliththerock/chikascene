@@ -78,17 +78,17 @@ def page(path, title, desc, body, og_type="website", extra="", logo=True):
 <meta property="og:type" content="{og_type}"><meta property="og:url" content="{url}">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style>{extra}</head><body>
-<header><div class="nav">{'<a class="logo" href="/"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>' if logo else '<a class="logo" href="/">CHIKA SCENE</a>'}<a href="/events/">演出</a><a href="/groups/">團體</a><a href="/idols/">成員</a><a href="/support/">應援</a><a href="/#oshi">我推</a><a href="/venues/">場地</a><a href="/#help">支援</a></div></header>
+<header><div class="nav">{'<a class="logo" href="/"><span class="logo-mark"></span><span>CHIKA SCENE<small>HONG KONG CHIKA IDOL</small></span></a>' if logo else '<a class="logo" href="/">CHIKA SCENE</a>'}<a href="/events/">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="/#oshi">我推</a><a href="/venues/">場地</a><a href="/#help">支援</a></div></header>
 <main class="wrap">{body}
 <footer>本站只作編輯整理並連結主辦方表單／IG，不經手付款與報名內容。最後核實於 {E(data['DATA_UPDATED'])}，以主辦方最新公布為準。</footer></main>
-<nav class="mobilenav"><a href="/">主頁</a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/idols/">成員</a><a href="/support/">應援</a><a href="/#help">支援</a></nav>
+<nav class="mobilenav"><a href="/">主頁</a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="/#help">支援</a></nav>
 </body></html>"""
     out = os.path.join(ROOT, path.strip("/"), "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(doc)
     return path
 
-urls = ["/", "/events/", "/groups/", "/idols/", "/venues/", "/support/"]
+urls = ["/", "/events/", "/groups/", "/venues/", "/support/"]
 # event pages
 for ev in EV:
     past_note = ""

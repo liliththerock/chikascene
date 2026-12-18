@@ -229,3 +229,5 @@
 /groups/whimsical-crew /groups/whimsical-crew/ 301
 /groups/crew.html /groups/whimsical-crew/ 301
 /groups/crew /groups/whimsical-crew/ 301
+/idols/ / 301
+/idols/* / 301

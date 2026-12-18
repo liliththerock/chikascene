@@ -82,6 +82,12 @@ h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:14px
 .searchbar svg{flex:none;color:var(--ink-faint)}
 .searchbar input{flex:1;border:none;outline:none;font-size:15.5px;font-family:inherit;background:none;color:var(--ink);min-width:0}
 .searchbar input::placeholder{color:var(--ink-faint)}
+.member-results{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm)}
+.member-results a{display:flex;align-items:center;gap:10px;padding:11px 16px;color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--line);font-size:14.5px}
+.member-results a:last-child{border-bottom:none}
+.member-results b{font-weight:900}.member-results span{color:var(--ink-soft,#5a6d7c);font-size:13px}
+.member-results .mr-head{padding:9px 16px;font-size:12px;font-weight:900;letter-spacing:.2em;color:var(--sky-deep)}
+
 .btn{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:14.5px;
   padding:12px 24px;border-radius:999px;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap}
 .btn:active{transform:scale(.97)}
@@ -412,9 +418,10 @@ section[id]{scroll-margin-top:84px}
         <p class="hero-sub">香港地下偶像場景的演出日誌與團體檔案。每一場的時間、陣容、票價與預約方式，逐場核實後收錄——不必再翻遍每個團體的限時動態。</p>
         <form class="searchbar" id="searchForm">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-          <input id="searchInput" type="search" placeholder="搜尋團體、演出、場地…例如 CELESTIA" autocomplete="off">
+          <input id="searchInput" type="search" placeholder="搜尋團體、成員、演出、場地…例如 CELESTIA" autocomplete="off">
           <button class="btn btn-primary" type="submit">搜尋</button>
         </form>
+        <div id="memberResults" class="member-results" hidden></div>
         <div class="chips" id="quickChips">
           <button class="chip" data-quick="upcoming">近期演出</button>
           <button class="chip" data-quick="countdown">跨年場次</button>
@@ -514,7 +521,7 @@ section[id]{scroll-margin-top:84px}
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
 <div class="toast" id="toast"></div>
-<nav class="mobilenav"><a href="/">主頁</a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/idols/">成員</a><a href="/support/">應援</a><a href="/#help">支援</a></nav>
+<nav class="mobilenav"><a href="/">主頁</a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="/#help">支援</a></nav>
 <script>
 /* ============ 資料（來源：主辦方公開帖文；每日自動更新只改 DATA_UPDATED 與 EVENTS） ============
    逐場核實日期（建議 #85）：每場 verifiedAt 是該場最後對來源帖文核實的日期，卡片顯示「核實於 MM-DD」，
@@ -875,6 +882,7 @@ const VENUES = [
    meta:["購票後通知","請留意電郵"]}
 ];
 </script>
+<script src="assets/groups-data.js"></script>
 <script>
 /* ============ 狀態與工具 ============ */
 const $ = s => document.querySelector(s);
@@ -1060,7 +1068,7 @@ ${bookButton(ev, past)}
 }
 function resetFilters(){
 eventFilter = "upcoming"; query = ""; lineupFilter = "";
-$("#searchInput").value = "";
+$("#searchInput").value = ""; renderMemberResults("");
 $$("#eventFilters .chip").forEach(c => c.classList.toggle("on", c.dataset.filter === "upcoming"));
 renderEvents();
 }
@@ -1374,16 +1382,34 @@ $$("#eventFilters .chip").forEach(x => x.classList.toggle("on", x.dataset.filter
 renderEvents();
 $("#events").scrollIntoView({behavior:"smooth"});
 });
+
+/* 成員庫進搜索欄（CEO 2026-12-18）：搜成員名出結果，點進所屬團頁；成員頁已刪 */
+function renderMemberResults(q){
+  const box = $("#memberResults"); if(!box) return;
+  q = (q||"").trim().toLowerCase();
+  if(!q || !window.CHIKA_MEMBERS){ box.hidden = true; box.innerHTML = ""; return; }
+  const gBySlug = {}; (window.CHIKA_GROUPS||[]).forEach(g => gBySlug[g.slug] = g);
+  const hits = window.CHIKA_MEMBERS.filter(m =>
+    [m.name, m.romaji, m.ig].some(v => v && v.toLowerCase().includes(q))).slice(0,8);
+  if(!hits.length){ box.hidden = true; box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="mr-head">成員</div>` + hits.map(m => {
+    const g = gBySlug[m.group];
+    const home = g && GROUPS.find(x => x.ig && g.ig && x.ig.toLowerCase() === g.ig.toLowerCase());
+    const href = home ? `/groups/${groupSlug(home)}/` : "/groups/";
+    return `<a href="${href}"><b>${esc(m.name)}</b><span>${esc(g ? (g.short||g.name) : m.group)}${m.ig ? " · @"+esc(m.ig) : ""}</span></a>`;
+  }).join("");
+  box.hidden = false;
+}
 $("#searchForm").addEventListener("submit", e => {
 e.preventDefault();
-query = $("#searchInput").value.trim(); lineupFilter = "";
+query = $("#searchInput").value.trim(); lineupFilter = ""; renderMemberResults(query);
 if(query) eventFilter = "all";
 $$("#eventFilters .chip").forEach(x => x.classList.toggle("on", x.dataset.filter === eventFilter));
 renderEvents();
 $("#events").scrollIntoView({behavior:"smooth"});
 });
 $("#searchInput").addEventListener("input", e => {
-query = e.target.value.trim(); lineupFilter = "";
+query = e.target.value.trim(); lineupFilter = ""; renderMemberResults(query);
 if(query) eventFilter = "all";
 renderEvents();
 });
