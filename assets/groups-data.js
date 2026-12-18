@@ -755,6 +755,167 @@ window.CHIKA_GROUPS = [
     ],
     "note": "香港活動演出團體，最新動向見官方 Instagram。"
   }
+  ,{
+    "slug": "vocallide",
+    "name": "Vocallide",
+    "short": "Vocallide",
+    "jp": "ᴠᴏᴄᴀʟʟɪᴅᴇ",
+    "initial": "V",
+    "ig": "vocallide",
+    "color": "linear-gradient(140deg,#f2a3c0,#e26d9c)",
+    "tags": [
+      "活躍中"
+    ],
+    "note": "2026 年 12 月 12 日初披露，最新演出與動向見官方 Instagram。"
+  }
+  ,{
+    "slug": "melty-glitch",
+    "name": "Melty♡Glitch",
+    "short": "Melty♡Glitch",
+    "jp": "Melty♡Glitch",
+    "initial": "M",
+    "ig": "melty_glitch",
+    "color": "linear-gradient(140deg,#a8d8ea,#5aa7c7)",
+    "tags": [
+      "活躍中"
+    ],
+    "note": "香港地下偶像團體，最新演出與動向見官方 Instagram。"
+  }
+  ,{
+    "slug": "lullaby-info",
+    "name": "Lullaby",
+    "short": "Lullaby",
+    "jp": "Lullaby",
+    "initial": "L",
+    "ig": "lullaby.info",
+    "color": "linear-gradient(140deg,#8fd3bd,#4a9d80)",
+    "tags": [
+      "活躍中"
+    ],
+    "note": "2025 年 9 月 28 日初披露 LIVE，最新演出與動向見官方 Instagram。"
+  }
+  ,{
+    "slug": "mobellia-official",
+    "name": "Mobéllia",
+    "short": "Mobéllia",
+    "jp": "Mobéllia",
+    "initial": "M",
+    "ig": "mobellia.official",
+    "color": "linear-gradient(140deg,#f0d48a,#d9a94e)",
+    "tags": [
+      "活躍中"
+    ],
+    "note": "2026 年 9 月 30 日發佈第一首單曲，最新演出與動向見官方 Instagram。"
+  }
+  ,{
+    "slug": "jokers-info",
+    "name": "JOKERS",
+    "short": "JOKERS",
+    "jp": "JOKERS",
+    "initial": "J",
+    "ig": "jokers_info",
+    "color": "linear-gradient(140deg,#c9b8e8,#8d7fc4)",
+    "tags": [
+      "活躍中"
+    ],
+    "note": "Ace Mode 小分隊，Moon 與 Sona 二人組；最新演出與動向見官方 Instagram。"
+  }
+  ,{
+    "slug": "kohaku-e-official",
+    "name": "琥珀エトワール",
+    "short": "琥珀エトワール",
+    "jp": "琥珀エトワール",
+    "initial": "琥",
+    "ig": "kohaku.e_official",
+    "color": "linear-gradient(140deg,#f3b8a0,#e07a5f)",
+    "tags": [
+      "活躍中"
+    ],
+    "note": "香港地下偶像團體，最新演出與動向見官方 Instagram。"
+  }
+  ,{
+    "slug": "verimate-info",
+    "name": "VERIMATE",
+    "short": "VERIMATE",
+    "jp": "ベリメイト",
+    "initial": "V",
+    "ig": "verimate_info",
+    "color": "linear-gradient(140deg,#f2a3c0,#e26d9c)",
+    "tags": [
+      "活躍中"
+    ],
+    "note": "香港地下偶像團體，最新演出與動向見官方 Instagram。"
+  }
+  ,{
+    "slug": "empower-desuu",
+    "name": "エンパワー",
+    "short": "エンパワー",
+    "jp": "エンパワー",
+    "initial": "エ",
+    "ig": "empower_desuu",
+    "color": "linear-gradient(140deg,#a8d8ea,#5aa7c7)",
+    "tags": [
+      "翻唱舞團",
+      "活躍中"
+    ],
+    "note": "香港活動演出團體，最新動向見官方 Instagram。"
+  }
+  ,{
+    "slug": "zerogravity-utg",
+    "name": "Zero Gravity",
+    "short": "Zero Gravity",
+    "jp": "Zero Gravity",
+    "initial": "Z",
+    "ig": "zerogravity.utg",
+    "color": "linear-gradient(140deg,#8fd3bd,#4a9d80)",
+    "tags": [
+      "翻唱舞團",
+      "活躍中"
+    ],
+    "note": "香港活動演出團體，最新動向見官方 Instagram。"
+  }
+  ,{
+    "slug": "jojimoe-hh-official",
+    "name": "酒姬萌",
+    "short": "酒姬萌",
+    "jp": "酒姬萌",
+    "initial": "酒",
+    "ig": "jojimoe_hh_official",
+    "color": "linear-gradient(140deg,#f0d48a,#d9a94e)",
+    "tags": [
+      "翻唱舞團",
+      "活躍中"
+    ],
+    "note": "香港活動演出團體，最新動向見官方 Instagram。"
+  }
+  ,{
+    "slug": "mame-mimomu",
+    "name": "Mame 豆子",
+    "short": "Mame 豆子",
+    "jp": "Mame 豆子",
+    "initial": "M",
+    "ig": "mame._.mimomu",
+    "color": "linear-gradient(140deg,#c9b8e8,#8d7fc4)",
+    "tags": [
+      "翻唱舞團",
+      "活躍中"
+    ],
+    "note": "香港活動演出團體，最新動向見官方 Instagram。"
+  }
+  ,{
+    "slug": "team-blush",
+    "name": "Team Blush",
+    "short": "Team Blush",
+    "jp": "Team Blush",
+    "initial": "T",
+    "ig": "team.blush_",
+    "color": "linear-gradient(140deg,#f3b8a0,#e07a5f)",
+    "tags": [
+      "翻唱舞團",
+      "活躍中"
+    ],
+    "note": "香港活動演出團體，最新動向見官方 Instagram。"
+  }
 ];
 window.CHIKA_MEMBERS = [
   {
@@ -5012,5 +5173,192 @@ window.CHIKA_MEMBERS = [
     "quote": "",
     "ig": "ching._.fbi",
     "note": "生日 10月10日；智力擔當；團體 bio 列名"
+  }
+  ,{
+    "slug": "hoshinoshino-vocallide",
+    "group": "vocallide",
+    "name": "星野シノ",
+    "romaji": "",
+    "emoji": "星",
+    "initial": "星",
+    "color": "#f2a3c0",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#f2a3c0,#e26d9c)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "hoshinoshino_vocallide",
+    "note": "2026-12-19 普查核實"
+  }
+  ,{
+    "slug": "chie-meltyglitch",
+    "group": "melty-glitch",
+    "name": "Chie",
+    "romaji": "",
+    "emoji": "C",
+    "initial": "C",
+    "color": "#f2a3c0",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#a8d8ea,#5aa7c7)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "chie_meltyglitch",
+    "note": "2026-12-19 普查核實"
+  }
+  ,{
+    "slug": "lullaby-info-2",
+    "group": "lullaby-info",
+    "name": "星海鈴璃",
+    "romaji": "",
+    "emoji": "星",
+    "initial": "星",
+    "color": "#f2a3c0",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#8fd3bd,#4a9d80)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "",
+    "note": "2026-12-19 普查核實"
+  }
+  ,{
+    "slug": "lullaby-info-3",
+    "group": "lullaby-info",
+    "name": "海木茉央",
+    "romaji": "",
+    "emoji": "海",
+    "initial": "海",
+    "color": "#f2a3c0",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#8fd3bd,#4a9d80)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "",
+    "note": "2026-12-19 普查核實"
+  }
+  ,{
+    "slug": "lullaby-info-4",
+    "group": "lullaby-info",
+    "name": "湊伊希",
+    "romaji": "",
+    "emoji": "湊",
+    "initial": "湊",
+    "color": "#f2a3c0",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#8fd3bd,#4a9d80)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "",
+    "note": "2026-12-19 普查核實"
+  }
+  ,{
+    "slug": "lullaby-info-5",
+    "group": "lullaby-info",
+    "name": "紫崎瑠璃乃",
+    "romaji": "",
+    "emoji": "紫",
+    "initial": "紫",
+    "color": "#f2a3c0",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#8fd3bd,#4a9d80)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "",
+    "note": "2026-12-19 普查核實"
+  }
+  ,{
+    "slug": "lullaby-info-6",
+    "group": "lullaby-info",
+    "name": "淺羽梓",
+    "romaji": "",
+    "emoji": "淺",
+    "initial": "淺",
+    "color": "#f2a3c0",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#8fd3bd,#4a9d80)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "",
+    "note": "2026-12-19 普查核實"
+  }
+  ,{
+    "slug": "jokers-info-7",
+    "group": "jokers-info",
+    "name": "Moon",
+    "romaji": "",
+    "emoji": "M",
+    "initial": "M",
+    "color": "#f2a3c0",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#c9b8e8,#8d7fc4)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "",
+    "note": "2026-12-19 普查核實"
+  }
+  ,{
+    "slug": "jokers-info-8",
+    "group": "jokers-info",
+    "name": "Sona",
+    "romaji": "",
+    "emoji": "S",
+    "initial": "S",
+    "color": "#f2a3c0",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#c9b8e8,#8d7fc4)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "",
+    "note": "2026-12-19 普查核實"
+  }
+  ,{
+    "slug": "team-blush-9",
+    "group": "team-blush",
+    "name": "黑喰矢風",
+    "romaji": "",
+    "emoji": "黑",
+    "initial": "黑",
+    "color": "#f2a3c0",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#f3b8a0,#e07a5f)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "",
+    "note": "2026-12-19 普查核實"
+  }
+  ,{
+    "slug": "team-blush-10",
+    "group": "team-blush",
+    "name": "神呪りあ",
+    "romaji": "",
+    "emoji": "神",
+    "initial": "神",
+    "color": "#f2a3c0",
+    "colorName": "",
+    "grad": "linear-gradient(140deg,#f3b8a0,#e07a5f)",
+    "birthday": "",
+    "club": "",
+    "grade": "",
+    "quote": "",
+    "ig": "",
+    "note": "2026-12-19 普查核實"
   }
 ];
