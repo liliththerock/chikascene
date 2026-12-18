@@ -14,6 +14,7 @@
 h1{font-family:"Shippori Mincho","Noto Serif TC",serif;font-size:clamp(24px,5vw,36px);line-height:1.35;margin:34px 0 10px}
 .meta{color:var(--soft);font-size:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:16px 0}
 .card ul{padding-left:1.2em}.card li{margin:4px 0}
+.totop{position:fixed;right:18px;bottom:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 10px 28px -10px rgba(46,110,140,.4);z-index:10;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .18s ease}.totop.show{opacity:1;pointer-events:auto}.totop:active{transform:scale(.94)}@media(max-width:760px){.totop{bottom:84px;right:16px}}
 .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:3px 4px 3px 0;font-size:13.5px;background:#fff}
 .btn{display:inline-block;background:var(--sakura);color:#fff;font-weight:800;border-radius:999px;padding:11px 26px;text-decoration:none;margin:8px 8px 0 0}
 .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)}table{width:100%;border-collapse:collapse}td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -59,4 +60,4 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 <h2>相關演出</h2><div class="list"><a href="/events/frontier-1227/">2026-12-27 · Girls in The Frontier（日部・夜部）</a><a href="/events/popstar-countdown/">2026-12-31 · PoP Star New Year Countdown Party 2027</a><a href="/events/popstar-mini20/">2027-01-01 · PoP Star mini live vol.20</a></div>
 <footer>本站只作編輯整理並連結主辦方表單／IG，不經手付款與報名內容。最後核實於 2026-12-18，以主辦方最新公布為準。</footer></main>
 <nav class="mobilenav"><a href="/">主頁</a><a href="/events/">演出</a><a href="/groups/">團體</a><a href="/support/">應援</a><a href="/#help">支援</a></nav>
-</body></html>
+<button class="totop" type="button" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button><script>(function(){var b=document.querySelector(".totop");if(!b)return;function f(){b.classList.toggle("show",window.scrollY>400)}window.addEventListener("scroll",f,{passive:true});f()})();</script></body></html>
