@@ -294,6 +294,14 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:44px 0 110px;bac
   transform:translateX(105%);transition:transform .34s cubic-bezier(.32,.9,.3,1);
   box-shadow:-24px 0 60px rgba(33,48,62,.25);overflow-y:auto}
 .drawer.open{transform:none}
+.overlay.dim{background:rgba(33,48,62,.38)}
+a.lchip{text-decoration:none;display:inline-block}
+.dr-members{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+@media(max-width:640px){
+.drawer.group-sheet{top:auto;left:0;right:0;bottom:0;width:100%;max-height:88dvh;border-radius:24px 24px 0 0;
+  transform:translateY(105%);box-shadow:0 -24px 60px rgba(33,48,62,.25)}
+.drawer.group-sheet.open{transform:none}
+}
 .dr-hero{padding:34px 32px 26px;color:#fff;position:relative}
 .dr-hero .pill{background:rgba(255,255,255,.22);color:#fff}
 .dr-hero h3{font-family:"Shippori Mincho","Noto Serif TC",serif;font-size:29px;line-height:1.4;margin-top:14px;font-weight:800}
@@ -1168,7 +1176,7 @@ ${statusPill(ev)}${deadlinePill(ev)}
 <span class="verified${vStale? " stale": ""}" title="本場資料最後核實日期 ${verifiedAt(ev)}">核實於 ${verifiedAt(ev).slice(5)}${vStale? ` · ${vAge} 日未更新`: ""}</span>
 </div>
 <div class="lineup">${ev.lineup.map(n =>
-`<button class="lchip ${[...oshi].some(o => n.toLowerCase().includes(o.toLowerCase()))? "oshi": ""}" data-lineup="${esc(n)}" title="只看 ${esc(n)} 的場次">${esc(n)}</button>`).join("")}
+`<button class="lchip ${[...oshi].some(o => n.toLowerCase().includes(o.toLowerCase()))? "oshi": ""}" data-lineup="${esc(n)}" title="查看 ${esc(n)} 檔案">${esc(n)}</button>`).join("")}
 </div>
 </div>
 <div class="ev-side">
@@ -1258,7 +1266,7 @@ ${ev.id==="popstar-countdown"? `<div class="tl-row"><time>23:59</time><span><b>�
 <div class="tl-row"><time>終演後</time><span>物販 / 特典會（以主辦方當日公布為準）</span></div>
 </div></div>
 <div class="dr-sec"><h4>出演陣容 LINEUP</h4>
-<div class="lineup" style="margin-top:0">${ev.lineup.map(n => `<span class="lchip">${esc(n)}</span>`).join("")}</div>
+<div class="lineup" style="margin-top:0">${ev.lineup.map(n => `<button class="lchip" data-lineup="${esc(n)}" title="查看 ${esc(n)} 檔案">${esc(n)}</button>`).join("")}</div>
 </div>
 <div class="dr-sec"><h4>票價 TICKETS</h4>
 ${ev.tickets.map(t => { const dl = ticketDeadlineTs(ev, t); const expired = !!dl && dl.ts <= Date.now();
@@ -1278,8 +1286,8 @@ ${bookButton(ev, past)}
 </div>
 <p class="src">來源：<a href="${ev.sourceUrl}" target="_blank" rel="noopener">${esc(ev.sourceName)}</a><br>核實日期 ${verifiedAt(ev)}，如有變動以主辦方公布為準。</p>
 </div>`;
-$("#overlay").classList.add("open");
-const dr = $("#drawer"); dr.classList.add("open"); dr.setAttribute("aria-hidden","false");
+$("#overlay").classList.add("open"); $("#overlay").classList.remove("dim");
+const dr = $("#drawer"); dr.classList.remove("group-sheet"); dr.classList.add("open"); dr.setAttribute("aria-hidden","false");
 
 $("#drClose").onclick = closeDrawer;
 loadIgPost(ev);
@@ -1360,6 +1368,67 @@ sc.async = true; sc.src = "https://www.instagram.com/embed.js";
 sc.onload = () => { igScriptState = "loaded"; process(); };
 document.body.appendChild(sc);
 }
+
+/* ============ 演出標籤 → 團體卡（CEO 2026-12-18：點標籤右邊彈出該團） ============
+   配對順序：GROUPS 團名/日文名 → CHIKA_GROUPS short/name（以 ig 對回 GROUPS）→ 成員名（CHIKA_MEMBERS）。
+   全部配唔到（個人名義／翻唱團／待核實）就彈待核實卡，只列站內已有場次，唔捏造簡介或 IG。 */
+function normName(x){ return String(x||"").toLowerCase().replace(/[（(].*?[）)]/g,"").replace(/[\s♡♥☆★・.\-_'’]/g,""); }
+function resolveLineup(name){
+const key = normName(name); if(!key) return null;
+let g = GROUPS.find(x => normName(x.name) === key || normName(x.jp) === key);
+if(g) return {group:g};
+g = GROUPS.find(x => { const a = normName(x.name), b = normName(x.jp);
+  return (a && (a.includes(key) || key.includes(a))) || (b && b.length >= 2 && (b.includes(key) || key.includes(b))); });
+if(g) return {group:g};
+const cg = (window.CHIKA_GROUPS||[]).find(x => [x.name,x.short,x.jp].some(v => normName(v) === key));
+if(cg){ g = GROUPS.find(x => (cg.ig && x.ig && x.ig.toLowerCase() === cg.ig.toLowerCase()) || normName(x.name) === normName(cg.name));
+  if(g) return {group:g}; }
+const m = (window.CHIKA_MEMBERS||[]).find(x => normName(x.name) === key ||
+  (key.length >= 2 && normName(x.name).includes(key)));
+if(m){ const mg = (window.CHIKA_GROUPS||[]).find(x => x.slug === m.group);
+  g = mg && GROUPS.find(x => (mg.ig && x.ig && x.ig.toLowerCase() === mg.ig.toLowerCase()) || normName(x.name) === normName(mg.name));
+  return {member:m, group:g || null, memberGroup:mg || null}; }
+return null;
+}
+function groupMembersHtml(g){
+const cg = (window.CHIKA_GROUPS||[]).find(x => (g.ig && x.ig && x.ig.toLowerCase() === g.ig.toLowerCase()) || normName(x.name) === normName(g.name));
+if(!cg) return "";
+const ms = (window.CHIKA_MEMBERS||[]).filter(m => m.group === cg.slug);
+if(!ms.length) return "";
+return `<h4 class="dr-h">成員 MEMBERS</h4><div class="dr-members">${ms.map(m => m.ig
+  ? `<a class="lchip" href="https://www.instagram.com/${esc(m.ig)}/" target="_blank" rel="noopener" title="@${esc(m.ig)}">${esc(m.name)}</a>`
+  : `<span class="lchip">${esc(m.name)}</span>`).join("")}</div>`;
+}
+function openLineupCard(name){
+const hit = resolveLineup(name);
+if(hit && hit.group && !hit.member){ openGroup(hit.group.name); return; }
+const evs = EVENTS.filter(ev => ev.lineup.some(n => normName(n) === normName(name)))
+  .sort((a,b) => a.date.localeCompare(b.date));
+const m = hit && hit.member, mg = hit && hit.memberGroup;
+$("#drawer").innerHTML = `
+<button class="dr-close" id="drClose" aria-label="關閉">✕</button>
+<div class="dr-hero" style="background:${m && m.grad ? esc(m.grad) : "linear-gradient(140deg,#f6c3d7,#d96b97)"}">
+<div class="dr-hero-in">
+<span class="pill pill-open">${m ? "成員" : "檔案待核實"}</span>
+<h3>${esc(m ? m.name : name)}</h3>
+<p>${m ? esc(mg ? mg.name : "") + (m.note ? " · " + esc(m.note) : "") + (m.ig ? "<br>@" + esc(m.ig) : "")
+       : "站內團體檔案尚未核實到這一團／這一位，簡介與官方 IG 待核實後補上。"}</p>
+</div>
+</div>
+<div class="dr-body">
+${evs.length ? `<h4 class="dr-h">站內場次</h4>` + evs.map(ev => { const d = dObj(ev.date);
+  return `<p class="g-next" style="margin-bottom:10px"><b>${d.getMonth()+1}/${d.getDate()}（週${DOW_ZH[d.getDay()]}）${ev.start}</b> · ${esc(ev.title)}<br>${esc(ev.venue)}</p>`; }).join("") : ""}
+<div class="dr-actions">
+${hit && hit.group ? `<button class="btn btn-ghost" data-open-group="${esc(hit.group.name)}">所屬團體檔案</button>` : ""}
+<button class="btn btn-ghost" data-view-lineup="${esc(name)}">看她的場次</button>
+${m && m.ig ? `<a class="btn btn-sakura" href="https://www.instagram.com/${esc(m.ig)}/" target="_blank" rel="noopener">前往 Instagram</a>` : ""}
+</div>
+</div>`;
+$("#overlay").classList.add("open","dim");
+const dr = $("#drawer"); dr.classList.add("group-sheet","open"); dr.setAttribute("aria-hidden","false");
+dr.scrollTop = 0;
+$("#drClose").addEventListener("click", closeDrawer);
+}
 function openGroup(name){
 const g = GROUPS.find(x => x.name === name); if(!g) return;
 const nx = nextShow(g.name), nd = nx? dObj(nx.date): null, on = oshi.has(g.name);
@@ -1383,20 +1452,21 @@ ${g.avatar? `<img class="dr-avatar" src="${esc(g.avatar)}" alt="${esc(g.name)} �
 <button class="btn btn-ghost" data-view-group="${esc(g.name)}">看她的場次</button>
 ${g.ig? `<a class="btn btn-sakura" href="https://www.instagram.com/${g.ig}/" target="_blank" rel="noopener">前往 Instagram</a>`: ""}
 </div>
+${groupMembersHtml(g)}
 ${groupVideoHtml(g.name)}
 ${g.ig? `<h4 class="dr-h">Instagram 最新帖文</h4><div class="ig-embed-wrap" id="igEmbed"></div>
 <p class="src">由 Instagram 官方嵌入即時載入，顯示該帳號最新帖文；如對方關閉嵌入或帳號轉為私人，將無法顯示。</p>`
 : `<p class="src">官方 Instagram 帳號尚待核實，核實後會在這裡嵌入最新帖文。</p>`}
 </div>`;
-$("#overlay").classList.add("open");
-const dr = $("#drawer"); dr.classList.add("open"); dr.setAttribute("aria-hidden","false");
-dr.scrollTop = 0; 
+$("#overlay").classList.add("open","dim");
+const dr = $("#drawer"); dr.classList.add("group-sheet","open"); dr.setAttribute("aria-hidden","false");
+dr.scrollTop = 0;
 $("#drClose").addEventListener("click", closeDrawer);
 if(g.ig) loadIgEmbed(g.ig);
 }
 function closeDrawer(){
-$("#overlay").classList.remove("open");
-const dr = $("#drawer"); dr.classList.remove("open"); dr.setAttribute("aria-hidden","true");
+$("#overlay").classList.remove("open","dim");
+const dr = $("#drawer"); dr.classList.remove("open","group-sheet"); dr.setAttribute("aria-hidden","true");
 
 }
 function downloadICS(ev){
@@ -1417,10 +1487,14 @@ document.addEventListener("click", e => {
 const open = e.target.closest("[data-open-event]");
 if(open){ openEvent(open.dataset.openEvent); return;}
 const lc = e.target.closest("[data-lineup]");
-if(lc){
-lineupFilter = lc.dataset.lineup; eventFilter = "all"; query = "";
+if(lc){ openLineupCard(lc.dataset.lineup); return; }
+const og = e.target.closest("[data-open-group]");
+if(og){ openGroup(og.dataset.openGroup); return; }
+const vl = e.target.closest("[data-view-lineup]");
+if(vl){
+lineupFilter = vl.dataset.viewLineup; eventFilter = "all"; query = "";
 $$("#eventFilters .chip").forEach(c => c.classList.toggle("on", c.dataset.filter === "all"));
-renderEvents();
+renderEvents(); closeDrawer();
 $("#events").scrollIntoView({behavior:"smooth"});
 toast(`只看 ${lineupFilter} 出演的場次`);
 return;
