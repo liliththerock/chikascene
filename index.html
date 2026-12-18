@@ -366,7 +366,7 @@ section[id]{scroll-margin-top:84px}
   .ev-btns .btn{white-space:nowrap}
   .thumb{height:118px;border-radius:12px;padding:8px}
   .thumb span{font-size:13px}
-  @media(max-width:640px){.event{grid-template-areas:'thumb thumb' 'date main' 'side side'}.thumb{height:auto;min-height:118px;padding:0;display:block}.thumb img{position:static;width:100%;height:auto;display:block}.thumb span{position:absolute;left:10px;bottom:10px}}
+  @media(max-width:640px){.event{grid-template-columns:minmax(0,1fr) 112px;grid-template-areas:'date thumb' 'main main' 'side side'}.thumb{height:auto;min-height:0;padding:0;display:block;justify-self:end;width:112px}.thumb img{position:static;width:100%;height:auto;display:block}.thumb span{position:absolute;left:8px;bottom:8px;font-size:12px}.thumb:not(:has(img)){min-height:92px;padding:8px}}
   .dateblock{padding-right:8px;white-space:nowrap}.dateblock .day{font-size:32px}.dateblock .ym{font-size:10.5px;letter-spacing:.04em}
   .ev-main h3{font-size:18px}
   .ev-btns .btn{padding:11px 17px}
