@@ -1,1 +1,19 @@
-{"$schema":"node_modules/wrangler/config-schema.json","assets":{"directory":"."},"compatibility_date":"2026-12-01","name":"chikascene","routes":[{"custom_domain":true,"pattern":"chikascene.com"},{"custom_domain":true,"pattern":"www.chikascene.com"}]}
+{
+  "name": "chikascene",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "custom_domain": true,
+      "pattern": "chikascene.com"
+    },
+    {
+      "custom_domain": true,
+      "pattern": "www.chikascene.com"
+    }
+  ]
+}
