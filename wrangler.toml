@@ -1,0 +1,11 @@
+name = "chikascene"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+routes = [
+  { pattern = "chikascene.com", custom_domain = true },
+  { pattern = "www.chikascene.com", custom_domain = true },
+]
+
+[assets]
+directory = "."
+binding = "ASSETS"
