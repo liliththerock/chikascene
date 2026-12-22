@@ -443,7 +443,7 @@ section[id]{scroll-margin-top:84px}
           <div class="stat"><b id="statEvents">–</b><span>近期演出</span></div>
           <div class="stat"><b id="statGroups">–</b><span>Idol 團體</span></div>
           <div class="stat"><b id="statDance">–</b><span>翻唱團體</span></div>
-          <div class="stat"><b id="statUpdated">12/18</b><span>最後核實</span></div>
+          <div class="stat"><b id="statUpdated">12/21</b><span>最後核實</span></div>
         </div>
       </div>
       <div class="feature">
@@ -496,7 +496,7 @@ section[id]{scroll-margin-top:84px}
       <button class="chip" data-filter="oshi">我的推し出演</button>
       <button class="chip" data-filter="past">近期回顧</button>
     </div>
-    <div class="note">最近核實於 <b id="noteUpdated">2026-12-18</b>，來源為主辦方公開帖文；每張場次卡標示該場「核實於」日期，未舉行場次 3 日或以上未再核實會轉色提示。標示「電郵通知」的場次為會員制活動，地址由主辦方於當日通知購票者；購票前請以主辦方最新公布為準。</div>
+    <div class="note">最近核實於 <b id="noteUpdated">2026-12-21</b>，來源為主辦方公開帖文；每張場次卡標示該場「核實於」日期，未舉行場次 3 日或以上未再核實會轉色提示。標示「電郵通知」的場次為會員制活動，地址由主辦方於當日通知購票者；購票前請以主辦方最新公布為準。</div>
     <div class="filter-status" id="filterStatus"></div>
     <div id="eventList"></div>
   </section>
@@ -538,7 +538,7 @@ section[id]{scroll-margin-top:84px}
    逐場核實日期（建議 #85）：每場 verifiedAt 是該場最後對來源帖文核實的日期，卡片顯示「核實於 MM-DD」，
    未舉行場次 3 日或以上未再核實會轉色提示。每日更新只把當日真正逐場核實過的場次 verifiedAt 改為當日，
    不要整批一起改，否則過期場次會被掩蓋；新場次上架時填上架核實日。缺 verifiedAt 時以 DATA_UPDATED 兜底。 */
-const DATA_UPDATED = "2026-12-19";
+const DATA_UPDATED = "2026-12-21";
 const POSTERS = new Set(["karnival-debut-1221","kyousou-2nd-1222","frontier-1227","kosaka-mirai-2nd-0107","momoi-pui-birthday-0108","mizore-birthday-0114","yakoboku-christmas-1224","arisukiri-birthday-0116","frontier-fiesta","popstar-countdown","popstar-mini20","celestia-1206"]);
 /* 首頁卡用已抓取海報圖（assets/events/，2026-12-18 CEO 定案沿用）；詳情抽屜保持嵌主辦方官方 IG 帖文 */
 const EVENTS = [
@@ -562,7 +562,7 @@ const EVENTS = [
   },
   {
     id:"kyousou-2nd-1222", title:"【The RHAPSODY : II】狂想セレナーデ 二周年 ONE MAN LIVE", organizer:"狂想 Serenade（Initial'Ks）",
-    date:"2026-12-22", verifiedAt:"2026-12-18", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"狂想\n二周年",
+    date:"2026-12-22", verifiedAt:"2026-12-21", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"狂想\n二周年",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"預約開放中", cls:"pill-hot"},
     lineup:["狂想 Serenade","Itamiito（O.A.）"],
@@ -600,7 +600,7 @@ const EVENTS = [
   },
   {
     id:"kosaka-mirai-2nd-0107", title:"《The Tryrannical Maidel》狐坂みらい 2周年 LIVE", organizer:"狐坂みらい（Kaleidoscope）",
-    date:"2027-01-07", verifiedAt:"2026-12-18", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"狐坂みらい\n2周年",
+    date:"2027-01-07", verifiedAt:"2026-12-21", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"狐坂みらい\n2周年",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"早鳥至 12/24", cls:"pill-hot"},
     lineup:["Kaleidoscope","King Killer","Karnival","Chotto Crazy","VERIMATE","蜜蜜","小心","いちり","茶鬼"],
@@ -618,7 +618,7 @@ const EVENTS = [
   },
   {
     id:"momoi-pui-birthday-0108", title:"Dawn of Doomsday — 桃井プイ 2027 生誕祭「終末の暁」", organizer:"桃井プイ（白日夢 Hakuchuumu）",
-    date:"2027-01-08", verifiedAt:"2026-12-18", open:"19:45", start:"20:15", thumb:"t-night", thumbText:"桃井プイ\n生誕祭",
+    date:"2027-01-08", verifiedAt:"2026-12-21", open:"19:45", start:"20:15", thumb:"t-night", thumbText:"桃井プイ\n生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"早鳥至 12/21", cls:"pill-hot"},
     lineup:["白日夢 Hakuchuumu","剣持無理（スパークル）","木花開イブ（ピュア恋物語）","Rua（Melty♡Glitch）","Bella","花見なる","東風ゆきは","高橋くみ","ゆずき"],
@@ -654,7 +654,7 @@ const EVENTS = [
   },
   {
     id:"yakoboku-christmas-1224", title:"YAKOBOKU主催「学園祭・クリスマスイブの約束」", organizer:"YAKOBOKU",
-    date:"2026-12-24", verifiedAt:"2026-12-18", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"学園祭\nクリスマスイブ",
+    date:"2026-12-24", verifiedAt:"2026-12-21", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"学園祭\nクリスマスイブ",
     venue:"旺角區（地址電郵通知）", venueNote:"詳細地址於 12 月 23 日晚以電郵通知購票者", venuePublic:false,
     tags:[], status:{text:"VIP 至 12/15", cls:"pill-hot"},
     lineup:["YAKOBOKU","花丸 HANAMARU","Kaleidoscope","M.A.D"],
@@ -670,7 +670,7 @@ const EVENTS = [
   },
   {
     id:"arisukiri-birthday-0116", title:"有栖キリ2026生誕祭「ボロ兎の贈りもの」", organizer:"有栖キリ（YAKOBOKU）",
-    date:"2027-01-16", verifiedAt:"2026-12-18", open:"18:00", start:"18:30", thumb:"t-night", thumbText:"有栖キリ\n生誕祭",
+    date:"2027-01-16", verifiedAt:"2026-12-21", open:"18:00", start:"18:30", thumb:"t-night", thumbText:"有栖キリ\n生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["YAKOBOKU","Twinkle☆Charm","Aconitine Schale","Itamiito","Toxic Enoch","朝日ひな","兎萌さき","水野ゆみ"],
@@ -802,7 +802,7 @@ const EVENTS = [
   },
   {
     id:"sayu-naomi-birthday-0102", title:"Sayu 宮崎なおみ 2027 生誕祭", organizer:"宮崎なおみ（Chotto Crazy）",
-    date:"2027-01-02", verifiedAt:"2026-12-18", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"宮崎なおみ\n生誕祭",
+    date:"2027-01-02", verifiedAt:"2026-12-21", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"宮崎なおみ\n生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["宮崎なおみ","木苺 FRUCTOSE","Chotto Crazy","かなえる","黑宮ゆうや","Ayamai","ゆら","天海さゆ","鬼川ルエ","実欏ミラ","雷暝一夕","愛実ほび"],
@@ -834,7 +834,7 @@ const EVENTS = [
   },
   {
     id:"tied-by-star-0108", title:"Stardust Novel 1st 主催 Live「TIED BY STAR vol.1」", organizer:"Stardust Novel",
-    date:"2027-01-08", verifiedAt:"2026-12-18", open:"18:30", start:"19:00", thumb:"t-night", thumbText:"TIED BY\nSTAR vol.1",
+    date:"2027-01-08", verifiedAt:"2026-12-21", open:"18:30", start:"19:00", thumb:"t-night", thumbText:"TIED BY\nSTAR vol.1",
     venue:"地址電郵通知", venueNote:"成功報名後以電郵通知場地地址", venuePublic:false,
     tags:[], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["Stardust Novel","Étoile Polaire","FOOLWISH","JOKERS","Ks♡ME","Kn♡ck Kn♡ck","Paradise","YAKOBOKU","儚月テレパシー"],
@@ -865,7 +865,7 @@ const EVENTS = [
   },
   {
     id:"linxinyu-birthday-0115", title:"林芯宇生誕祭 2026 ~ねいくるみ パーティー~", organizer:"林芯宇（PLEASE WAIT あMOMENT）",
-    date:"2027-01-15", verifiedAt:"2026-12-18", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"林芯宇\n生誕祭",
+    date:"2027-01-15", verifiedAt:"2026-12-21", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"林芯宇\n生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"預約待公布", cls:"pill-open"},
     lineup:["林芯宇","Étoile Polaire","儚月テレパシー","結局地獄","花澤めぐ","千夜まいか","Toshiko♡年子","Ayam","兔咲せいる","淵目宮森","花恋ふゆほ"],
@@ -1659,3 +1659,4 @@ $$("[data-copy-template]").forEach(b => b.addEventListener("click", () => {
 </script>
 <button class="totop" type="button" aria-label="回到頂部" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button><script>(function(){var b=document.querySelector(".totop");if(!b)return;function f(){b.classList.toggle("show",window.scrollY>400)}window.addEventListener("scroll",f,{passive:true});f()})();</script><style>.thumb:has(img){cursor:zoom-in}.poster-lb{position:fixed;inset:0;z-index:200;background:rgba(10,14,20,.88);display:none;align-items:center;justify-content:center;padding:20px}.poster-lb.open{display:flex}.poster-lb figure{position:relative;margin:0;line-height:0}.poster-lb img{display:block;max-width:calc(100vw - 40px);max-height:calc(100vh - 40px);object-fit:contain;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.5)}.poster-lb-x{position:absolute;top:10px;right:10px;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#21303e;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}</style><div class="poster-lb" id="posterLb" role="dialog" aria-label="海報放大"><figure><img alt="宣傳海報放大"><button class="poster-lb-x" type="button" aria-label="關閉">✕</button></figure></div><script>(function(){var lb=document.getElementById("posterLb");if(!lb)return;var img=lb.querySelector("img");function close(){lb.classList.remove("open");document.body.style.overflow=""}document.addEventListener("click",function(e){var t=e.target.closest(".thumb img");if(t){e.preventDefault();e.stopPropagation();img.src=t.currentSrc||t.src;img.alt=t.alt||"";lb.classList.add("open");document.body.style.overflow="hidden"}});lb.addEventListener("click",function(e){if(e.target===lb||e.target.closest(".poster-lb-x"))close()});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()})})();</script></body>
 </html>
+
