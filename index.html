@@ -443,7 +443,7 @@ section[id]{scroll-margin-top:84px}
           <div class="stat"><b id="statEvents">–</b><span>近期演出</span></div>
           <div class="stat"><b id="statGroups">–</b><span>Idol 團體</span></div>
           <div class="stat"><b id="statDance">–</b><span>翻唱團體</span></div>
-          <div class="stat"><b id="statUpdated">12/21</b><span>最後核實</span></div>
+          <div class="stat"><b id="statUpdated">12/22</b><span>最後核實</span></div>
         </div>
       </div>
       <div class="feature">
@@ -538,7 +538,7 @@ section[id]{scroll-margin-top:84px}
    逐場核實日期（建議 #85）：每場 verifiedAt 是該場最後對來源帖文核實的日期，卡片顯示「核實於 MM-DD」，
    未舉行場次 3 日或以上未再核實會轉色提示。每日更新只把當日真正逐場核實過的場次 verifiedAt 改為當日，
    不要整批一起改，否則過期場次會被掩蓋；新場次上架時填上架核實日。缺 verifiedAt 時以 DATA_UPDATED 兜底。 */
-const DATA_UPDATED = "2026-12-21";
+const DATA_UPDATED = "2026-12-22";
 const POSTERS = new Set(["karnival-debut-1221","kyousou-2nd-1222","frontier-1227","kosaka-mirai-2nd-0107","momoi-pui-birthday-0108","mizore-birthday-0114","yakoboku-christmas-1224","arisukiri-birthday-0116","frontier-fiesta","popstar-countdown","popstar-mini20","celestia-1206"]);
 /* 首頁卡用已抓取海報圖（assets/events/，2026-12-18 CEO 定案沿用）；詳情抽屜保持嵌主辦方官方 IG 帖文 */
 const EVENTS = [
@@ -562,7 +562,7 @@ const EVENTS = [
   },
   {
     id:"kyousou-2nd-1222", title:"【The RHAPSODY : II】狂想セレナーデ 二周年 ONE MAN LIVE", organizer:"狂想 Serenade（Initial'Ks）",
-    date:"2026-12-22", verifiedAt:"2026-12-21", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"狂想\n二周年",
+    date:"2026-12-22", verifiedAt:"2026-12-22", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"狂想\n二周年",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"預約開放中", cls:"pill-hot"},
     lineup:["狂想 Serenade","Itamiito（O.A.）"],
@@ -600,7 +600,7 @@ const EVENTS = [
   },
   {
     id:"kosaka-mirai-2nd-0107", title:"《The Tryrannical Maidel》狐坂みらい 2周年 LIVE", organizer:"狐坂みらい（Kaleidoscope）",
-    date:"2027-01-07", verifiedAt:"2026-12-21", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"狐坂みらい\n2周年",
+    date:"2027-01-07", verifiedAt:"2026-12-22", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"狐坂みらい\n2周年",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"早鳥至 12/24", cls:"pill-hot"},
     lineup:["Kaleidoscope","King Killer","Karnival","Chotto Crazy","VERIMATE","蜜蜜","小心","いちり","茶鬼"],
@@ -618,7 +618,7 @@ const EVENTS = [
   },
   {
     id:"momoi-pui-birthday-0108", title:"Dawn of Doomsday — 桃井プイ 2027 生誕祭「終末の暁」", organizer:"桃井プイ（白日夢 Hakuchuumu）",
-    date:"2027-01-08", verifiedAt:"2026-12-21", open:"19:45", start:"20:15", thumb:"t-night", thumbText:"桃井プイ\n生誕祭",
+    date:"2027-01-08", verifiedAt:"2026-12-22", open:"19:45", start:"20:15", thumb:"t-night", thumbText:"桃井プイ\n生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"早鳥至 12/21", cls:"pill-hot"},
     lineup:["白日夢 Hakuchuumu","剣持無理（スパークル）","木花開イブ（ピュア恋物語）","Rua（Melty♡Glitch）","Bella","花見なる","東風ゆきは","高橋くみ","ゆずき"],
@@ -654,7 +654,7 @@ const EVENTS = [
   },
   {
     id:"yakoboku-christmas-1224", title:"YAKOBOKU主催「学園祭・クリスマスイブの約束」", organizer:"YAKOBOKU",
-    date:"2026-12-24", verifiedAt:"2026-12-21", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"学園祭\nクリスマスイブ",
+    date:"2026-12-24", verifiedAt:"2026-12-22", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"学園祭\nクリスマスイブ",
     venue:"旺角區（地址電郵通知）", venueNote:"詳細地址於 12 月 23 日晚以電郵通知購票者", venuePublic:false,
     tags:[], status:{text:"VIP 至 12/15", cls:"pill-hot"},
     lineup:["YAKOBOKU","花丸 HANAMARU","Kaleidoscope","M.A.D"],
@@ -670,7 +670,7 @@ const EVENTS = [
   },
   {
     id:"arisukiri-birthday-0116", title:"有栖キリ2026生誕祭「ボロ兎の贈りもの」", organizer:"有栖キリ（YAKOBOKU）",
-    date:"2027-01-16", verifiedAt:"2026-12-21", open:"18:00", start:"18:30", thumb:"t-night", thumbText:"有栖キリ\n生誕祭",
+    date:"2027-01-16", verifiedAt:"2026-12-22", open:"18:00", start:"18:30", thumb:"t-night", thumbText:"有栖キリ\n生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["YAKOBOKU","Twinkle☆Charm","Aconitine Schale","Itamiito","Toxic Enoch","朝日ひな","兎萌さき","水野ゆみ"],
@@ -802,7 +802,7 @@ const EVENTS = [
   },
   {
     id:"sayu-naomi-birthday-0102", title:"Sayu 宮崎なおみ 2027 生誕祭", organizer:"宮崎なおみ（Chotto Crazy）",
-    date:"2027-01-02", verifiedAt:"2026-12-21", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"宮崎なおみ\n生誕祭",
+    date:"2027-01-02", verifiedAt:"2026-12-22", open:"18:30", start:"19:00", thumb:"t-sakura", thumbText:"宮崎なおみ\n生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["宮崎なおみ","木苺 FRUCTOSE","Chotto Crazy","かなえる","黑宮ゆうや","Ayamai","ゆら","天海さゆ","鬼川ルエ","実欏ミラ","雷暝一夕","愛実ほび"],
@@ -834,7 +834,7 @@ const EVENTS = [
   },
   {
     id:"tied-by-star-0108", title:"Stardust Novel 1st 主催 Live「TIED BY STAR vol.1」", organizer:"Stardust Novel",
-    date:"2027-01-08", verifiedAt:"2026-12-21", open:"18:30", start:"19:00", thumb:"t-night", thumbText:"TIED BY\nSTAR vol.1",
+    date:"2027-01-08", verifiedAt:"2026-12-22", open:"18:30", start:"19:00", thumb:"t-night", thumbText:"TIED BY\nSTAR vol.1",
     venue:"地址電郵通知", venueNote:"成功報名後以電郵通知場地地址", venuePublic:false,
     tags:[], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["Stardust Novel","Étoile Polaire","FOOLWISH","JOKERS","Ks♡ME","Kn♡ck Kn♡ck","Paradise","YAKOBOKU","儚月テレパシー"],
@@ -865,7 +865,7 @@ const EVENTS = [
   },
   {
     id:"linxinyu-birthday-0115", title:"林芯宇生誕祭 2026 ~ねいくるみ パーティー~", organizer:"林芯宇（PLEASE WAIT あMOMENT）",
-    date:"2027-01-15", verifiedAt:"2026-12-21", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"林芯宇\n生誕祭",
+    date:"2027-01-15", verifiedAt:"2026-12-22", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"林芯宇\n生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:[], status:{text:"預約待公布", cls:"pill-open"},
     lineup:["林芯宇","Étoile Polaire","儚月テレパシー","結局地獄","花澤めぐ","千夜まいか","Toshiko♡年子","Ayam","兔咲せいる","淵目宮森","花恋ふゆほ"],
