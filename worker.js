@@ -26,7 +26,7 @@ export default { async fetch(request, env, ctx) {
         const cdns=[...t.matchAll(/https:\\/\\/scontent[^"\\ ]+/g)].slice(0,5).map(m=>m[0].slice(0,160)); const keys=[...t.matchAll(/profile_pic[^,]{0,80}/g)].slice(0,3).map(m=>m[0]); out.push({name,status:r.status,len:t.length,og:og?og[1].slice(0,120):null,pic:pic?pic[1].slice(0,120):null,cdns,keys});
       } catch(e){ out.push({name,error:String(e)}); }
     }
-    return new Response(JSON.stringify(out),{headers:{"content-type":"application/json"}});
+    return new Response(JSON.stringify({v:3,out}),{headers:{"content-type":"application/json"}});
   }
   const av = url.pathname.match(/^\/ig-avatar\/([A-Za-z0-9_.]{1,30})$/);
   const po = url.pathname.match(/^\/ig-poster\/([A-Za-z0-9_-]{5,20})$/);
