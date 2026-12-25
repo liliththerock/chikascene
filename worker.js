@@ -23,7 +23,7 @@ export default { async fetch(request, env, ctx) {
         const t = await r.text();
         const og = t.match(/og:image[^>]*content="([^"]+)"/);
         const pic = t.match(/profile_pic_url[^"]*":"([^"]+)"/);
-        out.push({name,status:r.status,len:t.length,og:og?og[1].slice(0,120):null,pic:pic?pic[1].slice(0,120):null,head:t.slice(0,200)});
+        const cdns=[...t.matchAll(/https:\\/\\/scontent[^"\\ ]+/g)].slice(0,5).map(m=>m[0].slice(0,160)); const keys=[...t.matchAll(/profile_pic[^,]{0,80}/g)].slice(0,3).map(m=>m[0]); out.push({name,status:r.status,len:t.length,og:og?og[1].slice(0,120):null,pic:pic?pic[1].slice(0,120):null,cdns,keys});
       } catch(e){ out.push({name,error:String(e)}); }
     }
     return new Response(JSON.stringify(out),{headers:{"content-type":"application/json"}});
