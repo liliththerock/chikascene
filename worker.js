@@ -10,7 +10,7 @@ async function igEmbedImage(path, kind) {
   const html = await res.text();
   if (kind === "avatar") {
     const m = html.match(/profile_pic_url\\?":\\?"(https:[^"]+?)\\?"/);
-    if (m) return m[1].replace(/\\\//g, "/").replace(/\\u0026/g, "&");
+    if (m) return m[1].replace(/\\+/g, "").replace(/u0026/g, "&");
   }
   const og = html.match(/property="og:image"\s+content="([^"]+)"/) ||
              html.match(/content="([^"]+)"\s+property="og:image"/);
