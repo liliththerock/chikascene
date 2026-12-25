@@ -916,6 +916,20 @@ window.CHIKA_GROUPS = [
     ],
     "note": "香港活動演出團體，最新動向見官方 Instagram。"
   }
+  ,{
+    "slug": "echo-wonderhoy",
+    "name": "Echo_Wonderhoy",
+    "short": "Echo_Wonderhoy",
+    "jp": "Echo_Wonderhoy~☆（一周年版本）",
+    "initial": "E",
+    "ig": "echo_wonderhoy",
+    "color": "linear-gradient(140deg,#f6c3d7,#7fc8db)",
+    "tags": [
+      "翻唱舞團",
+      "活躍中"
+    ],
+    "note": "Project SEKAI dance cover team。成敗大土豆微笑 showtime 照亮世界~! 夢想給所有人帶來笑容——! dance cover team!! wonderhoy! 最新動向見官方 Instagram。"
+  }
 ];
 window.CHIKA_MEMBERS = [
   {
