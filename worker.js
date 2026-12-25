@@ -20,6 +20,12 @@ export default {
     const url = new URL(request.url);
     const av = url.pathname.match(/^\/ig-avatar\/([A-Za-z0-9_.]{1,30})$/);
     const po = url.pathname.match(/^\/ig-poster\/([A-Za-z0-9_-]{5,20})$/);
+    const dbg = url.pathname.match(/^\/ig-debug\/([A-Za-z0-9_.]{1,30})$/);
+    if (dbg) {
+      const r = await fetch("https://www.instagram.com/" + dbg[1] + "/", {headers:{"user-agent":"facebookexternalhit/1.1","accept":"text/html"}});
+      const t = await r.text();
+      return new Response(JSON.stringify({status:r.status,url:r.url,len:t.length,head:t.slice(0,600)}),{headers:{"content-type":"application/json"}});
+    }
     if (av || po) {
       const cache = caches.default;
       const hit = await cache.match(request);
