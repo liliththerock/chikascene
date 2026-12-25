@@ -10,15 +10,15 @@ src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
 m = re.search(r"const DATA_UPDATED.*?const VENUES = \[.*?\n\];", src, re.S)
 if not m: sys.exit("data block not found")
 js = m.group(0) + "\nconsole.log(JSON.stringify({EVENTS,GROUPS,VENUES,DATA_UPDATED}))"
-data = json.loads(subprocess.check_output(["node", "-e", js], text=True))
+data = json.loads(subprocess.check_output(["node"], input=js, text=True))
 EV, GR, VE = data["EVENTS"], data["GROUPS"], data["VENUES"]
 vm = re.search(r"const VIDEOS = \[(.*?)\n\];", src, re.S)
-VIDEOS = json.loads(subprocess.check_output(["node","-e","const VIDEOS=["+vm.group(1)+"];console.log(JSON.stringify(VIDEOS))"], text=True)) if vm else []
+VIDEOS = json.loads(subprocess.check_output(["node"], input="const VIDEOS=["+vm.group(1)+"];console.log(JSON.stringify(VIDEOS))", text=True)) if vm else []
 MEMBERS_BY_IG = {}
 _gd = os.path.join(ROOT, "assets", "groups-data.js")
 if os.path.exists(_gd):
     _js = "var window={};" + open(_gd, encoding="utf-8").read() + "\nconsole.log(JSON.stringify({G:window.CHIKA_GROUPS||[],M:window.CHIKA_MEMBERS||[]}))"
-    _d = json.loads(subprocess.check_output(["node", "-e", _js], text=True))
+    _d = json.loads(subprocess.check_output(["node"], input=_js, text=True))
     _slug2ig = {g.get("slug"): g.get("ig") for g in _d["G"]}
     for _m in _d["M"]:
         MEMBERS_BY_IG.setdefault(_slug2ig.get(_m.get("group")), []).append(_m)

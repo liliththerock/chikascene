@@ -929,6 +929,58 @@ window.CHIKA_GROUPS = [
       "活躍中"
     ],
     "note": "Project SEKAI dance cover team。成敗大土豆微笑 showtime 照亮世界~! 夢想給所有人帶來笑容——! dance cover team!! wonderhoy! 最新動向見官方 Instagram。"
+  },
+  {
+    "slug": "diavolo-info",
+    "name": "Diavolo",
+    "short": "Diavolo",
+    "jp": "DIAVOLO ディアボロ",
+    "initial": "D",
+    "ig": "diavolo_info",
+    "color": "linear-gradient(140deg,#f6c3d7,#d96b97)",
+    "tags": [
+      "活躍中"
+    ],
+    "note": "成員名單來源：官方 Instagram 簡介（2026-12-25 核實）。最新演出與動向見官方 Instagram。"
+  },
+  {
+    "slug": "oopixel-info",
+    "name": "〇〇ピクセル",
+    "short": "〇〇ピクセル",
+    "jp": "〇〇ピクセル",
+    "initial": "〇",
+    "ig": "oopixel_info",
+    "color": "linear-gradient(140deg,#b8e6c9,#7fc8db)",
+    "tags": [
+      "活躍中"
+    ],
+    "note": "成員名單來源：官方 Instagram 簡介（2026-12-25 核實）。最新演出與動向見官方 Instagram。"
+  },
+  {
+    "slug": "paranoia-info",
+    "name": "パラノイア Paranoia",
+    "short": "Paranoia",
+    "jp": "パラノイア",
+    "initial": "パ",
+    "ig": "paranoia.info",
+    "color": "linear-gradient(140deg,#d9c7f0,#8a6fc9)",
+    "tags": [
+      "活躍中"
+    ],
+    "note": "成員名單來源：官方 Instagram 簡介（2026-12-25 核實）。最新演出與動向見官方 Instagram。"
+  },
+  {
+    "slug": "lunaris-desu",
+    "name": "Lunaris",
+    "short": "Lunaris",
+    "jp": "Lunaris",
+    "initial": "L",
+    "ig": "lunaris_desu",
+    "color": "linear-gradient(140deg,#f9d8e8,#a8c8ec)",
+    "tags": [
+      "活躍中"
+    ],
+    "note": "成員名單來源：官方 Instagram 簡介（2026-12-25 核實）。最新演出與動向見官方 Instagram。"
   }
 ];
 window.CHIKA_MEMBERS = [
@@ -5374,5 +5426,157 @@ window.CHIKA_MEMBERS = [
     "quote": "",
     "ig": "",
     "note": "2026-12-19 普查核實"
+  },
+  {
+    "slug": "lilina-diavolo",
+    "group": "diavolo-info",
+    "name": "Lilina",
+    "romaji": "",
+    "ig": "lilina_diavolo",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "amumu-diavolo",
+    "group": "diavolo-info",
+    "name": "Amumu",
+    "romaji": "",
+    "ig": "amumu_diavolo",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "sena-diavolo",
+    "group": "diavolo-info",
+    "name": "Sena",
+    "romaji": "",
+    "ig": "sena_diavolo",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "yuzu-diavolo",
+    "group": "diavolo-info",
+    "name": "Yuzu",
+    "romaji": "",
+    "ig": "yuzu_diavolo",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "rio-oopixel",
+    "group": "oopixel-info",
+    "name": "Rio",
+    "romaji": "",
+    "ig": "rio_oopixel",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "ara-oopixel",
+    "group": "oopixel-info",
+    "name": "Ara",
+    "romaji": "",
+    "ig": "ara_oopixel",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "kai-oopixel",
+    "group": "oopixel-info",
+    "name": "Kai",
+    "romaji": "",
+    "ig": "kai_oopixel",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "luna-oopixel",
+    "group": "oopixel-info",
+    "name": "Luna",
+    "romaji": "",
+    "ig": "luna_oopixel",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "kanra-oopixel",
+    "group": "oopixel-info",
+    "name": "Kanra",
+    "romaji": "",
+    "ig": "kanra_oopixel",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "sorao-paranoia",
+    "group": "paranoia-info",
+    "name": "罪羽そらお",
+    "romaji": "",
+    "ig": "sorao_paranoia",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "nemuru-paranoia",
+    "group": "paranoia-info",
+    "name": "鬼純ねむる",
+    "romaji": "",
+    "ig": "nemuru_paranoia",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "mizukiii-paranoia",
+    "group": "paranoia-info",
+    "name": "幽凪みずき",
+    "romaji": "",
+    "ig": "mizukiii_paranoia",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "kuri-paranoia",
+    "group": "paranoia-info",
+    "name": "犬塚くり",
+    "romaji": "",
+    "ig": "kuri_paranoia",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "meika-paranoia",
+    "group": "paranoia-info",
+    "name": "宵闇冥花",
+    "romaji": "",
+    "ig": "meika_paranoia",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "3kanae-ouo",
+    "group": "lunaris-desu",
+    "name": "苺咲かなえ",
+    "romaji": "",
+    "ig": "3kanae.ouo",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "momoka24",
+    "group": "lunaris-desu",
+    "name": "櫻井ももか",
+    "romaji": "",
+    "ig": "_.momoka24",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "yao---o0",
+    "group": "lunaris-desu",
+    "name": "天宮やお",
+    "romaji": "",
+    "ig": "yao._.o0",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "iiiiinu--yui-3",
+    "group": "lunaris-desu",
+    "name": "霜月ゆい",
+    "romaji": "",
+    "ig": "iiiiinu_.yui.3._",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
+  },
+  {
+    "slug": "m03r15",
+    "group": "lunaris-desu",
+    "name": "水川もえり",
+    "romaji": "",
+    "ig": "m03r15_",
+    "note": "官方 IG 簡介列明成員（2026-12-25 核實）"
   }
 ];
