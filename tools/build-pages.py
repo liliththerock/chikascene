@@ -270,6 +270,8 @@ def event_card(ev):
             dl_pill = f'<span class="pill pill-deadline{" urgent" if _diff <= 24*3600 else ""}">{E(_label)}截止倒數：{_remain}（{_ts.month}/{_ts.day} {_ts:%H:%M}）</span>'
     thumb = (f'<div class="thumb"><img src="/assets/events/{E(ev["id"])}.jpg" alt="{E(ev["title"])} 宣傳海報" loading="lazy"></div>'
              if ev["id"] in POSTERS else
+             f'<div class="thumb"><img src="{E(ev["posterImg"])}" alt="{E(ev["title"])} 宣傳海報" loading="lazy" onerror="this.remove()"></div>'
+             if ev.get("posterImg") else
              f'<div class="thumb {E(ev.get("thumb",""))}"><span>{E(ev.get("thumbText","")).replace(chr(10),"<br>")}</span></div>')
     lineup = "".join(f'<span class="lchip">{E(n)}</span>' for n in ev["lineup"])
     book = ""
