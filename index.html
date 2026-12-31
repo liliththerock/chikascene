@@ -443,7 +443,7 @@ section[id]{scroll-margin-top:84px}
           <div class="stat"><b id="statEvents">–</b><span>近期演出</span></div>
           <div class="stat"><b id="statGroups">–</b><span>Idol 團體</span></div>
           <div class="stat"><b id="statDance">–</b><span>翻唱團體</span></div>
-          <div class="stat"><b id="statUpdated">12/28</b><span>最後核實</span></div>
+          <div class="stat"><b id="statUpdated">12/30</b><span>最後核實</span></div>
         </div>
       </div>
       <div class="feature">
@@ -496,7 +496,7 @@ section[id]{scroll-margin-top:84px}
       <button class="chip" data-filter="oshi">我的推し出演</button>
       <button class="chip" data-filter="past">近期回顧</button>
     </div>
-    <div class="note">最近核實於 <b id="noteUpdated">2026-12-28</b>，來源為主辦方公開帖文；每張場次卡標示該場「核實於」日期，未舉行場次 3 日或以上未再核實會轉色提示。標示「電郵通知」的場次為會員制活動，地址由主辦方於當日通知購票者；購票前請以主辦方最新公布為準。</div>
+    <div class="note">最近核實於 <b id="noteUpdated">2026-12-30</b>，來源為主辦方公開帖文；每張場次卡標示該場「核實於」日期，未舉行場次 3 日或以上未再核實會轉色提示。標示「電郵通知」的場次為會員制活動，地址由主辦方於當日通知購票者；購票前請以主辦方最新公布為準。</div>
     <div class="filter-status" id="filterStatus"></div>
     <div id="eventList"></div>
   </section>
@@ -538,7 +538,7 @@ section[id]{scroll-margin-top:84px}
    逐場核實日期（建議 #85）：每場 verifiedAt 是該場最後對來源帖文核實的日期，卡片顯示「核實於 MM-DD」，
    未舉行場次 3 日或以上未再核實會轉色提示。每日更新只把當日真正逐場核實過的場次 verifiedAt 改為當日，
    不要整批一起改，否則過期場次會被掩蓋；新場次上架時填上架核實日。缺 verifiedAt 時以 DATA_UPDATED 兜底。 */
-const DATA_UPDATED = "2026-12-28";
+const DATA_UPDATED = "2026-12-30";
 const POSTERS = new Set(["karnival-debut-1221","kyousou-2nd-1222","frontier-1227","kosaka-mirai-2nd-0107","momoi-pui-birthday-0108","mizore-birthday-0114","yakoboku-christmas-1224","arisukiri-birthday-0116","frontier-fiesta","popstar-countdown","popstar-mini20","celestia-1206"]);
 /* 首頁卡用已抓取海報圖（assets/events/，2026-12-18 CEO 定案沿用）；詳情抽屜保持嵌主辦方官方 IG 帖文 */
 const EVENTS = [
@@ -721,7 +721,7 @@ const EVENTS = [
   },
   {
     id:"popstar-mini20", title:"PoP Star mini live vol.20", organizer:"PoP Star Production",
-    date:"2027-01-01", verifiedAt:"2026-12-28", open:"18:00", start:"18:30", thumb:"t-sky", thumbText:"mini live\nvol.20",
+    date:"2027-01-01", verifiedAt:"2026-12-29", open:"18:00", start:"18:30", thumb:"t-sky", thumbText:"mini live\nvol.20",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
     tags:["countdown"], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["Sentimental Kiss","エレプリ","Re♡Kiss","栞クローバー Shiori Clover","毒花バレット","Paradise","Étoile Polaire","ZEIT","Nexit!","Diavolo","CELESTIA","花丸 HANAMARU","FOR.est","おそい犬","勿忘我","Harmonic Rhythm"],
@@ -930,6 +930,88 @@ const EVENTS = [
     notes:["S-A 票 18:30 開場，N-招待票 19:00 開場","所有門票入場另加 1 Drink $20","Walk-in 另加 $50"],
     bookUrl:"https://forms.gle/hYDPZuY6bmYknz3Z8", bookLabel:"立即預約", bookType:"form", bookDeadline:"",
     sourceUrl:"https://www.instagram.com/p/DhfLzmEGGdz/", sourceName:"YAKOBOKU 公開帖文（2026-12-28）"
+  },
+  {
+    id:"paranoia-happy-death-day-0108", posterImg:"/ig-poster/DhiBrzohu4z", title:"パラノイア Paranoia「Happy Death Day Party」", organizer:"パラノイア Paranoia",
+    date:"2027-01-08", verifiedAt:"2026-12-29", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"Happy Death\nDay Party",
+    venue:"地址電郵通知", venueNote:"會員制活動，成功報名後通知", venuePublic:false,
+    tags:[], status:{text:"預約開放中", cls:"pill-open"},
+    lineup:["パラノイア","〇〇ピクセル","Synchro Soul","FBI","イチゴノサト","クナ","凌冴キリア","Diavolo"],
+    priceFrom:200, drink:20,
+    tickets:[
+      {name:"Early-Bird", price:200, desc:"實體票，2027 年 1 月 1 日 23:59 截止"},
+      {name:"Normal", price:250, desc:"實體票，2027 年 1 月 7 日 23:59 截止"},
+      {name:"VIP", price:520, desc:"含 T 恤、poster、實體票及 cheki 套，2027 年 1 月 1 日 23:59 截止"},
+      {name:"Walk-in", price:300, desc:"現場購票（Normal 票價另加 $50）"}
+    ],
+    notes:["入場另購 1 Drink $20","會員制活動，成功報名即成為會員","門票數量有限，額滿即止","報名後不設退款"],
+    bookUrl:"https://forms.gle/5WBXX1qCzRdGjCY36", bookLabel:"立即預約", bookType:"form", bookDeadline:"",
+    sourceUrl:"https://www.instagram.com/p/DhiBrzohu4z/", sourceName:"パラノイア Paranoia 公開帖文（2026-12-29）"
+  },
+  {
+    id:"maruz-feel-alive-0112", posterImg:"/ig-poster/Dhh7W_5g-I7", title:"Maru Z New Single Release Live【Feel Alive】", organizer:"Maru Z",
+    date:"2027-01-12", verifiedAt:"2026-12-29", open:"19:00", start:"19:30", thumb:"t-sky", thumbText:"Feel Alive\nMaru Z",
+    venue:"地址電郵通知", venueNote:"旺角區，成功購買門票後以電郵通知地點", venuePublic:false,
+    tags:[], status:{text:"預約開放中", cls:"pill-open"},
+    lineup:["Maru Z","Aconitine Schale","M.A.D","NOVA"],
+    priceFrom:200, drink:20,
+    tickets:[
+      {name:"Normal", price:200, desc:"預購至 2027 年 1 月 11 日 23:59 截止；每張電子門票另收 $20 平台手續費"},
+      {name:"Door", price:270, desc:"現場門票"}
+    ],
+    notes:["所有票種均不含 $20 Drink Ticket，入場另購","私人活動，只招待會員，成功完成付款即成為會員","門票有限，額滿即止；售罄將不設現場門票","不設退款"],
+    bookUrl:"https://peacockentertainmenthk.com/", bookLabel:"立即預約", bookType:"form", bookDeadline:"",
+    sourceUrl:"https://www.instagram.com/p/Dhh7W_5g-I7/", sourceName:"Maru Z 公開帖文（2026-12-29）"
+  },
+  {
+    id:"hanamaru-dse-last-0124", posterImg:"/ig-poster/Dhj9YGZyKmK", title:"花丸 HANAMARU DSE 前 LAST 主催暨 3rd Single Release Live", organizer:"花丸 HANAMARU",
+    date:"2027-01-24", verifiedAt:"2026-12-30", open:"17:30", start:"18:00", thumb:"t-sakura", thumbText:"花丸\nDSE 前 LAST",
+    venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
+    tags:[], status:{text:"預約開放中", cls:"pill-open"},
+    lineup:["花丸 HANAMARU","RINKA","FOR.est","MUSUBI"],
+    priceFrom:0, drink:20,
+    tickets:[
+      {name:"DSE 應屆考生", price:0, desc:"免費入場（另付 Drink $20），第三順位入場，含紀念票根。2027 年 1 月 10 日 23:59 截止"},
+      {name:"VIP", price:520, desc:"第一順位入場，含後物販優先、hanamaru sweatshirt（非賣品）、學生手冊、Fast Pass、手機合照券、紀念票根及紀念品。2027 年 1 月 10 日 23:59 截止"},
+      {name:"Early Bird", price:180, desc:"第二順位入場，含紀念票根及紀念品。2027 年 1 月 10 日 23:59 截止"},
+      {name:"Normal", price:250, desc:"第二順位入場，含紀念票根及紀念品。2027 年 1 月 21 日 23:59 截止"},
+      {name:"Student", price:150, desc:"第二順位入場，含紀念票根及紀念品。2027 年 1 月 21 日 23:59 截止"},
+      {name:"Walk-in", price:300, desc:"第三順位入場，數量有限，額滿即止"}
+    ],
+    notes:["小愛和玥玥 DSE 前 LAST 主催，暨花丸 3rd Single Release Live","所有門票入場包含 1 Drink $20","Walk-in 數量請留意 2027 年 1 月 22 日主辦方 IG 公佈"],
+    bookUrl:"https://shigenticketing.hk/event/3rdms", bookLabel:"立即購票", bookType:"form", bookDeadline:"",
+    sourceUrl:"https://www.instagram.com/p/Dhj9YGZyKmK/", sourceName:"花丸 HANAMARU 公開帖文（2026-12-30）"
+  },
+  {
+    id:"bubblebeam-mizuki-yui-birthday-0128", posterImg:"/ig-poster/DhkgfB8iEfq", title:"バブルビーム Bubble Beam — Mizuki Yui Birthday Live 2027", organizer:"バブルビーム Bubble Beam",
+    date:"2027-01-28", verifiedAt:"2026-12-30", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"Mizuki Yui\nBirthday Live",
+    venue:"Nebula Live House", venueNote:"", venuePublic:true,
+    tags:[], status:{text:"預約開放中", cls:"pill-open"},
+    lineup:["バブルビーム Bubble Beam","篠崎わか（エレプリ）","Kokoa（MeltyS）","篠原さより（栞クローバー）","Hizuki","Shirona"],
+    priceFrom:200, drink:20,
+    tickets:[
+      {name:"VIP", price:555, desc:"第一順位入場，含望月ゆい DIY 手作專屬手繩、手寫感謝卡、VIP 限定 NFC 掛件、生誕衣裝宿題 Cheki、VIP Off 會參加權、15 秒影片券、外星人眼鏡及發光頭飾、攝影許可。2027 年 1 月 10 日 23:00 截止"},
+      {name:"早鳥", price:200, desc:"第二順位入場。2027 年 1 月 10 日 23:00 截止"},
+      {name:"普通門票", price:250, desc:"第二順位入場。2027 年 1 月 26 日 23:00 截止"},
+      {name:"現場門票", price:280, desc:"仍需填寫預購表格預約，第三順位入場"}
+    ],
+    notes:["所有門票價錢已包含一張 $20 飲品券","入場時將核對預約資料","未經許可禁止台下攝影、錄影及錄音"],
+    bookUrl:"https://forms.gle/wBaSZ9yjWP14fYAk7", bookLabel:"立即預購", bookType:"form", bookDeadline:"",
+    sourceUrl:"https://www.instagram.com/p/DhkgfB8iEfq/", sourceName:"バブルビーム Bubble Beam 公開帖文（2026-12-30）"
+  },
+  {
+    id:"3b-dance-aia-carnival-1231", posterImg:"/ig-poster/DhjrXOQSTqn", title:"3年B組 Dance Studio — AIA 友邦嘉年華社區舞台", organizer:"3年B組 Dance Studio",
+    date:"2026-12-31", verifiedAt:"2026-12-30", open:"14:30", start:"14:30", thumb:"t-sky", thumbText:"AIA 嘉年華\n社區舞台",
+    venue:"AIA 友邦嘉年華社區舞台", venueNote:"AIA Carnival Community Arena", venuePublic:true,
+    tags:[], status:{text:"免費贈票 DM 索取", cls:"pill-open"},
+    lineup:["3年B組 Dance Studio U-Cheer 小隊員","Udee Dance"],
+    priceFrom:0, drink:0,
+    tickets:[
+      {name:"免費贈票", price:0, desc:"少量免費贈票，DM 主辦方索取，數量有限，送完即止"}
+    ],
+    notes:["演出時間 14:30–15:00","3年B組邀請 Udee Dance 登上 AIA 嘉年華社區舞台，派出 U-Cheer 小隊員演出"],
+    bookUrl:"https://www.instagram.com/3b.dancestudio/", bookLabel:"到主辦方 IG 查詢", bookType:"ig", bookDeadline:"",
+    sourceUrl:"https://www.instagram.com/reel/DhjrXOQSTqn/", sourceName:"3年B組 Dance Studio 公開帖文（2026-12-30）"
   }
 ];
 
