@@ -443,7 +443,7 @@ section[id]{scroll-margin-top:84px}
           <div class="stat"><b id="statEvents">–</b><span>近期演出</span></div>
           <div class="stat"><b id="statGroups">–</b><span>Idol 團體</span></div>
           <div class="stat"><b id="statDance">–</b><span>翻唱團體</span></div>
-          <div class="stat"><b id="statUpdated">01/01</b><span>最後核實</span></div>
+          <div class="stat"><b id="statUpdated">01/02</b><span>最後核實</span></div>
         </div>
       </div>
       <div class="feature">
@@ -538,7 +538,7 @@ section[id]{scroll-margin-top:84px}
    逐場核實日期（建議 #85）：每場 verifiedAt 是該場最後對來源帖文核實的日期，卡片顯示「核實於 MM-DD」，
    未舉行場次 3 日或以上未再核實會轉色提示。每日更新只把當日真正逐場核實過的場次 verifiedAt 改為當日，
    不要整批一起改，否則過期場次會被掩蓋；新場次上架時填上架核實日。缺 verifiedAt 時以 DATA_UPDATED 兜底。 */
-const DATA_UPDATED = "2027-01-01";
+const DATA_UPDATED = "2027-01-02";
 const POSTERS = new Set(["karnival-debut-1221","kyousou-2nd-1222","frontier-1227","kosaka-mirai-2nd-0107","momoi-pui-birthday-0108","mizore-birthday-0114","yakoboku-christmas-1224","arisukiri-birthday-0116","frontier-fiesta","popstar-countdown","popstar-mini20","celestia-1206"]);
 /* 首頁卡用已抓取海報圖（assets/events/，2026-12-18 CEO 定案沿用）；詳情抽屜保持嵌主辦方官方 IG 帖文 */
 const EVENTS = [
@@ -864,21 +864,21 @@ const EVENTS = [
     sourceUrl:"https://timetreeapp.com/public_calendars/hina826/events/3100491819260119376?locale=en", sourceName:"主辦方公布（TimeTree，2026-12-18 查核）"
   },
   {
-    id:"linxinyu-birthday-0115", posterImg:"/ig-poster/Dg7Tu3PgP53", title:"林芯宇生誕祭 2026 ~ねいくるみ パーティー~", organizer:"林芯宇（PLEASE WAIT あMOMENT）",
-    date:"2027-01-15", verifiedAt:"2026-12-28", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"林芯宇\n生誕祭",
+    id:"linxinyu-birthday-0115", posterImg:"/ig-poster/DhqPx_um2FC", title:"林芯宇生誕祭 2026 ~ねいくるみ パーティー~", organizer:"林芯宇（PLEASE WAIT あMOMENT）",
+    date:"2027-01-15", verifiedAt:"2027-01-02", open:"19:00", start:"19:30", thumb:"t-sakura", thumbText:"林芯宇\n生誕祭",
     venue:"CHAMAME 茶豆", venueNote:"牛頭角區（牛頭角站 B5 出口）", venuePublic:true,
-    tags:[], status:{text:"預約待公布", cls:"pill-open"},
+    tags:[], status:{text:"預約開放中", cls:"pill-open"},
     lineup:["林芯宇","Étoile Polaire","儚月テレパシー","結局地獄","花澤めぐ","千夜まいか","Toshiko♡年子","Ayam","兔咲せいる","淵目宮森","花恋ふゆほ"],
-    priceFrom:180, drink:"待核實",
+    priceFrom:220, drink:20,
     tickets:[
-      {name:"VIP", price:520, desc:""},
-      {name:"早鳥", price:180, desc:""},
-      {name:"普通", price:220, desc:""},
-      {name:"現場", price:270, desc:""}
+      {name:"VIP", price:520, desc:"2027 年 1 月 1 日 23:59 截止（已截止）。含入場門票、飲品券 1 枚、芯宇 20 秒拍攝券、大即影即有相片、VIP 限定 T-shirt、VIP 限定掛件、手燈膠片"},
+      {name:"Early Bird", price:180, desc:"2027 年 1 月 1 日 23:59 截止（已截止）"},
+      {name:"Normal", price:220, desc:"2027 年 1 月 14 日 23:59 截止"},
+      {name:"Door", price:270, desc:"現場購票"}
     ],
-    notes:["嘉賓名單以官方海報為準","預約連結待核實，以官方帖文為準","1 Drink 資料待核實，以主辦方公布為準"],
-    bookUrl:"", bookLabel:"", bookType:"", bookDeadline:"",
-    sourceUrl:"https://www.instagram.com/p/Dg7Tu3PgP53/", sourceName:"PLEASE WAIT あMOMENT 公開帖文（2026-12-14）"
+    notes:["嘉賓名單以官方海報為準","每位入場另收 $20 飲品券（VIP 除外）","設限定物販，可預訂"],
+    bookUrl:"https://forms.gle/6cuLZPGz2wDCqHoTA", bookLabel:"立即預約", bookType:"form", bookDeadline:"2027-01-14T23:59+08:00",
+    sourceUrl:"https://www.instagram.com/p/DhqPx_um2FC/", sourceName:"Please Wait あ Moment 公開帖文（2027-01-02）"
   },
   {
     id:"kaleidoscope-curry-vol10-0118", posterImg:"/ig-poster/DhUbiOzo8e0", title:"カレー舞台Vol.10 彩りのおとぎ話", organizer:"Kaleidoscope",
@@ -1031,6 +1031,21 @@ const EVENTS = [
     notes:["VVIP／VIP 18:45 入場，Normal 19:15 入場，19:30 開演","所有 VVIP／VIP 門票贈送周邊為非賣品"],
     bookUrl:"https://forms.gle/hvZXDXY5gqxpgNDq7", bookLabel:"立即預約", bookType:"form", bookDeadline:"2027-01-02T23:59+08:00",
     sourceUrl:"https://www.instagram.com/p/DhnQYhvkc_5/", sourceName:"エレプリ公開帖文（2026-12-31）"
+  },
+  {
+    id:"mono-fes-vol14-0119", posterImg:"/ig-poster/DhsGb7Xz6pD", title:"MONO Fes Vol.14", organizer:"モノクローム MONOCHROME",
+    date:"2027-01-19", verifiedAt:"2027-01-02", open:"19:00", start:"19:30", thumb:"t-night", thumbText:"MONO Fes\nVol.14",
+    venue:"地址電郵通知", venueNote:"活動前一日以電郵通知購票者", venuePublic:false,
+    tags:[], status:{text:"預約開放中", cls:"pill-open"},
+    lineup:["モノクローム MONOCHROME","SENTIMENTAL KISS","BLOOMING KISS","MOCHI MAGI","HAKUCHUUMU"],
+    priceFrom:250, drink:20,
+    tickets:[
+      {name:"Normal", price:250, desc:"另加 1 Drink $20，2027 年 1 月 18 日 23:00 截止購票"},
+      {name:"Door", price:300, desc:"另加 1 Drink $20，現場購票"}
+    ],
+    notes:["私人活動，只供會員參與；參與活動即自動成為會員","門票一經售出，不設退換","購票連結見主辦方 IG Bio 或 MONO 網店"],
+    bookUrl:"https://www.instagram.com/mono_info/", bookLabel:"到主辦方 IG 購票", bookType:"ig", bookDeadline:"2027-01-18T23:00+08:00",
+    sourceUrl:"https://www.instagram.com/p/DhsGb7Xz6pD/", sourceName:"モノクローム MONOCHROME 公開帖文（2027-01-02）"
   }
 ];
 
